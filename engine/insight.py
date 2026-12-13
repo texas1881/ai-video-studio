@@ -181,7 +181,27 @@ def _scene_rows(visual_rows):
     return out
 
 
-def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person")):
+def _text_rows(im, t, ocr):
+    """On-screen text evidence (OCR). Model output: text + engine confidence."""
+    try:
+        result, _ = ocr(im)
+    except Exception:
+        return []
+    rows = []
+    for line in (result or [])[:8]:
+        box, text, confidence = line[0], line[1], float(line[2])
+        if not str(text).strip() or confidence < 0.35:
+            continue
+        xs = [p[0] for p in box]
+        ys = [p[1] for p in box]
+        rows.append(event(t, t, "text", {
+            "text": str(text), "box_norm": [round(min(xs)/im.shape[1],3), round(min(ys)/im.shape[0],3),
+                                            round(max(xs)/im.shape[1],3), round(max(ys)/im.shape[0],3)]},
+            stamp("rapidocr-onnxruntime", confidence, model="rapidocr-onnxruntime-1.4.4")))
+    return rows
+
+
+def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person"), ocr_every=0):
     """Build the two-level representation for one source file (streaming)."""
     out = Path(out)
     (out / "sheets").mkdir(parents=True, exist_ok=False)
@@ -196,6 +216,12 @@ def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person")
         "duration_s": duration,
     }, stamp("ffprobe", 0.99), {"sha256": digest(src)})]
 
+    try:
+        from rapidocr_onnxruntime import RapidOCR
+        ocr = RapidOCR()
+    except Exception:
+        ocr = None
+    text_rows = []
     visual_rows, object_rows, camera_rows, tiles = [], [], [], []
     if video:
         cap = cv2_mod.VideoCapture(str(src))
@@ -234,6 +260,8 @@ def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person")
             prev_gray = gray
             if seq % max(1, len(indices) // MAX_SEMANTIC_SAMPLES) == 0:
                 object_rows.extend(_semantic_rows(im, t, prev_cover, objects))
+                if ocr is not None and (ocr_every == 0 or seq % ocr_every == 0):
+                    text_rows.extend(_text_rows(im, t, ocr))
             if len(tiles) < MAX_TILES:
                 cell = cv2_mod.resize(im, (192, 108), interpolation=cv2_mod.INTER_AREA)
                 cv2_mod.putText(cell, f"{t:.1f}s", (4, 100), 0, .4, (240, 230, 200), 1, cv2_mod.LINE_AA)
@@ -261,6 +289,7 @@ def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person")
     events.extend(visual_rows)
     events.extend(object_rows)
     events.extend(camera_rows)
+    events.extend(text_rows)
 
     if audio_streams:
         wav = audio(src, 22050)
@@ -295,7 +324,7 @@ def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person")
         "sha256": digest(src),
         "duration_s": duration,
         "levels": ["stream_facts", "visual_stats", "camera_motion", "cut_candidates", "scene",
-                   "objects", "audio_energy", "music_structure"],
+                   "objects", "text", "audio_energy", "music_structure"],
         "counts": {kind: sum(1 for e in events if e["kind"] == kind) for kind in {e["kind"] for e in events}},
         "sampling": {"base_hz": sample_hz, "adaptive": True,
                      "note": "peak regions sampled denser than calm regions; timing from presentation timestamps"},
