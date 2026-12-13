@@ -15,7 +15,7 @@ Bu belge agentic geliştirme disiplinini tanımlar. Amaç yaratıcı özgürlü�
 ## Kalite kapıları (otomatik)
 
 1. `python scripts/audit_repo.py --staged` — sır/taşınabilirlik/yük denetimi (CI'da da koşar).
-2. `python -m unittest discover -s engine` — 41 sözleşme (media bağımlı olanlar fixture yokken skip).
+2. `python -m unittest discover -s engine` — sentetik sözleşmeler ve mevcutsa yerel prodüksiyon testleri.
 3. `python engine/studio.py doctor|benchmark` — yeni backend eklerken önce/sonra ölçüm.
 4. Render sonrası `qa.json` + `compare` — teknik kapı [engine/QUALITY.md](../engine/QUALITY.md), yaratıcı kapı [creative-review.md](creative-review.md).
 5. GitHub Actions `ci.yml` — audit + testler; runner'da GPU/Adobe yoktur, ilgili testler dürüstçe skip edilir ve bu raporlanır.
@@ -25,11 +25,13 @@ Bu belge agentic geliştirme disiplinini tanımlar. Amaç yaratıcı özgürlü�
 - `main` doğrulanmamış bozulma kabul etmez: CI yeşil olmadan merge yok.
 - Anlamlı işler ayrı branch/PR ile; tek commit'te ilgisiz büyük değişiklik birleştirme. Commit mesajı *neyi ve nedeni* yazsın.
 - Force push / kontrolsüz reset / kullanıcı değişikliğinin üzerine yazma yok. Gerekiyorsa `git revert`.
-- `CODEOWNERS` inceleme sahipliğini tanımlar. (GitHub Free private planda branch protection sınırlı olabilir; yapılabildiğinde `main` için required status check önerilir.)
+- `main-review` PR, çözülen konuşmalar ve güncel dalda `audit & syntax` ile `unit & contract tests` sonuçlarını zorunlu tutar. Tek katılımcılı depoda zorunlu incelemeci sayısı 0. `CODEOWNERS` inceleme sahipliğini tanımlar.
+- `python scripts/install_hooks.py` ile yerel pre-push kurulur. Yeni dalda origin/main sonrası tüm commit ağaçları kontrol edilir. Bu yerel yardımcı sunucu denetiminin veya kullanıcı onayının yerini tutmaz.
+- Geçiş: eski klonlarda dal değiştirmeden veya merge etmeden önce `projects/`, `assets/`, `library/`, `opencode.json` ve yerel skill betiklerini çalışma ağacı dışında yedekle. Bu değişiklik eski Git nesnelerini temizlemez.
 
 ## Release
 
-Her başarılı commit dağıtılmaz. Sürüm işareti (ör. `v0.1.0`) yalnız tamamlanmış, QA'lı bir üretim eşiğinde; checksum + changelog ile. Yayınlama kullanıcı yetkisiyle.
+`prepare-source` yalnız `main` üzerinden elle çalışır. Test sonrası denetlenen commit'in `engine/` ve `scripts/` kaynaklarını ve `REVISION` kaydını sabit zamanlı ZIP'e yazar, baytları ve SHA-256'yı doğrular. Yedi günlük Actions artefaktıdır. Etiket, GitHub Release ve yayın oluşturmaz. Eski workflow devre dışı; yeni tanım main'e alındıktan sonra etkinleştirilmeli.
 
 ## Çok-ajan çalışması
 

@@ -4,6 +4,7 @@ skip instead of failing so the suite stays runnable offline."""
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import cv2 as cv
@@ -212,49 +213,54 @@ class AlightEffects(unittest.TestCase):
 
 
 class ResourceRegistry(unittest.TestCase):
-    def test_production_verified_requires_render_manifest(self):
+    def setUp(self):
         import registry
-        doc = registry.load()
-        pack = next(g for g in doc["groups"] if g["id"] == "pack-all-in-one")
-        astra = next(g for g in doc["groups"] if g["id"] == "astra-edits-kit")
-        evidence = registry.render_evidence(pack)
-        self.assertTrue(evidence, "adapted pack items were rendered in real jobs")
-        for row in evidence:
-            self.assertTrue(row["output_sha256"] and row["edit_manifest"])
-            self.assertTrue(row["keys"])
-        corpus = registry.project_references()
-        pack_stages = registry.group_status(pack, corpus, evidence)
-        self.assertIn("production-verified", pack_stages)
-        self.assertIn("used-in-plan", pack_stages)
-        # A group with plan mentions but zero render manifests stays weaker.
-        astra_stages = registry.group_status(dict(astra, usage_keys=["__never__"]), corpus, [])
-        self.assertNotIn("production-verified", astra_stages)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.enterContext(patch.multiple(registry, ROOT=self.root, REGISTRY=self.root/"registry.json"))
+
+    def test_production_verified_requires_render_manifest(self):
+        import registry, hashlib
+        group = dict(usage_keys=["interpolation", "lc_velocity"], status=["production-verified"])
+        dst = self.root/"projects/job/v001"
+        dst.mkdir(parents=True)
+        clip = dict(source="take", interpolation="rife", decision="lc_velocity", look="lc_velocity_old")
+        (dst/"edit.json").write_text(json.dumps({"clips":[clip]}))
+        self.assertEqual(registry.used_keys(group, registry.project_references()), ["interpolation"])
+        output = self.root/"renders/job_v001.mp4"
+        output.parent.mkdir()
+        for payload, frames, expected in [(None, 2, []), (b"bad", 2, []), (b"ok", 0, []),
+                                          (b"ok", 2, ["interpolation"])]:
+            if payload:
+                output.write_bytes(payload)
+            qa = dict(sha256=hashlib.sha256(b"ok").hexdigest(),
+                      tracking=[dict(source="take", rife=dict(frames=frames))])
+            (dst/"qa.json").write_text(json.dumps(qa))
+            evidence = registry.render_evidence(group)
+            self.assertEqual(evidence[0]["verified_keys"], expected)
+            stages = registry.group_status(group, set(), evidence)
+            self.assertNotIn("production-verified", stages)
+            self.assertEqual("verified-items" in stages, bool(expected))
 
     def test_verify_drift_keeps_the_recorded_baseline(self):
-        import registry, tempfile, shutil
-        doc = registry.load()
-        group = next(g for g in doc["groups"] if g["id"] == "alight-fixtures")
-        before = group.get("manifest")
-        if not (ROOT / "downloads/staging/alight").exists():
-            self.skipTest("fixture source not present (clean machine)")
-        registry.verify("alight-fixtures")  # establish baseline even on clean machines
-        target = ROOT / group["path"] / "drift-probe.tmp"
-        try:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(b"probe")
-            result = registry.verify("alight-fixtures")
-            self.assertEqual(result["result"], "drifted")
-            after = registry.load()["groups"]
-            kept = next(g for g in after if g["id"] == "alight-fixtures")
-            self.assertEqual(kept["manifest"], before, "drift must not rewrite the baseline")
-            self.assertTrue(kept.get("drift_log") and kept["drift_log"][-1]["accepted"] is False)
-        finally:
-            target.unlink(missing_ok=True)
-            settle = registry.verify("alight-fixtures", accept=True)
-            self.assertIn(settle["result"], ("unchanged", "drift-accepted"))
+        import registry
+        target = self.root/"fixture"
+        target.write_bytes(b"before")
+        before = registry.ingest("fixture", analyze=False)["manifest"]
+        target.write_bytes(b"after")
+        self.assertEqual(registry.verify("fixture")["result"], "drifted")
+        with self.assertRaises(PermissionError):
+            registry.verify("fixture", accept=True)
+        kept = registry.load()["groups"][-1]
+        self.assertEqual(kept["manifest"], before)
+        self.assertFalse(kept["drift_log"][-1]["accepted"])
+        target.unlink()
+        self.assertEqual(registry.verify("fixture")["result"], "missing")
 
     def test_ingest_refuses_unsafe_ids(self):
         import registry
+        (self.root/"downloads/staging/alight").mkdir(parents=True)
         for bad in ("../evil", "UPPER", "a/b", ""):
             with self.assertRaises(ValueError):
                 registry.ingest("downloads/staging/alight", group_id=bad, analyze=False)
@@ -269,6 +275,35 @@ class ResourceRegistry(unittest.TestCase):
 
 
 class InsightLayer(unittest.TestCase):
+    def test_variable_rate_window_against_ffprobe(self):
+        import insight, subprocess
+        from common import BASE, PROBE
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp)/"variable.mp4"
+            subprocess.run([*BASE,"-f","lavfi","-i","testsrc2=size=320x180:rate=30:duration=6",
+                            "-vf","select='if(lt(t,3),not(mod(n,3)),1)'",
+                            "-fps_mode","vfr","-c:v","libx264","-g","45",src],check=True)
+            report = subprocess.check_output([PROBE,"-v","error","-select_streams","v:0",
+                "-show_frames","-show_entries","frame=best_effort_timestamp_time","-of","json",src])
+            pts = [float(r["best_effort_timestamp_time"]) for r in json.loads(report)["frames"]]
+            timing = {"estimated_frames":0}
+            profile = insight._pass_one(src,20,2,4,timing)
+            self.assertEqual(timing["estimated_frames"],0)
+            np.testing.assert_allclose([r[1] for r in profile],np.arange(0,4,.5),atol=.001)
+            rows = insight._samples(src,20,2,4,timing,insight._adaptive_indices(profile))
+            for idx,t,_ in rows:
+                self.assertLess(t,4)
+                self.assertAlmostEqual(t,pts[idx],places=5)
+
+    def test_rates_and_scene_means(self):
+        import insight
+        for bad in ("0", "-1/5", "1/0", "__import__('os')", "nan"):
+            self.assertEqual(insight.rational_fps(bad), 30)
+        scene, = insight._scene_rows([dict(t0=i/2,t1=i/2,value=dict(luma=x,motion=x/4))
+                                      for i,x in enumerate((.1,.2,.15))])
+        self.assertEqual(scene["value"]["mean_luma"], .15)
+        self.assertEqual(scene["value"]["mean_motion"], .0375)
+
     def test_build_and_query_with_provenance(self):
         import insight, fixtures, tempfile
         src = fixtures.lab_clip()
@@ -289,22 +324,23 @@ class InsightLayer(unittest.TestCase):
                     self.assertTrue(0.3 <= row["provenance"]["confidence"] <= 0.92)
             limited = insight.query(Path(work), kind="visual")
             self.assertTrue(all(r["kind"] == "visual" for r in limited["rows"]))
+            exact = insight.query(work, kind="visual", limit=len(limited["rows"]))
+            self.assertFalse(exact["truncated"])
+            with self.assertRaises(ValueError):
+                insight.query(work, limit=-1)
 
 
     def test_ocr_text_events_when_available(self):
         import insight, fixtures, importlib.util, tempfile
         if importlib.util.find_spec("rapidocr_onnxruntime") is None:
             self.skipTest("rapidocr not installed")
-        (ROOT / "cache").mkdir(exist_ok=True)
-        src = fixtures.lab_clip().relative_to(ROOT).as_posix()
-        with tempfile.TemporaryDirectory(dir=ROOT / "cache") as work:
-            index = insight.build(src, Path(work))
-            rows = insight.query(Path(work), kind="text")["rows"]
-            for row in rows:
-                self.assertTrue(row["value"]["text"].strip())
-                self.assertTrue(0.3 <= row["provenance"]["confidence"] <= 1.0)
-                self.assertEqual(row["provenance"]["model"], "rapidocr-onnxruntime-1.4.4")
-            self.assertEqual(index["counts"].get("text", 0), len(rows))
+        from rapidocr_onnxruntime import RapidOCR
+        im = np.full((180,640,3),255,np.uint8)
+        cv.putText(im,"STUDIO",(40,125),cv.FONT_HERSHEY_SIMPLEX,3,(0,0,0),6,cv.LINE_AA)
+        rows = insight._text_rows(im, 1.25, RapidOCR())
+        self.assertIn("STUDIO", "".join(r["value"]["text"] for r in rows).upper())
+        self.assertTrue(rows[0]["value"]["requires_visual_review"])
+        self.assertTrue(.35 <= rows[0]["provenance"]["confidence"] <= 1)
 
 
 class PremiereWrapperContract(unittest.TestCase):
@@ -334,20 +370,26 @@ class TimelineIR(unittest.TestCase):
 
     def test_migrate_flatten_roundtrip_on_real_plans(self):
         import timeline, json
+        if not (ROOT/"projects/VICE/proposal_005.json").exists():
+            self.skipTest("local production plans")
         for rel in ("projects/VICE/proposal_005.json", "projects/ROSES/proposal_004.json",
                     "projects/ORBIT/proposal_004.json"):
             plan = json.loads((ROOT / rel).read_text("utf-8-sig"))
             ir = timeline.migrate(plan)
             back, warnings = timeline.flatten(ir)
-            self.assertEqual(len(back["clips"]), len(plan["clips"]))
+            self.assertEqual(back, plan)
             self.assertEqual(back["frames"], plan["frames"])
             self.assertEqual(len(back["titles"]), len(plan.get("titles", [])))
             self.assertFalse([w for w in warnings if "extra video track" in w])
 
     def test_ops_undo_and_diff(self):
         import timeline, json
-        plan = json.loads((ROOT / "projects/ROSES/proposal_004.json").read_text("utf-8-sig"))
+        plan = read(ROOT/"engine/lab.json")
         ir = timeline.migrate(plan)
+        self.assertEqual(timeline.flatten(ir), (plan, []))
+        for op in (dict(op="insert",track="V1",clip={"frames":3}),
+                   dict(op="remove",track="V1",clip="v1-clip-0")):
+            self.assertEqual(timeline.undo(timeline.apply(ir, op)[0])[0], ir)
         edited, record = timeline.apply(ir, {"op": "trim", "track": "V1",
                                              "clip": ir["tracks"][0]["clips"][0]["id"],
                                              "frames": 40})
@@ -361,12 +403,18 @@ class TimelineIR(unittest.TestCase):
 
     def test_nested_cycle_and_depth_guard(self):
         import timeline, json
-        ir = timeline.migrate(json.loads((ROOT / "projects/ROSES/proposal_004.json").read_text("utf-8-sig")))
-        # the same sequence included twice is a duplicated timeline = cycle
-        ir["nested"] = [{"id": "a", "ref": "projects/ROSES/proposal_004.json", "offset": 0},
-                        {"id": "b", "ref": "projects/ROSES/proposal_004.json", "offset": 1}]
-        with self.assertRaises(ValueError):
-            timeline.expand_nested(ir)
+        ir = timeline.migrate(read(ROOT/"engine/lab.json"))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(timeline,"ROOT",Path(tmp).resolve()):
+            child = timeline.ROOT/"child.json"
+            ir["nested"] = [{"id":"a","ref":"child.json","offset":0}]
+            child.write_text(json.dumps(ir))
+            with self.assertRaisesRegex(ValueError, "cycle"):
+                timeline.expand_nested(ir)
+            child.write_text(json.dumps(timeline.migrate(read(ROOT/"engine/lab.json"))))
+            ir["nested"].append({"id":"b","ref":"child.json","offset":1})
+            expanded = timeline.expand_nested(ir)
+            video = next(t for t in expanded["tracks"] if t["id"] == "b:V1")
+            self.assertEqual(video["offset_frames"], int(ir["fps"]))
         ir["nested"] = [{"id": "x", "ref": "../../etc/passwd", "offset": 0}]
         with self.assertRaises(ValueError):
             timeline.expand_nested(ir)

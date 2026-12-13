@@ -3,6 +3,23 @@
 # Everything re-acquirable or non-redistributable stays local (scripts/bootstrap.py restores).
 
 # --- environments & dependencies ---
+/assets/
+/projects/
+/library/*
+!/library/README.md
+/opencode.json
+/.opencode/skills/*/scripts/
+/dist/
+.env*
+*.pem
+*.key
+*.mp3
+*.wav
+*.mp4
+*.cube
+*.ttf
+*.otf
+*.onnx
 .venv/
 engine/node_modules/
 __pycache__/
