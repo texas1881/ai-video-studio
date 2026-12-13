@@ -1,39 +1,45 @@
 """Model-independent media insight layer (UMIL implementation).
 
-Purpose: give ANY model - including text-only ones - enough time-coded,
+Purpose: give ANY model - including text-only cloud agents - enough time-coded,
 evidence-stamped media understanding to make real editing decisions, without
 claiming the model watched or listened to anything itself.
 
-Design rules
-------------
-* Every observation carries: method, model/tool identity, and a confidence.
-  Measured values ("luma 0.22 at 3.1s") are separated from estimates ("likely
-  a reveal shot") and from creative suggestions.
-* Two-level access: a small index (scenes/structure) plus queryable event rows.
-  Nothing dumps a full-video JSON into a model's context.
-* Deterministic local analysis first (perception, signal analysis, semantic
-  masks); optional heavier models can be layered later behind the same rows.
-
-Outputs (under an output directory):
-  insight.json  - index: source identity, levels, counts, file map
-  events.jsonl  - one bounded event per line, time-coded and provenance-stamped
-  sheets/       - contact sheets for vision-capable callers
+Engineering notes (2026-12 review fixes)
+---------------------------------------
+* FPS comes from rational parsing (fractions.Fraction), never eval().
+* Timing uses decoded presentation timestamps (CAP_PROP_POS_MSEC), so VFR
+  sources keep their real time base instead of assuming CFR.
+* Frames are streamed: at most a bounded set of thumbnails/tiles is retained,
+  never the sampled frame list. Peak-adaptive second pass adds detail exactly
+  where motion or cuts live instead of a fixed 2 Hz grid everywhere.
+* Confidence is derived per observation (motion z-score, mask coverage
+  stability, inlier ratios), not a constant per method.
+* Every row carries provenance; measured values, model estimates and creative
+  suggestions stay separate. Nothing here is a creative judgement.
 """
 import json
 import math
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
 
-from common import ROOT, asset, audio, digest, probe, read, save
+from common import ROOT, asset, audio, digest, probe, save
 
-VERSION = "insight-1"
-CONF_MEASURED = 0.99
-CONF_MODEL = 0.75
+VERSION = "insight-2"
+MAX_TILES = 12
+MAX_SEMANTIC_SAMPLES = 24
+
+
+def rational_fps(value, default=30.0):
+    try:
+        return float(Fraction(str(value)))
+    except (ValueError, ZeroDivisionError, TypeError):
+        return default
 
 
 def stamp(method, confidence, model=None):
-    return {"method": method, "model": model, "confidence": round(float(confidence), 3)}
+    return {"method": method, "model": model, "confidence": round(float(np.clip(confidence, 0, 1)), 3)}
 
 
 def event(t0, t1, kind, value, provenance, evidence=None):
@@ -41,9 +47,137 @@ def event(t0, t1, kind, value, provenance, evidence=None):
             "value": value, "provenance": provenance, "evidence": evidence or {}}
 
 
-def build(source, out, sample_hz=2.0, max_seconds=240):
-    """Build the two-level representation for one source file."""
-    import cv2 as cv
+def _pass_one(cap, base_step, limit):
+    """Cheap luma/motion profile and peak locations at the base sampling rate."""
+    profile = []
+    idx = 0
+    prev = None
+    while idx < limit:
+        cap.set(cv2_POS_FRAMES, idx)
+        ok, im = cap.read()
+        if not ok:
+            break
+        small = cv2_resize(im)
+        gray = cv2_gray(small)
+        motion = float(np.abs(gray - prev).mean()) if prev is not None else 0.0
+        prev = gray
+        profile.append((idx, cap.get(POS_MSEC) / 1000.0, float(gray.mean()), motion))
+        idx += base_step
+    return profile
+
+
+# small helpers kept module-level so tests can monkeypatch cheaply
+import cv2 as cv2_mod
+cv2_POS_FRAMES = cv2_mod.CAP_PROP_POS_FRAMES
+POS_MSEC = cv2_mod.CAP_PROP_POS_MSEC
+
+
+def cv2_resize(im):
+    return cv2_mod.resize(im, (160, 90), interpolation=cv2_mod.INTER_AREA)
+
+
+def cv2_gray(small):
+    return cv2_mod.cvtColor(small, cv2_mod.COLOR_BGR2GRAY).astype(np.float32) / 255
+
+
+def _adaptive_indices(profile, base_step, limit, max_extra):
+    """Base samples plus dense samples around motion peaks and cut candidates."""
+    keep = {row[0] for row in profile}
+    motions = np.array([row[3] for row in profile])
+    if len(motions) > 4:
+        spread = float(np.std(motions)) or 1e-6
+        peaks = [row[0] for row in profile if row[3] > float(np.mean(motions)) + 1.8 * spread]
+        for peak in peaks:
+            for delta in (-base_step // 3, base_step // 3):
+                idx = peak + delta
+                if 0 <= idx < limit and idx not in keep:
+                    keep.add(idx)
+                    if len(keep) >= len(profile) + max_extra:
+                        return sorted(keep)
+    return sorted(keep)
+
+
+def _camera_motion(prev_gray, gray, prev_pts):
+    """Global translation/scale between samples; confidence from inliers."""
+    orb = cv2_mod.ORB_create(nfeatures=400)
+    kp2, des2 = orb.detectAndCompute((gray * 255).astype(np.uint8), None)
+    if prev_pts is None or prev_pts[0] is None or des2 is None:
+        kp1, des1 = orb.detectAndCompute((prev_gray * 255).astype(np.uint8), None)
+        return (kp1, des1), None
+    kp1, des1 = prev_pts
+    if des1 is None:
+        return (kp2, des2), None
+    matcher = cv2_mod.BFMatcher(cv2_mod.NORM_HAMMING, crossCheck=True)
+    matches = matcher.match(des1, des2)
+    if len(matches) < 12:
+        return (kp2, des2), None
+    matches = sorted(matches, key=lambda m: m.distance)[:180]
+    src = np.float32([kp1[m.queryIdx].pt for m in matches])
+    dst = np.float32([kp2[m.trainIdx].pt for m in matches])
+    matrix, inliers = cv2_mod.estimateAffinePartial2D(src, dst, method=cv2_mod.RANSAC)
+    if matrix is None or inliers is None:
+        return (kp2, des2), None
+    ratio = float(inliers.mean())
+    dx = float(matrix[0, 2]) / 160
+    dy = float(matrix[1, 2]) / 90
+    scale = float(math.hypot(matrix[0, 0], matrix[1, 0]))
+    return (kp2, des2), {"dx": round(dx, 4), "dy": round(dy, 4), "scale": round(scale, 4),
+                         "inliers": round(ratio, 3)}
+
+
+def _semantic_rows(im, t, prev_cover, wanted):
+    import semantic
+    rows = []
+    for cls in wanted:
+        try:
+            coverage = float(semantic.raw_mask(im, semantic.class_ids([cls])).mean())
+        except Exception:
+            continue
+        if coverage <= 0.0005:
+            prev_cover[cls] = None
+            continue
+        if prev_cover.get(cls) is None:
+            confidence = 0.6
+        else:
+            confidence = float(np.clip(0.95 - 4.0 * abs(coverage - prev_cover[cls]), 0.2, 0.95))
+        prev_cover[cls] = coverage
+        rows.append(event(t, t, "objects", {cls: round(coverage, 4)},
+                          stamp("deeplabv3-mobilenet-voc-onnx", confidence, model="deeplabv3_plus_mobilenet")))
+    return rows
+
+
+def _scene_rows(visual_rows):
+    """Aggregate stable stretches of visual rows into bounded scene records."""
+    scenes = []
+    current = None
+    for row in visual_rows:
+        value = row["value"]
+        if (current is None or row["t0"] - current["t1"] > 0.75 or
+                abs(value["luma"] - current["luma"]) > 0.16 or
+                abs(value["motion"] - current["motion"]) > 0.06):
+            if current:
+                scenes.append(current)
+            current = {"t0": row["t0"], "t1": row["t1"], "luma": value["luma"],
+                       "motion": value["motion"], "samples": 1}
+        else:
+            current["t1"] = row["t1"]
+            current["samples"] += 1
+    if current:
+        scenes.append(current)
+    out = []
+    for scene in scenes:
+        if scene["samples"] < 2:
+            continue
+        out.append(event(scene["t0"], scene["t1"], "scene", {
+            "mean_luma": round(float(scene["luma"]), 4),
+            "mean_motion": round(float(scene["motion"]), 4),
+            "samples": scene["samples"],
+        }, stamp("stable-stretch-aggregation", 0.8)))
+    return out
+
+
+def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person")):
+    """Build the two-level representation for one source file (streaming)."""
     out = Path(out)
     (out / "sheets").mkdir(parents=True, exist_ok=False)
     src = asset(source)
@@ -51,92 +185,78 @@ def build(source, out, sample_hz=2.0, max_seconds=240):
     video = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
     audio_streams = [s for s in info["streams"] if s["codec_type"] == "audio"]
     duration = float(info["format"]["duration"])
-    rows = []
-
-    # --- level 1: measured stream facts (no model involved) ---
-    rows.append(event(0, duration, "stream", {
+    events = [event(0, duration, "stream", {
         "video": {k: video.get(k) for k in ("codec_name", "width", "height", "avg_frame_rate", "pix_fmt")} if video else None,
         "audio": [{k: s.get(k) for k in ("codec_name", "sample_rate", "channels")} for s in audio_streams],
         "duration_s": duration,
-    }, stamp("ffprobe", CONF_MEASURED), {"sha256": digest(src)}))
+    }, stamp("ffprobe", 0.99), {"sha256": digest(src)})]
 
-    events = [rows[0]]
+    visual_rows, object_rows, camera_rows, tiles = [], [], [], []
     if video:
-        cap = cv.VideoCapture(str(src))
-        fps = float(eval(video["avg_frame_rate"])) if "/" in str(video["avg_frame_rate"]) else 30.0
-        total = int(cap.get(cv.CAP_PROP_FRAME_COUNT) or duration * fps)
-        step = max(1, round(fps / sample_hz))
-        frames = []
-        for idx in range(0, min(total, round(max_seconds * fps)), step):
-            cap.set(cv.CAP_PROP_POS_FRAMES, idx)
+        cap = cv2_mod.VideoCapture(str(src))
+        fps = rational_fps(video.get("avg_frame_rate"))
+        total = int(cap.get(cv2_mod.CAP_PROP_FRAME_COUNT) or duration * fps)
+        limit = min(total, round(max_seconds * fps))
+        base_step = max(1, round(fps / sample_hz))
+        profile = _pass_one(cap, base_step, limit)
+        indices = _adaptive_indices(profile, base_step, limit, max_extra=2 * len(profile))
+        prev_gray = None
+        prev_pts = None
+        prev_cover = {}
+        for seq, idx in enumerate(indices):
+            cap.set(cv2_POS_FRAMES, idx)
             ok, im = cap.read()
             if not ok:
-                break
-            frames.append((idx / fps, im))
-        # --- level 2: measured visual statistics per sample ---
-        prev = None
-        for t, im in frames:
-            small = cv.resize(im, (160, 90), interpolation=cv.INTER_AREA)
-            gray = cv.cvtColor(small, cv.COLOR_BGR2GRAY).astype(np.float32) / 255
-            motion = 0.0
-            if prev is not None:
-                motion = float(np.abs(gray - prev).mean())
-            prev = gray
+                continue
+            t = cap.get(POS_MSEC) / 1000.0  # real presentation time (VFR-safe)
+            small = cv2_resize(im)
+            gray = cv2_gray(small)
+            motion = float(np.abs(gray - prev_gray).mean()) if prev_gray is not None else 0.0
             b, g, r = small.mean(axis=(0, 1)) / 255
-            events.append(event(t, t + 1 / sample_hz, "visual", {
+            visual_rows.append(event(t, t + 1 / sample_hz, "visual", {
                 "luma": round(float(gray.mean()), 4),
                 "color_bias": [round(float(r), 3), round(float(g), 3), round(float(b), 3)],
                 "motion": round(motion, 4),
-                "detail": round(float(cv.Laplacian(gray, cv.CV_32F).var()), 3),
-            }, stamp("downsampled-frame-stats", CONF_MEASURED)))
-        # --- cut candidates from measured frame change (deterministic) ---
-        luma = np.array([e["value"]["luma"] for e in events if e["kind"] == "visual"])
-        motion = np.array([e["value"]["motion"] for e in events if e["kind"] == "visual"])
-        times = [e["t0"] for e in events if e["kind"] == "visual"]
-        if len(times) > 4:
-            thresh = float(np.percentile(motion, 90)) + 2.5 * float(np.std(motion))
-            for i in np.argsort(-motion)[:12]:
-                if motion[i] > thresh:
-                    events.append(event(times[i], times[min(i + 1, len(times) - 1)], "cut_candidate",
-                                        {"strength": round(float(motion[i]), 4),
-                                         "luma_delta": round(float(luma[min(i + 1, len(luma) - 1)] - luma[i]), 4)},
-                                        stamp("frame-difference", 0.8)))
-        # --- semantic classes on a coarse grid (real model, CPU ONNX) ---
-        try:
-            import semantic
-            if semantic.available():
-                wanted = ["car", "person"]
-                for t, im in frames[:: max(1, round(len(frames) / 24))]:
-                    masks = {}
-                    for cls in wanted:
-                        try:
-                            coverage = float(semantic.raw_mask(im, semantic.class_ids([cls])).mean())
-                        except Exception:
-                            coverage = None
-                        if coverage:
-                            masks[cls] = round(coverage, 4)
-                    if masks:
-                        events.append(event(t, t + 1 / sample_hz, "objects", masks,
-                                            stamp("deeplabv3-mobilenet-voc-onnx", CONF_MODEL,
-                                                  model="deeplabv3_plus_mobilenet")))
-        except Exception as exc:
-            events.append(event(0, 0, "analysis_gap", {"semantic": type(exc).__name__},
-                                stamp("semantic-unavailable", 0.0)))
-        cap.release()
-        # --- contact sheet for vision-capable callers ---
-        if frames:
-            picks = frames[:: max(1, len(frames) // 12)][:12]
-            tiles = []
-            for t, im in picks:
-                cell = cv.resize(im, (192, 108), interpolation=cv.INTER_AREA)
-                cv.putText(cell, f"{t:.1f}s", (4, 100), 0, .4, (240, 230, 200), 1, cv.LINE_AA)
+                "detail": round(float(cv2_mod.Laplacian(gray, cv2_mod.CV_32F).var()), 3),
+            }, stamp("downsampled-frame-stats", 0.99)))
+            if prev_gray is not None:
+                prev_pts, cam = _camera_motion(prev_gray, gray, prev_pts)
+                if cam:
+                    camera_rows.append(event(t, t, "camera_motion", cam,
+                                             stamp("orb-affine-ransac", 0.4 + 0.5 * cam["inliers"])))
+            else:
+                prev_pts, _ = _camera_motion(gray, gray, None)
+            prev_gray = gray
+            if seq % max(1, len(indices) // MAX_SEMANTIC_SAMPLES) == 0:
+                object_rows.extend(_semantic_rows(im, t, prev_cover, objects))
+            if len(tiles) < MAX_TILES:
+                cell = cv2_mod.resize(im, (192, 108), interpolation=cv2_mod.INTER_AREA)
+                cv2_mod.putText(cell, f"{t:.1f}s", (4, 100), 0, .4, (240, 230, 200), 1, cv2_mod.LINE_AA)
                 tiles.append(cell)
-            while len(tiles) < 12:
-                tiles.append(np.zeros((108, 192, 3), np.uint8))
-            sheet = np.vstack([np.hstack(tiles[i:i + 4]) for i in range(0, 12, 4)])
-            cv.imwrite(str(out / "sheets" / "timeline.jpg"), sheet)
+        cap.release()
 
-    # --- level 2: measured audio structure ---
+        # cut candidates: confidence derived from the motion z-score
+        motions = np.array([r["value"]["motion"] for r in visual_rows])
+        if len(motions) > 4:
+            spread = float(np.std(motions)) or 1e-6
+            for i in np.argsort(-motions)[:12]:
+                z = (motions[i] - float(np.mean(motions))) / spread
+                if z > 1.8:
+                    row = visual_rows[i]
+                    events.append(event(row["t0"], row["t1"], "cut_candidate",
+                                        {"strength": round(float(motions[i]), 4), "z": round(float(z), 2)},
+                                        stamp("frame-difference", float(np.clip(0.35 + 0.12 * z, 0.35, 0.92)))))
+        events.extend(_scene_rows(visual_rows))
+        if tiles:
+            while len(tiles) < 4:
+                tiles.append(np.zeros((108, 192, 3), np.uint8))
+            sheet = np.vstack([np.hstack(tiles[i:i + 4]) for i in range(0, len(tiles) - len(tiles) % 4 or 4, 4)])
+            cv2_mod.imwrite(str(out / "sheets" / "timeline.jpg"), sheet)
+
+    events.extend(visual_rows)
+    events.extend(object_rows)
+    events.extend(camera_rows)
+
     if audio_streams:
         wav = audio(src, 22050)
         mono = wav.mean(axis=1)
@@ -147,9 +267,7 @@ def build(source, out, sample_hz=2.0, max_seconds=240):
         for i, value in enumerate(rms):
             if value / peak > 0.02:
                 events.append(event(i / sample_hz, (i + 1) / sample_hz, "audio_energy",
-                                    {"rms_rel": round(value / peak, 3)},
-                                    stamp("pcm-rms", CONF_MEASURED)))
-        # musical structure via the existing rhythm analyzer
+                                    {"rms_rel": round(value / peak, 3)}, stamp("pcm-rms", 0.99)))
         try:
             from perception import rhythm
             music = rhythm(src)
@@ -171,11 +289,14 @@ def build(source, out, sample_hz=2.0, max_seconds=240):
         "source": src.relative_to(ROOT).as_posix(),
         "sha256": digest(src),
         "duration_s": duration,
-        "levels": ["stream_facts", "visual_stats", "cut_candidates", "objects", "audio_energy", "music_structure"],
+        "levels": ["stream_facts", "visual_stats", "camera_motion", "cut_candidates", "scene",
+                   "objects", "audio_energy", "music_structure"],
         "counts": {kind: sum(1 for e in events if e["kind"] == kind) for kind in {e["kind"] for e in events}},
+        "sampling": {"base_hz": sample_hz, "adaptive": True,
+                     "note": "peak regions sampled denser than calm regions; timing from presentation timestamps"},
         "files": {"events": "events.jsonl", "sheets": "sheets/timeline.jpg"},
-        "limits": {"sample_hz": sample_hz, "max_seconds": max_seconds,
-                   "note": "measured rows are deterministic; object rows are model estimates; nothing here is a creative judgement"},
+        "limits": {"max_seconds": max_seconds,
+                   "note": "measured rows are deterministic; object/camera rows are model estimates; nothing here is a creative judgement"},
     }
     save(out / "insight.json", index)
     return index
@@ -184,7 +305,7 @@ def build(source, out, sample_hz=2.0, max_seconds=240):
 def query(out, at=None, window=1.0, search=None, kind=None, limit=60):
     """Bounded retrieval from a built insight directory."""
     out = Path(out)
-    index = read(out / "insight.json")
+    index = json.loads((out / "insight.json").read_text("utf-8-sig"))
     rows = [json.loads(line) for line in (out / "events.jsonl").read_text("utf8").splitlines() if line]
     if at is not None:
         rows = [r for r in rows if r["t0"] <= at + window and r["t1"] >= at - window]

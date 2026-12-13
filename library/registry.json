@@ -171,6 +171,34 @@
       "license_summary": "MIT/Apache-2.0 reference files",
       "usage_keys": [
         "downloads/staging/alight"
+      ],
+      "manifest": {
+        "files": 5,
+        "bytes": 399433,
+        "manifest_sha256": "a2b0ecf2e6c19ef1d7b78fb2c7b5ec4474133b04f4b165697f857beb9e31e66a"
+      },
+      "drift_log": [
+        {
+          "recorded_sha256": "fc6f6307035b807e0c47bc7beb400bd178c8fc5e9c60ce07ee6a7d3a8dcb470d",
+          "observed_sha256": "a2b0ecf2e6c19ef1d7b78fb2c7b5ec4474133b04f4b165697f857beb9e31e66a",
+          "recorded_files": 6,
+          "observed_files": 5,
+          "accepted": true
+        },
+        {
+          "recorded_sha256": "a2b0ecf2e6c19ef1d7b78fb2c7b5ec4474133b04f4b165697f857beb9e31e66a",
+          "observed_sha256": "fc6f6307035b807e0c47bc7beb400bd178c8fc5e9c60ce07ee6a7d3a8dcb470d",
+          "recorded_files": 5,
+          "observed_files": 6,
+          "accepted": false
+        },
+        {
+          "recorded_sha256": "a2b0ecf2e6c19ef1d7b78fb2c7b5ec4474133b04f4b165697f857beb9e31e66a",
+          "observed_sha256": "fc6f6307035b807e0c47bc7beb400bd178c8fc5e9c60ce07ee6a7d3a8dcb470d",
+          "recorded_files": 5,
+          "observed_files": 6,
+          "accepted": false
+        }
       ]
     },
     {

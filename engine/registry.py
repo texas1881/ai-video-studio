@@ -1,4 +1,4 @@
-"""Resource registry: one index for every third-party input the studio depends on.
+﻿"""Resource registry: one index for every third-party input the studio depends on.
 
 Groups cover editor-pack collections, vendored repos, models, toolchains, media
 sets and skill sets. The registry answers "what do we have, where did it come
@@ -16,16 +16,17 @@ needs to be updated by hand when a resource is used.
 """
 from pathlib import Path
 import hashlib
+import re
 import json
 
-from common import ROOT, read, save
+from common import ROOT, digest, read, save
 
 REGISTRY = ROOT / "library/registry.json"
 STAGING = ROOT / "downloads/staging"
 
 # usage_keys are literal markers searched for in project plans/snapshots.
 SEED = [
-    dict(id="pack-all-in-one", kind="editor-pack-collection", path="vendor/collections/PACK_ALL_İN_ONE",
+    dict(id="pack-all-in-one", kind="editor-pack-collection", path="vendor/collections/PACK_ALL_Ä°N_ONE",
          origin="user-provided (six Payhip editor products)", staging="downloads/staging/editors",
          status=["received", "analyzed", "adapted", "usable-with-credit"],
          license_summary="mixed per-item terms in the inventory; no redistribution inferred",
@@ -141,22 +142,64 @@ def write(doc):
 
 
 def project_references():
-    """Every JSON payload under projects/ concatenated once for usage lookup."""
-    parts = []
+    """Structured usage scan over project plans and render snapshots.
+
+    Only known fields are inspected (clip sources/looks, title presets, stem and
+    overlay sources, LUT paths); raw text matching remains only as a fallback
+    marker for free-form decision notes.
+    """
+    refs = set()
     for f in (ROOT / "projects").rglob("*.json"):
         try:
-            parts.append(f.read_text("utf8", errors="ignore"))
-        except OSError:
+            doc = json.loads(f.read_text("utf-8-sig"))
+        except (OSError, ValueError):
             continue
-    return "\n".join(parts)
+        rows = []
+        if isinstance(doc, dict):
+            rows += [r for r in doc.get("clips", []) if isinstance(r, dict)]
+            rows += [r for r in doc.get("stems", []) if isinstance(r, dict)]
+            rows += [r for r in (doc.get("titles") or []) if isinstance(r, dict)]
+            rows += [r for r in ((doc.get("fx") or {}).get("overlays") or []) if isinstance(r, dict)]
+            if isinstance(doc.get("music"), dict):
+                rows.append(doc["music"])
+        for row in rows:
+            for key in ("source", "look"):
+                value = row.get(key)
+                if isinstance(value, str):
+                    refs.add(value)
+            color = row.get("color")
+            if isinstance(color, dict) and isinstance(color.get("lut"), str):
+                refs.add(color["lut"])
+            for key in ("preset", "font"):
+                value = row.get(key)
+                if isinstance(value, str):
+                    refs.add(value)
+            for style in (row.get("shade_passes") or []):
+                refs.add("shade_passes")
+        # free-form editorial notes may name adapted preset ids
+        for row in rows:
+            note = row.get("decision")
+            if isinstance(note, str):
+                refs.update(re.findall(r"\b(?:lc|mn)_[a-z_]+\b", note))
+    return refs
+
+
+def used_keys(group, refs):
+    keys = group.get("usage_keys", [])
+    hit = {k for k in keys if k in refs}
+    if not hit:
+        # directory-style keys match by prefix against structured sources
+        hit = {k for k in keys if k.endswith("/") and any(r.startswith(k) for r in refs)}
+        hit |= {k for k in keys if any(k in r for r in refs if len(k) > 4 and not k.endswith("/"))}
+    return sorted(hit)
 
 
 def render_evidence(group):
     """Render manifests where this group's derived items were actually rendered.
 
-    Evidence is a job/version snapshot (edit.json), its QA record (qa.json with the
-    output hash and backend counters) and the specific effect ids used. A plan
-    reference alone never reaches this list.
+    Evidence is a job/version snapshot (edit.json), its completed QA record and
+    the specific effect ids used. When the rendered file is present locally its
+    SHA-256 is recomputed and compared against the QA record.
     """
     keys = group.get("usage_keys", [])
     evidence = []
@@ -171,10 +214,16 @@ def render_evidence(group):
         # A snapshot without QA is a render still in flight: it verifies nothing.
         if not qa_file.is_file() or not qa.get("sha256"):
             continue
-        blob = json.dumps(edit, ensure_ascii=False)
-        used = sorted({k for k in keys if k in blob})
+        refs = project_references_for(edit)
+        used = used_keys(group, refs)
         if not used:
             continue
+        output = ROOT / "renders" / f"{job}_{version}.mp4"
+        if output.is_file():
+            recomputed = digest(output)
+            output_check = ("verified" if recomputed == qa["sha256"] else "hash-mismatch")
+        else:
+            recomputed, output_check = None, "not-locally-present"
         effect_ids = sorted({c.get("look") for c in edit.get("clips", []) if c.get("look")} |
                             {t.get("preset") for t in edit.get("titles", []) if t.get("preset")})
         backends = {}
@@ -187,11 +236,38 @@ def render_evidence(group):
         if gl:
             backends["gl_frames"] = sum(gl.values())
         evidence.append(dict(job=job, version=version, keys=used, effect_ids=effect_ids,
-                             output_sha256=qa.get("sha256"), lufs=qa.get("lufs"),
+                             output_sha256=qa.get("sha256"), output_check=output_check,
+                             recomputed_sha256=recomputed, lufs=qa.get("lufs"),
                              review_flags=qa.get("review", []), backends=backends,
                              edit_manifest=edit_file.relative_to(ROOT).as_posix(),
-                             qa_manifest=qa_file.relative_to(ROOT).as_posix() if qa_file.is_file() else None))
+                             qa_manifest=qa_file.relative_to(ROOT).as_posix()))
     return evidence
+
+
+def project_references_for(doc):
+    """Structured usage extraction for a single plan/snapshot document."""
+    refs = set()
+    rows = [r for r in doc.get("clips", []) if isinstance(r, dict)]
+    rows += [r for r in doc.get("stems", []) if isinstance(r, dict)]
+    rows += [r for r in (doc.get("titles") or []) if isinstance(r, dict)]
+    rows += [r for r in ((doc.get("fx") or {}).get("overlays") or []) if isinstance(r, dict)]
+    if isinstance(doc.get("music"), dict):
+        rows.append(doc["music"])
+    for row in rows:
+        for key in ("source", "look"):
+            if isinstance(row.get(key), str):
+                refs.add(row[key])
+        color = row.get("color")
+        if isinstance(color, dict) and isinstance(color.get("lut"), str):
+            refs.add(color["lut"])
+        if isinstance(row.get("preset"), str):
+            refs.add(row["preset"])
+        if isinstance(row.get("shade_passes"), list) and row["shade_passes"]:
+            refs.add("shade_passes")
+        note = row.get("decision")
+        if isinstance(note, str):
+            refs.update(re.findall(r"\b(?:lc|mn)_[a-z_]+\b", note))
+    return refs
 
 
 def group_status(group, corpus, evidence):
@@ -199,7 +275,7 @@ def group_status(group, corpus, evidence):
     staging = group.get("staging")
     if staging and (ROOT / staging / "inventory.json").is_file() and "analyzed" not in stages:
         stages.append("analyzed")
-    if any(k in corpus for k in group.get("usage_keys", [])) and "used-in-plan" not in stages:
+    if used_keys(group, corpus) and "used-in-plan" not in stages:
         stages.append("used-in-plan")
     # Strongest stage requires an actual render manifest with QA evidence, not
     # merely a string in a plan.
@@ -255,15 +331,22 @@ def ingest(source, group_id=None, kind="editor-pack-collection", analyze=True):
     if not src.is_relative_to(ROOT) or src == ROOT:
         raise ValueError("Register a workspace-relative source folder")
     rel = src.relative_to(ROOT).as_posix()
-    doc = load()
-    if any(g["path"] == rel for g in doc["groups"]):
-        raise ValueError("Already registered: " + rel)
+    if any(rel == p or rel.startswith(p + "/") for p in ("config", ".venv", ".git")):
+        raise ValueError("Refusing to register secrets, environments or VCS data")
     group_id = group_id or src.name.casefold().replace(" ", "-")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9._-]{1,62}", group_id):
+        raise ValueError("group id must be lowercase ASCII [a-z0-9._-]")
+    doc = load()
+    if any(g["path"] == rel or g["id"] == group_id for g in doc["groups"]):
+        raise ValueError("Already registered: " + rel)
     staging = None
     if analyze and kind == "editor-pack-collection":
         import packs
         staging = f"downloads/staging/{group_id}"
-        packs.inspect(src, ROOT / staging)
+        target = (ROOT / staging).resolve()
+        if not target.is_relative_to((ROOT / "downloads/staging").resolve()) or target == (ROOT / "downloads/staging").resolve():
+            raise ValueError("staging path escaped its directory")
+        packs.inspect(src, target)
     group = dict(id=group_id, kind=kind, path=rel, origin="user-provided",
                  license_summary="not yet reviewed", status=["received", "analyzed"] if staging else ["received"],
                  staging=staging, manifest=manifest(src))
@@ -272,15 +355,35 @@ def ingest(source, group_id=None, kind="editor-pack-collection", analyze=True):
     return group
 
 
-def verify(group_id):
+def verify(group_id, accept=False):
+    """Compare current bytes against the recorded manifest.
+
+    Drift NEVER silently rewrites the recorded baseline: it is logged and
+    reported so tampering or accidental edits stay visible. Use accept=True
+    (a reviewed decision) to adopt the new state as the baseline.
+    """
     doc = load()
     group = next(g for g in doc["groups"] if g["id"] == group_id)
     info = manifest(ROOT / group["path"])
     expected = group.get("manifest")
-    group["manifest"] = info
-    write(doc)
     if expected is None:
+        group["manifest"] = info
+        write(doc)
         return {"id": group_id, "result": "recorded", "files": info["files"]}
-    return {"id": group_id,
-            "result": "unchanged" if expected["manifest_sha256"] == info["manifest_sha256"] else "drifted",
-            "files": info["files"], "was_files": expected["files"]}
+    unchanged = expected["manifest_sha256"] == info["manifest_sha256"]
+    if unchanged:
+        result = "unchanged"
+    else:
+        result = "drifted"
+        group.setdefault("drift_log", []).append({
+            "recorded_sha256": expected["manifest_sha256"],
+            "observed_sha256": info["manifest_sha256"],
+            "recorded_files": expected.get("files"),
+            "observed_files": info.get("files"),
+            "accepted": bool(accept)})
+        if accept:
+            group["manifest"] = info
+            result = "drift-accepted"
+    write(doc)
+    return {"id": group_id, "result": result, "files": info["files"], "was_files": expected.get("files"),
+            "recorded_sha256": expected["manifest_sha256"], "observed_sha256": info["manifest_sha256"]}
