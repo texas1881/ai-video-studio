@@ -126,7 +126,12 @@ def _camera_motion(prev_gray, gray, prev_pts):
 
 
 def _semantic_rows(im, t, prev_cover, wanted):
-    import semantic
+    try:
+        import semantic
+        if not semantic.available():
+            return []
+    except Exception:
+        return []
     rows = []
     for cls in wanted:
         try:

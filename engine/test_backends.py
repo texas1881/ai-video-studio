@@ -235,8 +235,10 @@ class ResourceRegistry(unittest.TestCase):
         doc = registry.load()
         group = next(g for g in doc["groups"] if g["id"] == "alight-fixtures")
         before = group.get("manifest")
+        registry.verify("alight-fixtures")  # establish baseline even on clean machines
         target = ROOT / group["path"] / "drift-probe.tmp"
         try:
+            target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(b"probe")
             result = registry.verify("alight-fixtures")
             self.assertEqual(result["result"], "drifted")
@@ -246,7 +248,8 @@ class ResourceRegistry(unittest.TestCase):
             self.assertTrue(kept.get("drift_log") and kept["drift_log"][-1]["accepted"] is False)
         finally:
             target.unlink(missing_ok=True)
-            registry.verify("alight-fixtures", accept=True)  # settle back after removing the probe
+            settle = registry.verify("alight-fixtures", accept=True)
+            self.assertIn(settle["result"], ("unchanged", "drift-accepted"))
 
     def test_ingest_refuses_unsafe_ids(self):
         import registry

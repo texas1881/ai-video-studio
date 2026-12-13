@@ -20,8 +20,12 @@ WEIGHTS = ROOT / "tools/deeplab/deeplabv3_plus_mobilenet.data"
 LABELS = ROOT / "tools/deeplab/labels.txt"
 SIZE = 520  # model's fixed input grid
 
-with LABELS.open() as f:
-    VOC = {name.strip(): i for i, name in enumerate(f) if name.strip()}
+@lru_cache(maxsize=1)
+def _voc():
+    if not LABELS.is_file():
+        raise RuntimeError("tools/deeplab/labels.txt is missing")
+    with LABELS.open() as f:
+        return {name.strip(): i for i, name in enumerate(f) if name.strip()}
 
 
 def available():
@@ -45,8 +49,8 @@ def class_ids(classes):
         key = str(name).strip().lower()
         if key.isdecimal():
             value = int(key)
-        elif key in VOC:
-            value = VOC[key]
+        elif key in _voc():
+            value = _voc()[key]
         else:
             raise ValueError(f"Unknown semantic class: {name}")
         if value == 0:
@@ -59,7 +63,7 @@ def class_ids(classes):
 
 
 def labels(ids):
-    names = list(VOC)
+    names = list(_voc())
     return [names[i] for i in ids]
 
 
