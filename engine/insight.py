@@ -7,8 +7,8 @@ claiming the model watched or listened to anything itself.
 Engineering notes (2026-12 review fixes)
 ---------------------------------------
 * FPS comes from rational parsing (fractions.Fraction), never eval().
-* Timing uses decoded presentation timestamps (CAP_PROP_POS_MSEC), so VFR
-  sources keep their real time base instead of assuming CFR.
+* Sample on decoded presentation times. Invalid/non-monotone timestamps
+  fall back to an estimated interval, explicitly counted in the index.
 * Frames are streamed: at most a bounded set of thumbnails/tiles is retained,
   never the sampled frame list. Peak-adaptive second pass adds detail exactly
   where motion or cuts live instead of a fixed 2 Hz grid everywhere.
@@ -48,28 +48,54 @@ def event(t0, t1, kind, value, provenance, evidence=None):
             "value": value, "provenance": provenance, "evidence": evidence or {}}
 
 
-def _pass_one(cap, base_step, limit):
+def _samples(src, fps, hz, stop, timing, indices=None):
+    """Sequential grab avoids inaccurate frame-number seeks on VFR sources."""
+    cap = cv2_mod.VideoCapture(str(src))
+    previous = None
+    tick = 0
+    wanted = set(indices) if indices is not None else None
+    try:
+        if not cap.isOpened():
+            raise ValueError("video decoder unavailable")
+        idx = 0
+        while (wanted is None or wanted) and cap.grab():
+            t = cap.get(POS_MSEC) / 1000
+            if not math.isfinite(t) or t < 0 or (previous is not None and t <= previous):
+                t = 0 if previous is None else previous + 1 / fps
+                timing["estimated_frames"] += 1
+            if t >= stop:
+                break
+            previous = t
+            if (idx in wanted if wanted is not None else t * hz + 1e-7 >= tick):
+                ok, im = cap.retrieve()
+                if not ok:
+                    raise ValueError("video sample decode failed")
+                if wanted is not None:
+                    wanted.remove(idx)
+                tick = math.floor(t * hz + 1e-7) + 1
+                yield idx, t, im
+            idx += 1
+        if wanted:
+            raise ValueError("video changed between sampling passes")
+    finally:
+        cap.release()
+
+
+def _pass_one(src, fps, hz, stop, timing):
     """Cheap luma/motion profile and peak locations at the base sampling rate."""
     profile = []
-    idx = 0
     prev = None
-    while idx < limit:
-        cap.set(cv2_POS_FRAMES, idx)
-        ok, im = cap.read()
-        if not ok:
-            break
+    for idx, t, im in _samples(src, fps, hz, stop, timing):
         small = cv2_resize(im)
         gray = cv2_gray(small)
         motion = float(np.abs(gray - prev).mean()) if prev is not None else 0.0
         prev = gray
-        profile.append((idx, cap.get(POS_MSEC) / 1000.0, float(gray.mean()), motion))
-        idx += base_step
+        profile.append((idx, t, float(gray.mean()), motion))
     return profile
 
 
 # small helpers kept module-level so tests can monkeypatch cheaply
 import cv2 as cv2_mod
-cv2_POS_FRAMES = cv2_mod.CAP_PROP_POS_FRAMES
 POS_MSEC = cv2_mod.CAP_PROP_POS_MSEC
 
 
@@ -81,20 +107,17 @@ def cv2_gray(small):
     return cv2_mod.cvtColor(small, cv2_mod.COLOR_BGR2GRAY).astype(np.float32) / 255
 
 
-def _adaptive_indices(profile, base_step, limit, max_extra):
+def _adaptive_indices(profile):
     """Base samples plus dense samples around motion peaks and cut candidates."""
     keep = {row[0] for row in profile}
     motions = np.array([row[3] for row in profile])
     if len(motions) > 4:
         spread = float(np.std(motions)) or 1e-6
-        peaks = [row[0] for row in profile if row[3] > float(np.mean(motions)) + 1.8 * spread]
-        for peak in peaks:
-            for delta in (-base_step // 3, base_step // 3):
-                idx = peak + delta
-                if 0 <= idx < limit and idx not in keep:
-                    keep.add(idx)
-                    if len(keep) >= len(profile) + max_extra:
-                        return sorted(keep)
+        threshold = float(np.mean(motions)) + 1.8 * spread
+        for i in np.flatnonzero(motions > threshold):
+            for neighbor in (i-1, i+1):
+                if 0 <= neighbor < len(profile):
+                    keep.add((profile[i][0] + profile[neighbor][0]) // 2)
     return sorted(keep)
 
 
@@ -217,6 +240,10 @@ def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person")
     video = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
     audio_streams = [s for s in info["streams"] if s["codec_type"] == "audio"]
     duration = float(info["format"]["duration"])
+    if not math.isfinite(duration) or duration <= 0:
+        raise ValueError("invalid media duration")
+    stop = min(duration, max_seconds)
+    timing = {"method": "opencv-pos-msec", "estimated_frames": 0}
     events = [event(0, duration, "stream", {
         "video": {k: video.get(k) for k in ("codec_name", "width", "height", "avg_frame_rate", "pix_fmt")} if video else None,
         "audio": [{k: s.get(k) for k in ("codec_name", "sample_rate", "channels")} for s in audio_streams],
@@ -234,27 +261,23 @@ def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person")
     text_rows = []
     visual_rows, object_rows, camera_rows, tiles = [], [], [], []
     if video:
-        cap = cv2_mod.VideoCapture(str(src))
         fps = rational_fps(video.get("avg_frame_rate"))
-        total = int(cap.get(cv2_mod.CAP_PROP_FRAME_COUNT) or duration * fps)
-        limit = min(total, round(max_seconds * fps))
-        base_step = max(1, round(fps / sample_hz))
-        profile = _pass_one(cap, base_step, limit)
-        indices = _adaptive_indices(profile, base_step, limit, max_extra=2 * len(profile))
+        profile = _pass_one(src, fps, sample_hz, stop, timing)
+        if not profile:
+            raise ValueError("no video samples in requested interval")
+        indices = _adaptive_indices(profile)
         prev_gray = None
         prev_pts = None
         prev_cover = {}
-        for seq, idx in enumerate(indices):
-            cap.set(cv2_POS_FRAMES, idx)
-            ok, im = cap.read()
-            if not ok:
-                continue
-            t = cap.get(POS_MSEC) / 1000.0  # real presentation time (VFR-safe)
+        samples = _samples(src, fps, sample_hz, stop, {"estimated_frames": 0}, indices)
+        for seq, (idx, t, im) in enumerate(samples):
             small = cv2_resize(im)
             gray = cv2_gray(small)
             motion = float(np.abs(gray - prev_gray).mean()) if prev_gray is not None else 0.0
             b, g, r = small.mean(axis=(0, 1)) / 255
-            visual_rows.append(event(t, t + 1 / sample_hz, "visual", {
+            if visual_rows:
+                visual_rows[-1]["t1"] = min(visual_rows[-1]["t1"], round(t, 3))
+            visual_rows.append(event(t, min(stop, t + 1 / sample_hz), "visual", {
                 "luma": round(float(gray.mean()), 4),
                 "color_bias": [round(float(r), 3), round(float(g), 3), round(float(b), 3)],
                 "motion": round(motion, 4),
@@ -276,7 +299,6 @@ def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person")
                 cell = cv2_mod.resize(im, (192, 108), interpolation=cv2_mod.INTER_AREA)
                 cv2_mod.putText(cell, f"{t:.1f}s", (4, 100), 0, .4, (240, 230, 200), 1, cv2_mod.LINE_AA)
                 tiles.append(cell)
-        cap.release()
 
         # cut candidates: confidence derived from the motion z-score
         motions = np.array([r["value"]["motion"] for r in visual_rows])
@@ -327,19 +349,21 @@ def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person")
             events.append(event(0, 0, "analysis_gap", {"music": type(exc).__name__},
                                 stamp("rhythm-unavailable", 0.0)))
 
+    if digest(src) != events[0]["evidence"]["sha256"]:
+        raise ValueError("source changed during analysis")
     with (out / "events.jsonl").open("w", encoding="utf8") as f:
         for row in sorted(events, key=lambda e: (e["t0"], e["kind"])):
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     index = {
         "version": VERSION,
         "source": src.relative_to(ROOT).as_posix(),
-        "sha256": digest(src),
+        "sha256": events[0]["evidence"]["sha256"],
         "duration_s": duration,
         "levels": ["stream_facts", "visual_stats", "camera_motion", "cut_candidates", "scene",
                    "objects", "text", "audio_energy", "music_structure"],
         "counts": {kind: sum(1 for e in events if e["kind"] == kind) for kind in {e["kind"] for e in events}},
         "sampling": {"base_hz": sample_hz, "adaptive": True, "ocr_every": ocr_every,
-                     "note": "peak regions sampled denser than calm regions; timing from presentation timestamps"},
+                     "timing": timing if video else None},
         "files": {"events": "events.jsonl", "sheets": "sheets/timeline.jpg"},
         "limits": {"max_seconds": max_seconds,
                    "note": "measured rows are deterministic; object/camera rows are model estimates; nothing here is a creative judgement"},

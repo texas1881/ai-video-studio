@@ -13,7 +13,7 @@
 
 ## Aktif görevler
 
-1. VICE_v005 tamamlandı. Kırpılma 0,1587, başlık kontrastı ve 5 düşük güvenli maske karesi inceleme bekliyor. Algı profil notları bağımsız model deneyi değildir. VFR doğrulaması ve render grafı açık.
+1. VICE_v005 tamamlandı. Kırpılma 0,1587, başlık kontrastı ve 5 düşük güvenli maske karesi inceleme bekliyor. Algı profil notları bağımsız model deneyi değildir. Render grafı ve daha geniş VFR örneklemi açık.
 2. **Yeni paket/model eklendiğinde:** `docs/resources.md` adımları (ingest → registry → doğrulama). Elle envanter düzenlenmez.
 3. **Kullanıcı teslimatı beklemede:** gerçek GTA VI üretimi için ham klipler + müzik + açık talimat gerekiyor.
 
@@ -27,6 +27,8 @@
 - Üretümler: ROSES_v004 (final), ASPECT_v001 (1:1 genellik), VICE_v004 (flaş 4→2).
 
 ## Doğrulanmış sonuçlar
+
+- PR #1 (`c1abafa` + takip): eski ortalama FPS sınırı 3 saniyelik pencerede 3,667 s örneğini alıyordu. Ardışık PTS taraması 10→30 fps sentetik videoda 4 saniyede 8 taban örneği aldı; iki geçiş FFprobe ile karşılaştırıldı. Geçersiz zaman damgalarında tahmini kare sayısı raporlanır.
 
 - `fix/source-boundaries`: yerelde 50 motor testi, temiz indeks + PATH'te FFmpeg ile 41 geçti/9 atlandı; ayrıca 3 Git/paket sözleşmesi. Geçici registry, sentetik ses ve gerçek OCR okuma testi. OCR `--ocr-every N` ile açılır; metin görsel teyit bekler.
 - CI: yeşil koşu (56 sn) — media bağımlı sözleşmeler runner'da dürüstçe skip; GL testi GL'siz ortamda skip.
