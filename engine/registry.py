@@ -151,12 +151,56 @@ def project_references():
     return "\n".join(parts)
 
 
-def group_status(group, corpus):
+def render_evidence(group):
+    """Render manifests where this group's derived items were actually rendered.
+
+    Evidence is a job/version snapshot (edit.json), its QA record (qa.json with the
+    output hash and backend counters) and the specific effect ids used. A plan
+    reference alone never reaches this list.
+    """
+    keys = group.get("usage_keys", [])
+    evidence = []
+    for edit_file in sorted((ROOT / "projects").glob("*/v*/edit.json")):
+        job, version = edit_file.parent.parent.name, edit_file.parent.name
+        qa_file = edit_file.parent / "qa.json"
+        try:
+            edit = json.loads(edit_file.read_text("utf8", errors="ignore"))
+            qa = json.loads(qa_file.read_text("utf8", errors="ignore")) if qa_file.is_file() else {}
+        except (OSError, ValueError):
+            continue
+        blob = json.dumps(edit, ensure_ascii=False)
+        used = sorted({k for k in keys if k in blob})
+        if not used:
+            continue
+        effect_ids = sorted({c.get("look") for c in edit.get("clips", []) if c.get("look")} |
+                            {t.get("preset") for t in edit.get("titles", []) if t.get("preset")})
+        backends = {}
+        for entry in qa.get("tracking", []) or []:
+            if "rife" in entry:
+                backends["rife_frames"] = backends.get("rife_frames", 0) + entry["rife"].get("frames", 0)
+            if "semantic_updates" in entry:
+                backends["semantic_updates"] = entry.get("semantic_updates")
+        gl = (qa.get("gl") or {}).get("frames") or {}
+        if gl:
+            backends["gl_frames"] = sum(gl.values())
+        evidence.append(dict(job=job, version=version, keys=used, effect_ids=effect_ids,
+                             output_sha256=qa.get("sha256"), lufs=qa.get("lufs"),
+                             review_flags=qa.get("review", []), backends=backends,
+                             edit_manifest=edit_file.relative_to(ROOT).as_posix(),
+                             qa_manifest=qa_file.relative_to(ROOT).as_posix() if qa_file.is_file() else None))
+    return evidence
+
+
+def group_status(group, corpus, evidence):
     stages = list(group.get("status", ["received"]))
     staging = group.get("staging")
     if staging and (ROOT / staging / "inventory.json").is_file() and "analyzed" not in stages:
         stages.append("analyzed")
-    if any(k in corpus for k in group.get("usage_keys", [])):
+    if any(k in corpus for k in group.get("usage_keys", [])) and "used-in-plan" not in stages:
+        stages.append("used-in-plan")
+    # Strongest stage requires an actual render manifest with QA evidence, not
+    # merely a string in a plan.
+    if evidence:
         for stage in ("adapted", "usable-with-credit"):
             if stage in stages and "production-verified" not in stages:
                 stages.append("production-verified")
@@ -171,13 +215,21 @@ def status():
     rows = []
     for g in doc["groups"]:
         info = manifest(ROOT / g["path"]) if (ROOT / g["path"]).exists() else None
+        evidence = render_evidence(g)
         rows.append(dict(id=g["id"], kind=g["kind"], path=g["path"],
                          files=info["files"] if info else 0,
                          bytes=info["bytes"] if info else 0,
                          drift=(info and g.get("manifest") and
                                 info["manifest_sha256"] != g["manifest"]["manifest_sha256"]),
-                         stages=group_status(g, corpus)))
+                         renders=len(evidence),
+                         stages=group_status(g, corpus, evidence)))
     return rows
+
+
+def evidence(group_id):
+    doc = load()
+    group = next(g for g in doc["groups"] if g["id"] == group_id)
+    return dict(id=group_id, render_manifests=render_evidence(group))
 
 
 def scan():

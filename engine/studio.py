@@ -64,7 +64,7 @@ def main():
     packs_cmd.add_argument("source")
     packs_cmd.add_argument("label")
     res=sub.add_parser("resources")
-    res.add_argument("command",choices=["status","scan","ingest","verify"])
+    res.add_argument("command",choices=["status","scan","ingest","verify","evidence"])
     res.add_argument("target",nargs="?")
     res.add_argument("--kind",default="editor-pack-collection")
     res.add_argument("--no-analyze",action="store_true")
@@ -108,15 +108,17 @@ def main():
         import registry
         fn={"status":registry.status,"scan":registry.scan,
             "ingest":lambda:registry.ingest(args.target,kind=args.kind,analyze=not args.no_analyze),
-            "verify":lambda:registry.verify(args.target)}[args.command]
+            "verify":lambda:registry.verify(args.target),
+            "evidence":lambda:registry.evidence(args.target)}[args.command]
         out=fn()
         if isinstance(out,list):
             for row in out:
-                if isinstance(row,dict):
-                    print(row.get("id",row.get("path")),row.get("kind",""),row.get("files",""),
-                          "/".join(row.get("stages",[row])) if "stages" in row else row)
+                if isinstance(row,dict) and "stages" in row:
+                    print(f"{row.get('id','?'):24s} {row.get('kind',''):22s} files={row.get('files','')} renders={row.get('renders',0)} stages={'/'.join(row['stages'])}")
+                elif isinstance(row,dict):
+                    print(row.get("id",row.get("path")),row)
                 else: print(row)
-        else: print(json.dumps(out,ensure_ascii=False,default=str))
+        else: print(json.dumps(out,ensure_ascii=False,default=str,indent=2))
         return
     if args.action=="inspect-packs":
         from packs import inspect
