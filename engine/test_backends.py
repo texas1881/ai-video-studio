@@ -235,6 +235,8 @@ class ResourceRegistry(unittest.TestCase):
         doc = registry.load()
         group = next(g for g in doc["groups"] if g["id"] == "alight-fixtures")
         before = group.get("manifest")
+        if not (ROOT / "downloads/staging/alight").exists():
+            self.skipTest("fixture source not present (clean machine)")
         registry.verify("alight-fixtures")  # establish baseline even on clean machines
         target = ROOT / group["path"] / "drift-probe.tmp"
         try:
@@ -287,6 +289,22 @@ class InsightLayer(unittest.TestCase):
                     self.assertTrue(0.3 <= row["provenance"]["confidence"] <= 0.92)
             limited = insight.query(Path(work), kind="visual")
             self.assertTrue(all(r["kind"] == "visual" for r in limited["rows"]))
+
+
+    def test_ocr_text_events_when_available(self):
+        import insight, fixtures, importlib.util, tempfile
+        if importlib.util.find_spec("rapidocr_onnxruntime") is None:
+            self.skipTest("rapidocr not installed")
+        (ROOT / "cache").mkdir(exist_ok=True)
+        src = fixtures.lab_clip().relative_to(ROOT).as_posix()
+        with tempfile.TemporaryDirectory(dir=ROOT / "cache") as work:
+            index = insight.build(src, Path(work))
+            rows = insight.query(Path(work), kind="text")["rows"]
+            for row in rows:
+                self.assertTrue(row["value"]["text"].strip())
+                self.assertTrue(0.3 <= row["provenance"]["confidence"] <= 1.0)
+                self.assertEqual(row["provenance"]["model"], "rapidocr-onnxruntime-1.4.4")
+            self.assertEqual(index["counts"].get("text", 0), len(rows))
 
 
 class PremiereWrapperContract(unittest.TestCase):

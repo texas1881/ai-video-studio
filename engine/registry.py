@@ -365,6 +365,9 @@ def verify(group_id, accept=False):
     doc = load()
     group = next(g for g in doc["groups"] if g["id"] == group_id)
     info = manifest(ROOT / group["path"])
+    if info is None:
+        return {"id": group_id, "result": "missing",
+                "detail": "source not present on this machine (restore via scripts/bootstrap.py)"}
     expected = group.get("manifest")
     if expected is None:
         group["manifest"] = info
