@@ -168,6 +168,9 @@ def render_evidence(group):
             qa = json.loads(qa_file.read_text("utf8", errors="ignore")) if qa_file.is_file() else {}
         except (OSError, ValueError):
             continue
+        # A snapshot without QA is a render still in flight: it verifies nothing.
+        if not qa_file.is_file() or not qa.get("sha256"):
+            continue
         blob = json.dumps(edit, ensure_ascii=False)
         used = sorted({k for k in keys if k in blob})
         if not used:
