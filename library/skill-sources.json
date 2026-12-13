@@ -1,0 +1,491 @@
+[
+  {
+    "repo": "https://github.com/qiyascc/ai-skills",
+    "revision": "828c3760da3185e5d21b177af1df1dc9bf7b8a03",
+    "licenses": [
+      "LICENSE"
+    ],
+    "skills": {
+      "beat-snap-reeditor": {
+        "path": "skills/beat-snap-reeditor/SKILL.md",
+        "blob": "bd62b745cee91fd2acd9929862e5bce5a966bf02",
+        "script_count": 1,
+        "references": 0,
+        "sha256": "17e78dd0fc4eb4006b057f7945097b41efed774e7849f96aaa61e4dc6f7dd80e",
+        "mentions": [
+          "ffmpeg"
+        ]
+      },
+      "match-cut-finder": {
+        "path": "skills/match-cut-finder/SKILL.md",
+        "blob": "bbf198ffa87b11ae09772e6a0da92c5282a47346",
+        "script_count": 1,
+        "references": 0,
+        "sha256": "6f0e6688e97d5d7ab5df9f7fdc761c01b1db708ad8d27979a5cd7b2da8d0135c",
+        "mentions": [
+          "ffmpeg"
+        ]
+      },
+      "reference-matcher": {
+        "path": "skills/reference-matcher/SKILL.md",
+        "blob": "43082046be1192766b23b3235fc7bc4e480f507d",
+        "script_count": 1,
+        "references": 0,
+        "sha256": "225740618bf32095ab40bae2243b734d3e0e4ef82d5f7eaad17a5a60b662f4ee",
+        "mentions": []
+      },
+      "grade-critic": {
+        "path": "skills/grade-critic/SKILL.md",
+        "blob": "7c111ecbcab9d87d6ff7948d00fbf899610435bb",
+        "script_count": 1,
+        "references": 0,
+        "sha256": "d89f5b224acdbf15ed05c4c4acd062aec599410defc2c3db699637b9773c252a",
+        "mentions": [
+          "ffmpeg"
+        ]
+      },
+      "show-look-builder": {
+        "path": "skills/show-look-builder/SKILL.md",
+        "blob": "b120e8a23323a6b4d71bb6e2a2894d26f8dc048e",
+        "script_count": 1,
+        "references": 0,
+        "sha256": "dbbed864a04e1751c36596263e74a3b1b7b12030028f81ff7060bfa1f857fcbd",
+        "mentions": [
+          "Resolve",
+          "ffmpeg"
+        ]
+      },
+      "rhythm-architect": {
+        "path": "skills/rhythm-architect/SKILL.md",
+        "blob": "2ffe7e43f524175d7cd3d78fc23eaac86ccb33d0",
+        "script_count": 1,
+        "references": 0,
+        "sha256": "c771774f5d410d213091be68f1438718bdaa33569c36cf56b9279cb379cfc25a",
+        "mentions": [
+          "ffmpeg"
+        ]
+      },
+      "cut-point-finder": {
+        "path": "skills/cut-point-finder/SKILL.md",
+        "blob": "0be264b66fee79b27f5de4ffeeb9fd1c35227b18",
+        "script_count": 1,
+        "references": 0,
+        "sha256": "d71265888b41711d768dace59fa30ba5f270f113ce45d18a3a831579eb4f8a48",
+        "mentions": [
+          "Resolve",
+          "ffmpeg"
+        ]
+      },
+      "rule-of-six-judge": {
+        "path": "skills/rule-of-six-judge/SKILL.md",
+        "blob": "07985484c773989720f971114a565f0f138d5b44",
+        "script_count": 1,
+        "references": 0,
+        "sha256": "f1c0f30fedeca9462457c74601cd12043f1d308dbeb925007c8f09fa9e209708",
+        "mentions": [
+          "ffmpeg"
+        ]
+      },
+      "taste-genome": {
+        "path": "skills/taste-genome/SKILL.md",
+        "blob": "25254933e1919e34eff921ac7bb02aa7338ca5b5",
+        "script_count": 1,
+        "references": 0,
+        "sha256": "e858347e1c5be527671990fb57d6e7fa5f67500d7e0ccff41f4b2638b987ec7d",
+        "mentions": [
+          "ffmpeg"
+        ]
+      },
+      "master-editor": {
+        "path": "skills/master-editor/SKILL.md",
+        "blob": "4d5e4ce9322c830bce2e597aeb09844266060aec",
+        "script_count": 1,
+        "references": 0,
+        "sha256": "92b744de53fd1f0c1b81e094d40cec467b4e6991ad43b37cb77f432217ea3ef7",
+        "mentions": []
+      },
+      "motion-reverse-engineer": {
+        "path": "skills/motion-reverse-engineer/SKILL.md",
+        "blob": "c14b11485e93fe4a50ebb353de21cbf3442825aa",
+        "script_count": 1,
+        "references": 0,
+        "sha256": "6f588d66cfd1b89a8c6228b2b1bc3cc911d9a5d6ff5497effd15904d1855a24d",
+        "mentions": [
+          "ffmpeg"
+        ]
+      },
+      "motion-sound-design": {
+        "path": "skills/motion-sound-design/SKILL.md",
+        "blob": "c5e11b01f374469ae5764aecf41c82b7c93a53c1",
+        "script_count": 1,
+        "references": 0,
+        "sha256": "4652577de0e96ffa820bd71447d36d64fd663d44f5f707b077a166617d08f365",
+        "mentions": [
+          "ffmpeg",
+          "pip"
+        ]
+      }
+    },
+    "installed": false
+  },
+  {
+    "repo": "https://github.com/vidmoat/skills",
+    "revision": "ec2c2a944a2d4524d4b3affc6af315511946d6b5",
+    "licenses": [
+      "LICENSE",
+      "LICENSE-CONTENT",
+      "NOTICE"
+    ],
+    "skills": {
+      "gaming-editor": {
+        "path": "skills/vidmoat/gaming-editor/SKILL.md",
+        "blob": "6abde612a17e4608039c6452a76b91c6d853b0bf",
+        "script_count": 0,
+        "references": 2,
+        "sha256": "b1d2c06f7672e95497fd4a31a04b671a93ef16290551c35948010d9f28a53cf3",
+        "mentions": [
+          "vidmoat"
+        ]
+      },
+      "music-video-editor": {
+        "path": "skills/vidmoat/music-video-editor/SKILL.md",
+        "blob": "149e0b1c82255958bfd419bd267d63aca29db83e",
+        "script_count": 1,
+        "references": 0,
+        "sha256": "27d98e2e1b3a686dd03d228e24a52bcca03805a10f24b598e779541b32bb8a40",
+        "mentions": [
+          "vidmoat"
+        ]
+      },
+      "speed-ramps": {
+        "path": "skills/vidmoat/speed-ramps/SKILL.md",
+        "blob": "fc1c00c1ef97caf846127aac52655c827af44349",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "b29adfb64b240416432167733e2afc663d033404b2e5b5ba00fb39846ac8d524",
+        "mentions": [
+          "vidmoat"
+        ]
+      },
+      "camera-motion": {
+        "path": "skills/vidmoat/camera-motion/SKILL.md",
+        "blob": "3fd027e4c98561e9970d02ab99e4b2ca5a74698e",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "18d989d488336a123f3c08d2cb86c0269e1f237b28457abe09caee3dd2437522",
+        "mentions": [
+          "vidmoat"
+        ]
+      },
+      "colourist": {
+        "path": "skills/vidmoat/colourist/SKILL.md",
+        "blob": "4e0b65c6ffdacd891927ccb5af2c5555630c74bc",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "06b045ce0edd425fb026c0e5dd9c3617642b6e532df6c26bc0af239b8011d0d4",
+        "mentions": [
+          "vidmoat"
+        ]
+      },
+      "seamless-loop": {
+        "path": "skills/vidmoat/seamless-loop/SKILL.md",
+        "blob": "a1d77116534b93076cd020def115d50174a41e10",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "7d3f6e8996a2d04595db619feb42714938ea6606af4d8b64c0b8a13454bcb6ae",
+        "mentions": [
+          "vidmoat"
+        ]
+      },
+      "layered-motion": {
+        "path": "skills/vidmoat/layered-motion/SKILL.md",
+        "blob": "8d5af3ba0591f0aaf67d677d99e2bfc7606b5c56",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "ccf6f4611e8449c232d9885cb6ef4656657236608d88eae8a4c07e58b246d0be",
+        "mentions": [
+          "vidmoat"
+        ]
+      },
+      "highlight-reel": {
+        "path": "skills/vidmoat/highlight-reel/SKILL.md",
+        "blob": "41579c384cce1d6ba87258f3870ec94a5393eee2",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "843a49eae005b83f33dd82e808eed646bf476877aff0cf3bf22f2210871446b7",
+        "mentions": [
+          "vidmoat"
+        ]
+      },
+      "trailer-editor": {
+        "path": "skills/vidmoat/trailer-editor/SKILL.md",
+        "blob": "e88a026b96112908a72fe4f7d096a31530060254",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "f0696694c3a61045a6f7eb7fe086818a6326acf5782950493781fec0e9db8057",
+        "mentions": [
+          "vidmoat"
+        ]
+      },
+      "motion-designer": {
+        "path": "skills/vidmoat/motion-designer/SKILL.md",
+        "blob": "13490063bb1d8938e4044e643ccf59ba0db60599",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "ec3047e5b6f1ddd30773c1c16c3b7ca986b4e3af2566fc23b1f15b0bc4ebb79c",
+        "mentions": [
+          "vidmoat"
+        ]
+      },
+      "sound-designer": {
+        "path": "skills/vidmoat/sound-designer/SKILL.md",
+        "blob": "3d7faadfdbe2230c757970dce6419349bd6e19d7",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "6832b110ea532c4d0aed126cb17d72166fe2069bec874b650aff18c7d9193696",
+        "mentions": [
+          "vidmoat"
+        ]
+      },
+      "accessibility-lead": {
+        "path": "skills/vidmoat/accessibility-lead/SKILL.md",
+        "blob": "0534af9e19b09049c521b3a12a2919713cdc49a2",
+        "script_count": 1,
+        "references": 0,
+        "sha256": "4a10f706e3ad2d3a6325e9b09ac0c8d8446be6ae1cb88846735203c0496a2c3e",
+        "mentions": [
+          "vidmoat"
+        ]
+      }
+    },
+    "installed": false
+  },
+  {
+    "repo": "https://github.com/gitethanwoo/video-editing",
+    "revision": "8b633c2d698410e523f95335aa6433766264cc7f",
+    "licenses": [
+      "LICENSE",
+      "NOTICE.md"
+    ],
+    "skills": {
+      "analyze-video-editing": {
+        "path": "skills/analyze-video-editing/SKILL.md",
+        "blob": "184bc5c00a4e55aaa1dd1f25b476ea82c5bea0dd",
+        "script_count": 2,
+        "references": 2,
+        "sha256": "70b9cd6f7a5ad5dc9c823a55cfd2794684ff104b58838515fc1b96d7aa753192",
+        "mentions": [
+          "Gemini"
+        ]
+      }
+    },
+    "installed": false
+  },
+  {
+    "repo": "https://github.com/iart-ai/webgl-animation-skills",
+    "revision": "e4430a8537dbc7427941ba717a6af4b5e9ca8d32",
+    "licenses": [
+      "LICENSE"
+    ],
+    "skills": {
+      "shader-glsl": {
+        "path": "skills/shader-glsl/SKILL.md",
+        "blob": "638fe6e5b8d6120ab736bfaa3d77790a74049b76",
+        "script_count": 0,
+        "references": 1,
+        "sha256": "5fbaf3066c303c2addd0c309718d4fb67c22e424091bb174bc44c5a6a86ee564",
+        "mentions": [
+          "WebGL",
+          "npx"
+        ]
+      },
+      "threejs-animation": {
+        "path": "skills/threejs-animation/SKILL.md",
+        "blob": "108fd0ba2e31f5dcdd5e6ec7c5a402fdf1bc1d6d",
+        "script_count": 0,
+        "references": 2,
+        "sha256": "5d9e36ae05b4d9fee1d665d147c37b5e726252c7935c74f692e513ed36e11a45",
+        "mentions": [
+          "WebGL",
+          "npx"
+        ]
+      },
+      "particle-system": {
+        "path": "skills/particle-system/SKILL.md",
+        "blob": "819edffebf0134bdb326dcfec02615846ae4dba2",
+        "script_count": 0,
+        "references": 1,
+        "sha256": "0cb2c5559bef8bbad82406b4e764a470d011a910e8bc2ca1757425765906ecd2",
+        "mentions": [
+          "Curl",
+          "WebGL",
+          "curl",
+          "npx"
+        ]
+      }
+    },
+    "installed": false
+  },
+  {
+    "repo": "https://github.com/Mort1d/motion-graphics-skills",
+    "revision": "7f0c3714dc81bea52644a5287c6350345009e579",
+    "licenses": [
+      "LICENSE"
+    ],
+    "skills": {
+      "motion-graphics": {
+        "path": "skills/motion-graphics/SKILL.md",
+        "blob": "259a9d2b6278a04e65f6451215d2116b7bb84b0e",
+        "script_count": 9,
+        "references": 10,
+        "sha256": "050553603fced694c32bb0bbb38e4203dfa8b7428c17bddb4c9204bad191ce1a",
+        "mentions": [
+          "FFmpeg",
+          "Remotion",
+          "WebGL",
+          "ffmpeg",
+          "npm"
+        ]
+      }
+    },
+    "installed": false
+  },
+  {
+    "repo": "https://github.com/kmilo93sd/agent-video-editor",
+    "revision": "8e32c0aff64c445ef1e2b87bc04408a34d68c973",
+    "licenses": [
+      "LICENSE"
+    ],
+    "skills": {
+      "editing-videos": {
+        "path": "skills/editing-videos/SKILL.md",
+        "blob": "8ddcbe065512bc4e026b0535a6d1f871c3f56e6b",
+        "script_count": 0,
+        "references": 8,
+        "sha256": "d2cd3ccbf95086aaa012a13242f7562a45fb1c93c4b31461e79567347049f679",
+        "mentions": [
+          "ElevenLabs",
+          "Remotion",
+          "Resolve",
+          "ffmpeg"
+        ]
+      }
+    },
+    "installed": false
+  },
+  {
+    "repo": "https://github.com/remotion-dev/skills",
+    "revision": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+    "licenses": [],
+    "skills": {
+      "remotion-best-practices": {
+        "path": "skills/remotion-best-practices/SKILL.md",
+        "blob": "7a6609b04990a00902f25584e95c60e26afc18a1",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "e5ca100fe59e22be63a8504c6dbf7952d5cce8fba4c6fa3eb3e105b3f31c6765",
+        "mentions": [
+          "Remotion",
+          "npm",
+          "npx",
+          "remotion"
+        ]
+      },
+      "remotion-markup": {
+        "path": "skills/remotion-markup/SKILL.md",
+        "blob": "46501f3b7d88c4b20ee12a34db68009b0d7fe940",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "3e492254e6114d954faf14d65e08e86088f7bf29952241fbfff84543e32ae67d",
+        "mentions": [
+          "FFmpeg",
+          "Remotion",
+          "ffmpeg",
+          "npx",
+          "remotion"
+        ]
+      },
+      "remotion-render": {
+        "path": "skills/remotion-render/SKILL.md",
+        "blob": "27cd87ca8700f373881856785c013881980ff74d",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "22ebba4643e55a3b7712304ba8588e21dbd659c674a2c0af29f122d80b3fd7ef",
+        "mentions": [
+          "Remotion",
+          "Resolve",
+          "npx",
+          "remotion"
+        ]
+      },
+      "remotion-elements": {
+        "path": "skills/remotion-elements/SKILL.md",
+        "blob": "0fac41a9a7114c676f0e97fcd89099c416e32a25",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "ec841ae440444be35b6b27a3bb85fc36bc44adaa8c4978a1090391459e862ba2",
+        "mentions": [
+          "Remotion",
+          "npx",
+          "remotion",
+          "resolve"
+        ]
+      },
+      "remotion-interactivity": {
+        "path": "skills/remotion-interactivity/SKILL.md",
+        "blob": "d7e6fd2f4fade11ca6ea5c01992ab1db42a0009e",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "97796fd64a2aadba421f93cca89fd9d4a60296b76ae34bba9eb4026b5d32e6c7",
+        "mentions": [
+          "Remotion",
+          "npm",
+          "npx",
+          "remotion"
+        ]
+      },
+      "remotion-studio": {
+        "path": "skills/remotion-studio/SKILL.md",
+        "blob": "f1df0333188468c429ae434e4c618ec44afd01fa",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "6ba810ec7d438aaecad904275b2c3c516a09b1547604017b43ac9563578951a4",
+        "mentions": [
+          "Remotion",
+          "npx",
+          "remotion"
+        ]
+      },
+      "remotion-docs": {
+        "path": "skills/remotion-docs/SKILL.md",
+        "blob": "33d85bbc49e90bcb4a901d1f26c0ed841dece3b7",
+        "script_count": 0,
+        "references": 0,
+        "sha256": "a6b5e4d744e2a90fa7c923b95e32f6e601d0b30d41f99b4c58c8ba08765a9e99",
+        "mentions": [
+          "Remotion",
+          "remotion"
+        ]
+      }
+    },
+    "installed": false
+  },
+  {
+    "repo": "https://github.com/manjisama1/am-code",
+    "revision": "9297fa4d33d7e389ee7110f1d6737d404ff6ca69",
+    "licenses": [],
+    "skills": {
+      "am-code": {
+        "path": "SKILL.md",
+        "blob": "d7d7af132316b652bb25b0bb28fe8f43abf49766",
+        "script_count": 3,
+        "references": 11,
+        "sha256": "83e04a805756b848f278f3e3b157d1641b1e5fda2307b76feec7a983f0622cb7",
+        "mentions": [
+          "npm"
+        ]
+      }
+    },
+    "installed": false
+  }
+]

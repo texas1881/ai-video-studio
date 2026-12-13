@@ -1,0 +1,821 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 492,
+  "clips": [
+    {
+      "source": "library/iss/Delta.mkv",
+      "sha256": "f19733c6d62439850e393e2fe992d806fb07c209c2738f3ba680fdfc1563a64b",
+      "source_in": 0.03333333333333333,
+      "source_out": 4.9,
+      "frames": 125,
+      "style": "Clean Cinematic",
+      "light": 0.042,
+      "motion": 11.3022,
+      "decision": "The Nile carries the eye to the right as the city moves down. Accelerate from frame 94 into the coast.",
+      "grade": 0,
+      "transition": "cut",
+      "interpolation": "nearest",
+      "shutter": 0,
+      "color": {
+        "gamma": 1.24,
+        "saturation": 1.1,
+        "highlight_recovery": 0.45,
+        "exposure": 0.13
+      },
+      "speed_bezier": [
+        [
+          0,
+          1.23,
+          [
+            0.25,
+            0,
+            0.58,
+            1
+          ]
+        ],
+        [
+          0.5,
+          1,
+          [
+            0.32,
+            0,
+            0.66,
+            1
+          ]
+        ],
+        [
+          0.75,
+          1,
+          [
+            0.34,
+            0,
+            0.77,
+            1
+          ]
+        ],
+        [
+          1,
+          1.55
+        ]
+      ]
+    },
+    {
+      "source": "library/iss/Coast.mkv",
+      "sha256": "f1a085e1ff140e17fc2994942717ca655cc003bb95234fa3703aaa2ca81c3a80",
+      "source_in": 0.7,
+      "source_out": 3.3,
+      "frames": 78,
+      "style": "Clean Cinematic",
+      "light": 0.04,
+      "motion": 9.836,
+      "decision": "The next cluster of city lights enters in the lower third and sweeps upward.",
+      "grade": 0,
+      "transition": "cut",
+      "interpolation": "nearest",
+      "shutter": 0,
+      "color": {
+        "gamma": 1.16,
+        "saturation": 1.1,
+        "highlight_recovery": 0.45,
+        "exposure": 0.13
+      }
+    },
+    {
+      "source": "library/iss/Stars.mkv",
+      "sha256": "5131737d55359a81fa8be16699e5bccfb1acb1a5e328e76335a223ec4ff7e679",
+      "source_in": 0.06666666666666667,
+      "source_out": 3.6666666666666665,
+      "frames": 108,
+      "style": "Clean Cinematic",
+      "light": 0.0519,
+      "motion": 7.7526,
+      "decision": "Cut on the thin horizon rather than dissolve two offset horizons. Hold the new sky.",
+      "grade": 0,
+      "transition": "cut",
+      "interpolation": "nearest",
+      "shutter": 0,
+      "color": {
+        "gamma": 1.17,
+        "saturation": 1.1,
+        "highlight_recovery": 0.45,
+        "exposure": 0.13
+      },
+      "transition_frames": 0
+    },
+    {
+      "source": "library/iss/Arc.mkv",
+      "sha256": "a56ee1f7a4a9c62b52ad0589ab0eb9a72501180265f9a88d5ee3f880a4ac123f",
+      "source_in": 0,
+      "source_out": 6.033,
+      "frames": 181,
+      "style": "Clean Cinematic",
+      "light": 0.0949,
+      "motion": 4.4699,
+      "grade": 0,
+      "decision": "Bass at 311 brings the green arc to the upper third. Follow the split in the auroral band with a restrained push at frame 414. Let the clouds drift to the end.",
+      "transition": "cut",
+      "shutter": 0,
+      "interpolation": "nearest",
+      "color": {
+        "gamma": 1.11,
+        "exposure": 0.19,
+        "saturation": 1.17,
+        "highlight_recovery": 0.39
+      },
+      "camera": {
+        "zoom": {
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.4,
+              1.02
+            ],
+            [
+              0.5722222222222222,
+              1.085
+            ],
+            [
+              0.86,
+              1.018
+            ],
+            [
+              1,
+              1.012
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "titles": [
+    {
+      "style": "Clean Cinematic",
+      "preset": "cinematic_minimal",
+      "text": "YÖRÜNGE",
+      "start": 6,
+      "end": 93,
+      "font": "display",
+      "size": 0.14537037037037037,
+      "mask": {
+        "type": "none"
+      },
+      "beat_scale_pulse": 0,
+      "curves": {
+        "opacity": [
+          [
+            0.0,
+            0.0,
+            "linear"
+          ],
+          [
+            0.0084,
+            0.11693788906286184,
+            "linear"
+          ],
+          [
+            0.0168,
+            0.22637042875741556,
+            "linear"
+          ],
+          [
+            0.025199999999999997,
+            0.3267833231706654,
+            "linear"
+          ],
+          [
+            0.0336,
+            0.4174569035877149,
+            "linear"
+          ],
+          [
+            0.042,
+            0.4983605769793983,
+            "linear"
+          ],
+          [
+            0.05039999999999999,
+            0.5699468245551624,
+            "linear"
+          ],
+          [
+            0.058800000000000005,
+            0.6329382350922326,
+            "linear"
+          ],
+          [
+            0.0672,
+            0.6881669979189458,
+            "linear"
+          ],
+          [
+            0.0756,
+            0.7364711417152445,
+            "linear"
+          ],
+          [
+            0.084,
+            0.778638587996022,
+            "linear"
+          ],
+          [
+            0.0924,
+            0.8153813970155198,
+            "linear"
+          ],
+          [
+            0.10079999999999999,
+            0.8473287714105331,
+            "linear"
+          ],
+          [
+            0.1092,
+            0.8750300703691056,
+            "linear"
+          ],
+          [
+            0.11760000000000001,
+            0.8989614090666427,
+            "linear"
+          ],
+          [
+            0.126,
+            0.919534636343295,
+            "linear"
+          ],
+          [
+            0.1344,
+            0.9371056157437851,
+            "linear"
+          ],
+          [
+            0.1428,
+            0.9519826676562881,
+            "linear"
+          ],
+          [
+            0.1512,
+            0.9644333879556625,
+            "linear"
+          ],
+          [
+            0.1596,
+            0.974690602292098,
+            "linear"
+          ],
+          [
+            0.168,
+            0.982957848282467,
+            "linear"
+          ],
+          [
+            0.17639999999999997,
+            0.9894134818283493,
+            "linear"
+          ],
+          [
+            0.1848,
+            0.9942144868287648,
+            "linear"
+          ],
+          [
+            0.1932,
+            0.997499555419098,
+            "linear"
+          ],
+          [
+            0.20159999999999997,
+            0.9993916066083833,
+            "linear"
+          ],
+          [
+            0.21,
+            1.0,
+            "linear"
+          ],
+          [
+            0.8,
+            1.0,
+            "linear"
+          ],
+          [
+            1.0,
+            0.0,
+            "linear"
+          ]
+        ],
+        "tracking": [
+          [
+            0,
+            0.035,
+            "ease_out"
+          ],
+          [
+            0.35,
+            0.075,
+            "smoothstep"
+          ],
+          [
+            1,
+            0.12,
+            "linear"
+          ]
+        ],
+        "y": -0.269,
+        "x": -0.027777777777777735,
+        "scale": [
+          [
+            0.0,
+            1.13,
+            "linear"
+          ],
+          [
+            0.04,
+            1.1010541222446404,
+            "linear"
+          ],
+          [
+            0.08,
+            1.0784309902457758,
+            "linear"
+          ],
+          [
+            0.12,
+            1.0608909031693678,
+            "linear"
+          ],
+          [
+            0.16,
+            1.0473064763968603,
+            "linear"
+          ],
+          [
+            0.2,
+            1.0367595815885609,
+            "linear"
+          ],
+          [
+            0.24,
+            1.0285401926200881,
+            "linear"
+          ],
+          [
+            0.28,
+            1.0221109782360955,
+            "linear"
+          ],
+          [
+            0.32,
+            1.0170674978152627,
+            "linear"
+          ],
+          [
+            0.36,
+            1.0131044842064039,
+            "linear"
+          ],
+          [
+            0.4,
+            1.0099898310267106,
+            "linear"
+          ],
+          [
+            0.44,
+            1.0075454545948486,
+            "linear"
+          ],
+          [
+            0.48,
+            1.0056333722039492,
+            "linear"
+          ],
+          [
+            0.52,
+            1.004145590474286,
+            "linear"
+          ],
+          [
+            0.56,
+            1.002996806971794,
+            "linear"
+          ],
+          [
+            0.6,
+            1.002119018624092,
+            "linear"
+          ],
+          [
+            0.64,
+            1.0014575642721886,
+            "linear"
+          ],
+          [
+            0.68,
+            1.000968179151141,
+            "linear"
+          ],
+          [
+            0.72,
+            1.0006147594479808,
+            "linear"
+          ],
+          [
+            0.76,
+            1.0003676677990283,
+            "linear"
+          ],
+          [
+            0.8,
+            1.0002024445074693,
+            "linear"
+          ],
+          [
+            0.84,
+            1.0000987905022969,
+            "linear"
+          ],
+          [
+            0.88,
+            1.0000397862038028,
+            "linear"
+          ],
+          [
+            0.92,
+            1.000011270364492,
+            "linear"
+          ],
+          [
+            0.96,
+            1.000001348749897,
+            "linear"
+          ],
+          [
+            1.0,
+            1.0,
+            "linear"
+          ]
+        ]
+      },
+      "x": 0.5,
+      "y": 0.5,
+      "anchor_center": true,
+      "stagger": false,
+      "source_layer": "1",
+      "fill": {
+        "mode": "solid",
+        "color": "#F3F6FF",
+        "opacity": 0.9294117647058824
+      },
+      "preset_reason": "explicit: cinematic_minimal (outside scene ranking)",
+      "units": {
+        "0": {
+          "y": [
+            [
+              0,
+              0.24,
+              "ease_out"
+            ],
+            [
+              0.12,
+              0,
+              "linear"
+            ]
+          ]
+        },
+        "1": {
+          "y": [
+            [
+              0,
+              0.24,
+              "ease_out"
+            ],
+            [
+              0.134,
+              0,
+              "linear"
+            ]
+          ]
+        },
+        "2": {
+          "y": [
+            [
+              0,
+              0.24,
+              "ease_out"
+            ],
+            [
+              0.148,
+              0,
+              "linear"
+            ]
+          ]
+        },
+        "3": {
+          "y": [
+            [
+              0,
+              0.24,
+              "ease_out"
+            ],
+            [
+              0.162,
+              0,
+              "linear"
+            ]
+          ]
+        },
+        "4": {
+          "y": [
+            [
+              0,
+              0.24,
+              "ease_out"
+            ],
+            [
+              0.176,
+              0,
+              "linear"
+            ]
+          ]
+        },
+        "5": {
+          "y": [
+            [
+              0,
+              0.24,
+              "ease_out"
+            ],
+            [
+              0.19,
+              0,
+              "linear"
+            ]
+          ]
+        },
+        "6": {
+          "y": [
+            [
+              0,
+              0.24,
+              "ease_out"
+            ],
+            [
+              0.20400000000000001,
+              0,
+              "linear"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "text": "NASA   /   ISS 61",
+      "start": 16,
+      "end": 93,
+      "style": "Clean Cinematic",
+      "font": "body",
+      "preset": "cinematic_minimal",
+      "x": 0.473,
+      "y": 0.157,
+      "size": 0.055,
+      "anchor_center": true,
+      "stagger": false,
+      "beat_scale_pulse": 0,
+      "mask": {
+        "type": "none"
+      },
+      "curves": {
+        "tracking": 0.13,
+        "y": 0
+      },
+      "fill": {
+        "color": "#A4EADC",
+        "mode": "solid",
+        "opacity": 1
+      },
+      "preset_reason": "explicit: cinematic_minimal (outside scene ranking)"
+    }
+  ],
+  "music": {
+    "source": "library/orbit/music-tension-22s.mp3",
+    "sha256": "7e1122d30d8dfa3b14ec4bd428f37a27f0bd1c99491a3af1a25de2962df240d7",
+    "db": -4
+  },
+  "stems": [
+    {
+      "source": "assets/sfx/whoosh-slow-soft.wav",
+      "sha256": "9eadf61f7476f2ca0a6d6acd95a7be26a2ac57ed6c0ea7e76473051a926a2baa",
+      "at": 3.714666666666667,
+      "in": 0,
+      "db": -14,
+      "role": "sfx",
+      "sync_frame": 125,
+      "sync_s": 0.452
+    },
+    {
+      "source": "assets/sfx/reverse-whoosh-medium-strong.wav",
+      "sha256": "334a35c64b5943029ab7bca0047e9f3a87d54a2fae961512ff24ccea86203d6e",
+      "at": 6.084666666666666,
+      "in": 0,
+      "db": -19,
+      "role": "sfx",
+      "sync_frame": 203,
+      "sync_s": 0.682
+    },
+    {
+      "source": "assets/sfx/impact-deep-hard.wav",
+      "sha256": "dea74b82239476a68de92aea35c5609cbb23eaf40434fff315c294daf99036af",
+      "at": 10.356666666666667,
+      "in": 0,
+      "db": -15,
+      "role": "sfx",
+      "sync_frame": 311,
+      "sync_s": 0.01
+    },
+    {
+      "source": "assets/sfx/riser-1s-strong.wav",
+      "sha256": "fc8bcec731b4f0bc0bfa7f7d82c96efdaf3d1f807dbd02bb2b87ef27a8adebc3",
+      "at": 12.816,
+      "in": 0,
+      "db": -21,
+      "role": "sfx",
+      "sync_frame": 414,
+      "sync_s": 0.984
+    },
+    {
+      "source": "assets/sfx/cinematic-drum-big.wav",
+      "sha256": "1f6f457da20a1ec5362d8823926a4faa8f70b3e5a61d18894642022442fafbd1",
+      "at": 13.789000000000001,
+      "in": 0,
+      "db": -15,
+      "role": "sfx",
+      "sync_frame": 414,
+      "sync_s": 0.011
+    }
+  ],
+  "beat_frames": [
+    2,
+    16,
+    32,
+    47,
+    63,
+    78,
+    94,
+    109,
+    125,
+    140,
+    156,
+    172,
+    187,
+    203,
+    218,
+    234,
+    249,
+    265,
+    280,
+    296,
+    311,
+    327,
+    342,
+    358,
+    373,
+    389,
+    402,
+    414,
+    430,
+    445,
+    461,
+    477
+  ],
+  "preferences": {
+    "shot_seconds": 3.2
+  },
+  "opening_candidates": [
+    {
+      "source": "library/iss/Delta.mkv",
+      "at": 0.0,
+      "score": 3.5,
+      "motion": 11.3022,
+      "detail": 787.6853,
+      "selected": true,
+      "reason": "Readable river on frame one; clean upper field for the title."
+    },
+    {
+      "source": "library/iss/Coast.mkv",
+      "at": 0.0,
+      "score": 3.498,
+      "motion": 9.836,
+      "detail": 315.2791,
+      "selected": false,
+      "reason": "Lights enter late; use the rising city as a counter-move after the delta."
+    }
+  ],
+  "direction": "cinematic",
+  "fx": {
+    "impacts": [
+      {
+        "kind": "zoom",
+        "frame": 414,
+        "duration": 17,
+        "amount": 0.023,
+        "decay": 2.5
+      }
+    ],
+    "overlays": [
+      {
+        "kind": "prism",
+        "start": 119,
+        "end": 132,
+        "amount": 0.19,
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "imports": [
+    {
+      "sha256": "6ae848b44f1a6777b2ce4b10986bbb3dd5d3d29e9ce072d716d90c30ce8c3362",
+      "canvas": [
+        1080.0,
+        1920.0
+      ],
+      "time_unit": "layer ms assumed",
+      "direct": [
+        [
+          "1",
+          "text"
+        ]
+      ],
+      "converted": [
+        [
+          "1",
+          "location",
+          "normalized, cubic sampled at 25 intervals"
+        ],
+        [
+          "1",
+          "opacity",
+          "normalized, cubic sampled at 25 intervals"
+        ],
+        [
+          "1",
+          "scale",
+          "normalized, cubic sampled at 25 intervals"
+        ]
+      ],
+      "approximate": [
+        [
+          "1",
+          "font, center anchor and text metrics"
+        ]
+      ],
+      "unsupported": [],
+      "layers": [
+        {
+          "id": "1",
+          "tag": "text",
+          "parent": null,
+          "blend": "normal",
+          "times": [
+            "200",
+            "3100"
+          ],
+          "effects": [],
+          "children": [],
+          "properties": []
+        }
+      ],
+      "markers": [],
+      "declared_totalTime": "3100",
+      "declared_fps": "30"
+    }
+  ],
+  "fade_in_s": 0.025,
+  "fade_out_s": 0.79,
+  "credits": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. https://eol.jsc.nasa.gov/ | Music: Fupi - Elevate (CC0) | Sound effects: Wyzowl (CC0)",
+  "typography_context": {
+    "light": 0.0572,
+    "energy": 0.5,
+    "motion": 8.340175,
+    "warmth": 0.0,
+    "bpm": 114.844,
+    "auto_preset": true,
+    "style": "Clean Cinematic"
+  }
+}

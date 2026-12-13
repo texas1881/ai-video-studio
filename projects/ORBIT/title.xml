@@ -1,0 +1,11 @@
+<scene width="1080" height="1920" fps="30" totalTime="3100">
+  <text id="1" startTime="200" endTime="3100" size="157">
+    <content>YÖRÜNGE</content>
+    <fillColor value="#EDF3F6FF"/>
+    <transform>
+      <location value="510,468"/>
+      <opacity><kf t="0" v="0" e="cubicBezier 0.2 0.6 0.4 1"/><kf t="0.21" v="1"/><kf t="0.80" v="1"/><kf t="1" v="0"/></opacity>
+      <scale><kf t="0" v="1.13" e="cubicBezier 0.16 1 0.38 1"/><kf t="1" v="1"/></scale>
+    </transform>
+  </text>
+</scene>

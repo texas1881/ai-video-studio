@@ -1,0 +1,57 @@
+{
+  "palette": {
+    "ink": "#070B17",
+    "pink": "#FF4FD8",
+    "cyan": "#35D6FF",
+    "violet": "#7A5CFF",
+    "orange": "#FF8A3D",
+    "gold": "#FFD166",
+    "paper": "#F5F7FF"
+  },
+  "fonts": {
+    "display": {
+      "family": "Bebas Neue",
+      "path": "bebasneue/BebasNeue-Regular.ttf",
+      "weight": 400
+    },
+    "accent": {
+      "family": "Montserrat",
+      "path": "montserrat/Montserrat-Variable.ttf",
+      "weight": 800
+    },
+    "body": {
+      "family": "Outfit",
+      "path": "outfit/Outfit-Variable.ttf",
+      "weight": 550
+    }
+  },
+  "styles": {
+    "Night Neon": {
+      "shadow": "violet",
+      "light": "cyan",
+      "accent": "pink",
+      "font": "display",
+      "contrast": 1.11,
+      "saturation": 1.12,
+      "tint": 0.14
+    },
+    "Sunset Heat": {
+      "shadow": "pink",
+      "light": "gold",
+      "accent": "orange",
+      "font": "accent",
+      "contrast": 1.06,
+      "saturation": 1.08,
+      "tint": 0.115
+    },
+    "Clean Cinematic": {
+      "shadow": "ink",
+      "light": "paper",
+      "accent": "cyan",
+      "font": "body",
+      "contrast": 1.045,
+      "saturation": 0.97,
+      "tint": 0.045
+    }
+  }
+}

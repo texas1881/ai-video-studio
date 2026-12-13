@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><canvas width="1920" height="1080"></canvas>
+<script>
+const surface=document.querySelector("canvas"),ctx=surface.getContext("2d");
+const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
+const lines=canvas(1920,1080),g=lines.getContext("2d"),small=canvas(480,270),sg=small.getContext('2d');
+function ease(t,a,b,x=0,y=1){let f=Math.max(0,Math.min(1,(t-a)/(b-a)));return x+(y-x)*f*f*(3-2*f)}
+function orb(t){
+let shift=ease(t,2.42,3.78),end=ease(t,5.95,7.48);
+let ox=960+460*(1-2*shift)*(1-end),oy=540-152*end;
+g.clearRect(0,0,1920,1080);g.globalCompositeOperation="lighter";g.lineJoin="round";
+for(let i=0;i<48;i++){
+let u=i/47,c=Math.cos,s=Math.sin;
+let k=ease(t,5.95+u*.32,7.48+u*.2);
+let twist=2.3*u+t*.72+1.65*shift+.42*s(t*1.45+3*u);
+let r=290+102*u,h=.62+.24*s(4*u-t*.94);
+let z=1+3.45*ease(t,2.32,3.04)-3.45*ease(t,3.04,3.85)+2.8*ease(t,5.4,6)-2.8*ease(t,6,7.25);
+let rr=68+71*u+3*s(2*t+u*3);
+g.beginPath();
+for(let j=0;j<144;j++){
+let a=j*Math.PI/72,b=a+u*1.3;
+let x=r*c(b)+73*c(2*b+3*u+t)+150*(u-.5),y=h*r*s(b)+50*s(2*b+4*u-t)+125*(u-.5);
+g.lineTo(ox+(1-k)*z*(x*c(twist)-y*s(twist))+k*(rr*(c(a)+.225*c(2*a))-22),oy+(1-k)*z*(x*s(twist)+y*c(twist))+k*rr*(s(a)-.225*s(2*a)))}
+g.closePath();g.strokeStyle=`rgba(${36+122*(1-u)**2},${31+133*u*u},255,${(.56+.42*c(u*6.28)**8)*(1-.47*k)})`;
+g.lineWidth=(i%12===0?3.3:1.85)*(1-.42*k);g.stroke()
+}
+sg.clearRect(0,0,480,270);sg.drawImage(lines,0,0,480,270);
+ctx.save();ctx.globalCompositeOperation='lighter';
+for(let [blur,alpha] of [[23,.85],[4,1.2]]){ctx.globalAlpha=Math.min(alpha,1);ctx.save();ctx.scale(4,4);ctx.filter=`blur(${blur}px)`;ctx.drawImage(small,0,0);ctx.restore()}
+ctx.globalAlpha=1;ctx.drawImage(lines,0,0);ctx.restore()
+}
+function title(t,word,start,stop,x,y,size,spacing,center=false){
+ctx.save();ctx.font=`bold ${size}px Arial`;ctx.fillStyle='#f5f6ff';
+let width=ctx.measureText(word).width+spacing*(word.length-1);
+if(center)x-=width/2;
+for(let j=0;j<word.length;j++){
+let u=ease(t,start+j*.043,start+j*.043+.56),v=ease(t,stop+j*.022,stop+.38+j*.022);
+if(u===0||v===1)continue;
+let dx=ctx.measureText(word.slice(0,j)).width+j*spacing;
+ctx.globalAlpha=(1-v)*u;let blur=Math.sin(Math.PI*(u-v))*size*.028;ctx.filter=blur>.2?`blur(${blur}px)`:'none';
+ctx.fillStyle=word[j]==='.'?'#786dff':'#f5f6ff';
+ctx.fillText(word[j],x+dx,y+size*.56*((1-u)**2-v*v))
+}ctx.restore()
+}
+function draw(t){
+ctx.fillStyle='#020309';ctx.fillRect(0,0,1920,1080);
+for(let [x,y,r,color] of [[1420+380*Math.cos(t*.71),680+130*Math.sin(t*1.25),880,'#06164c'],[610+380*Math.cos(t*.71),380+130*Math.sin(t*1.25),790,'#200c41']]){
+let a=ctx.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,color);a.addColorStop(1,'transparent');ctx.fillStyle=a;ctx.fillRect(0,0,1920,1080)}
+orb(t);
+title(t,"Imagine.",.12,2.19,126,591,190,-11);
+title(t,"Create.",3.34,5.25,1060,591,190,-11);
+title(t,"AI VIDEO STUDIO",6.89,11,960,686,112,-4,true);
+ctx.globalAlpha=.64*(1-ease(t,5.24,5.79));ctx.font='21px Consolas';ctx.fillStyle='#bacfff';
+ctx.fillText('AI  /  VIDEO STUDIO',124,109);
+ctx.fillText('0'+(t<3?1:2)+'   —   02',1656,109);
+for(let i=0;i<65;i++){ctx.fillStyle=i<=t*64/5.8?'#95abff':'#484c77';ctx.fillRect(124+i*26,972,2,i%8===0?15:5)}
+ctx.globalAlpha=1
+}
+(async()=>{
+for(const f of FRAMES){
+draw(f/30);
+const blob=await new Promise(resolve=>surface.toBlob(resolve,'image/png'));
+const result=await fetch('/FRAME/'+f,{method:'POST',body:blob});
+if(!result.ok)throw Error(result.status)
+}
+})()
+</script>

@@ -1,0 +1,82 @@
+[
+  {
+    "path": "library/looks/Clipabay - Soft Pastel.cube",
+    "creator": "clipabay",
+    "license": "CC0-1.0",
+    "terms": "library/looks/clipabay_LICENSE.txt",
+    "source_url": "https://clipabay.com/free-luts",
+    "version": "fda079f1905d154f8b6a9351fcdfd9d50354552cd47cc5b29b202328cacfdd0b",
+    "sha256": "9d7d1d9c0784878f5dc2bd1c992c3567093239b5e30ae5dc1dded5d922f05449",
+    "profile": "Rec.709 SDR"
+  },
+  {
+    "path": "library/looks/Clipabay - Neon Night.cube",
+    "creator": "clipabay",
+    "license": "CC0-1.0",
+    "terms": "library/looks/clipabay_LICENSE.txt",
+    "source_url": "https://clipabay.com/free-luts",
+    "version": "fda079f1905d154f8b6a9351fcdfd9d50354552cd47cc5b29b202328cacfdd0b",
+    "sha256": "6711df9fa8a7b0e4605c81176e4d6aa1067827f41fabd25fe63ac531bb8f3584",
+    "profile": "Rec.709 SDR"
+  },
+  {
+    "path": "library/looks/Clipabay - Golden Hour.cube",
+    "creator": "clipabay",
+    "license": "CC0-1.0",
+    "terms": "library/looks/clipabay_LICENSE.txt",
+    "source_url": "https://clipabay.com/free-luts",
+    "version": "fda079f1905d154f8b6a9351fcdfd9d50354552cd47cc5b29b202328cacfdd0b",
+    "sha256": "a762d1736ed4ed67ba7f99a682865b76430a878d91906799556ac2a7ff29b042",
+    "profile": "Rec.709 SDR"
+  },
+  {
+    "path": "library/looks/Clipabay - Clean Punch.cube",
+    "creator": "clipabay",
+    "license": "CC0-1.0",
+    "terms": "library/looks/clipabay_LICENSE.txt",
+    "source_url": "https://clipabay.com/free-luts",
+    "version": "fda079f1905d154f8b6a9351fcdfd9d50354552cd47cc5b29b202328cacfdd0b",
+    "sha256": "588a7101cf27ce3fe9803e61b00387ae6ff5544047d2fff71064fa2365760ddd",
+    "profile": "Rec.709 SDR"
+  },
+  {
+    "path": "library/looks/Clipabay - Noir BW.cube",
+    "creator": "clipabay",
+    "license": "CC0-1.0",
+    "terms": "library/looks/clipabay_LICENSE.txt",
+    "source_url": "https://clipabay.com/free-luts",
+    "version": "fda079f1905d154f8b6a9351fcdfd9d50354552cd47cc5b29b202328cacfdd0b",
+    "sha256": "dab73022b949503df9783534ddfb7c1ef64d2ec7e8b4fd59b4b167ac906b8271",
+    "profile": "Rec.709 SDR"
+  },
+  {
+    "path": "library/looks/DAEDAL_03_Nordic.cube",
+    "creator": "daedal",
+    "license": "CC0-1.0",
+    "terms": "library/looks/daedal_LICENSE.txt",
+    "source_url": "https://daedal.art/resources/cinematic-pack/",
+    "version": "cbece54c88dd4189b86416359686431099c9914638633f42dac11b00ab7296f6",
+    "sha256": "2f2d25513d745740d859c2984400d7b627521687b7bc6281fb01f9aec3664fa1",
+    "profile": "Rec.709 SDR"
+  },
+  {
+    "path": "library/looks/DAEDAL_06_Bleach_Bypass.cube",
+    "creator": "daedal",
+    "license": "CC0-1.0",
+    "terms": "library/looks/daedal_LICENSE.txt",
+    "source_url": "https://daedal.art/resources/cinematic-pack/",
+    "version": "cbece54c88dd4189b86416359686431099c9914638633f42dac11b00ab7296f6",
+    "sha256": "91697ef969adc6030286e1dc0283222e625a398b75111f7a09771e27fae50dc1",
+    "profile": "Rec.709 SDR"
+  },
+  {
+    "path": "library/looks/DAEDAL_07_Night_City.cube",
+    "creator": "daedal",
+    "license": "CC0-1.0",
+    "terms": "library/looks/daedal_LICENSE.txt",
+    "source_url": "https://daedal.art/resources/cinematic-pack/",
+    "version": "cbece54c88dd4189b86416359686431099c9914638633f42dac11b00ab7296f6",
+    "sha256": "09eec6d97a01d1758b87ada22152931810fcc2028e8e1d2dfaa3602eef5a522e",
+    "profile": "Rec.709 SDR"
+  }
+]

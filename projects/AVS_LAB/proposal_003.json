@@ -1,0 +1,702 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frames": 180,
+  "clips": [
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "sha256": "8efd21db9993c1ce06751ea0f21cd07d4d9e86286529f670175ed787b231b932",
+      "source_in": 0.0,
+      "source_out": 6.0,
+      "frames": 180,
+      "style": "Clean Cinematic",
+      "energy": 1,
+      "light": 0.5148,
+      "motion": 7.5976,
+      "transition": "cut",
+      "transition_frames": 7,
+      "speed": [
+        [
+          0,
+          1
+        ],
+        [
+          0.209,
+          1.6
+        ],
+        [
+          0.418,
+          0.54
+        ],
+        [
+          0.709,
+          0.82
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "interpolation": "flow",
+      "shutter": 90,
+      "grade": 1,
+      "game_db": -12,
+      "decision": "frames 0:180; light 0.5148, motion 7.5976, energy 1.00, Clean Cinematic"
+    }
+  ],
+  "titles": [
+    {
+      "font": "barlow_extrabold_italic",
+      "size": 0.145,
+      "fill": {
+        "mode": "solid",
+        "color": "paper",
+        "opacity": 1.0
+      },
+      "shadow3d": {
+        "depth": 7,
+        "angle": 160,
+        "color": "ink",
+        "rim": "orange"
+      },
+      "echo": {
+        "count": 6,
+        "dx": -22,
+        "dy": 6,
+        "scale_step": -0.035,
+        "decay": 0.62,
+        "stroke_only": true,
+        "color": "pink"
+      },
+      "motion_blur": {
+        "samples": 7,
+        "angle": 6,
+        "strength": 16
+      },
+      "chromatic": {
+        "offset": 4.5,
+        "angle": 4,
+        "pulse_on_beat": true
+      },
+      "mask": {
+        "type": "diagonal_slash",
+        "feather": 0.12
+      },
+      "curves": {
+        "scale": [
+          [
+            0.0,
+            0.84,
+            "back_out"
+          ],
+          [
+            0.22,
+            1.0,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            1.04,
+            "linear"
+          ]
+        ],
+        "x": [
+          [
+            0.0,
+            -0.17,
+            "expo_out"
+          ],
+          [
+            0.3,
+            0.0,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            0.02,
+            "linear"
+          ]
+        ],
+        "rotation": [
+          [
+            0.0,
+            -5.0,
+            "expo_out"
+          ],
+          [
+            0.3,
+            0.0,
+            "back_out"
+          ],
+          [
+            1.0,
+            1.4,
+            "linear"
+          ]
+        ],
+        "opacity": [
+          [
+            0.0,
+            0.0,
+            "ease_out"
+          ],
+          [
+            0.14,
+            1.0,
+            "ease_out"
+          ],
+          [
+            0.86,
+            1.0,
+            "linear"
+          ],
+          [
+            1.0,
+            0.0,
+            "ease_in"
+          ]
+        ],
+        "tracking": [
+          [
+            0.0,
+            -0.02,
+            "ease_out"
+          ],
+          [
+            0.35,
+            0.04,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            0.075,
+            "linear"
+          ]
+        ],
+        "mask_progress": [
+          [
+            0.0,
+            0.0,
+            "expo_out"
+          ],
+          [
+            0.28,
+            1.0,
+            "expo_out"
+          ],
+          [
+            1.0,
+            1.0,
+            "linear"
+          ]
+        ]
+      },
+      "text": "GECE VARDİYASI",
+      "style": "Clean Cinematic",
+      "start": 2,
+      "end": 45,
+      "words": [
+        {
+          "text": "GECE",
+          "start": 2,
+          "end": 23,
+          "beat_accent": true
+        },
+        {
+          "text": "VARDİYASI",
+          "start": 23,
+          "end": 45,
+          "beat_accent": false
+        }
+      ],
+      "beat_frames": [
+        2,
+        15,
+        30,
+        45
+      ],
+      "preset": "velocity_impact",
+      "preset_reason": "velocity_impact: mid-lit / fast / high-energy / cool / 120 bpm (fit 0.89)"
+    },
+    {
+      "font": "display",
+      "size": 0.155,
+      "fill": {
+        "mode": "solid",
+        "color": "paper",
+        "opacity": 0.96
+      },
+      "shadow3d": {
+        "depth": 5,
+        "angle": 135,
+        "color": "ink",
+        "rim": "violet"
+      },
+      "perspective": {
+        "rotate_x": 16,
+        "rotate_y": -22,
+        "skew_x": -6,
+        "distance": 780
+      },
+      "mask": {
+        "type": "wipe_right",
+        "feather": 0.16
+      },
+      "curves": {
+        "opacity": [
+          [
+            0.0,
+            0.0,
+            "ease_out"
+          ],
+          [
+            0.14,
+            1.0,
+            "ease_out"
+          ],
+          [
+            0.86,
+            1.0,
+            "linear"
+          ],
+          [
+            1.0,
+            0.0,
+            "ease_in"
+          ]
+        ],
+        "perspective_rx": [
+          [
+            0.0,
+            34.0,
+            "expo_out"
+          ],
+          [
+            0.42,
+            16.0,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            6.0,
+            "linear"
+          ]
+        ],
+        "perspective_ry": [
+          [
+            0.0,
+            -42.0,
+            "expo_out"
+          ],
+          [
+            0.42,
+            -22.0,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            -8.0,
+            "linear"
+          ]
+        ],
+        "y": [
+          [
+            0.0,
+            0.035,
+            "ease_out"
+          ],
+          [
+            1.0,
+            -0.008,
+            "linear"
+          ]
+        ],
+        "scale": [
+          [
+            0.0,
+            0.84,
+            "back_out"
+          ],
+          [
+            0.22,
+            1.0,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            1.04,
+            "linear"
+          ]
+        ],
+        "tracking": [
+          [
+            0.0,
+            -0.02,
+            "ease_out"
+          ],
+          [
+            0.35,
+            0.04,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            0.075,
+            "linear"
+          ]
+        ],
+        "mask_progress": [
+          [
+            0.0,
+            0.0,
+            "expo_out"
+          ],
+          [
+            0.28,
+            1.0,
+            "expo_out"
+          ],
+          [
+            1.0,
+            1.0,
+            "linear"
+          ]
+        ]
+      },
+      "text": "TURKUAZ YOL",
+      "style": "Clean Cinematic",
+      "start": 45,
+      "end": 90,
+      "words": [
+        {
+          "text": "TURKUAZ",
+          "start": 45,
+          "end": 67,
+          "beat_accent": true
+        },
+        {
+          "text": "YOL",
+          "start": 67,
+          "end": 90,
+          "beat_accent": false
+        }
+      ],
+      "beat_frames": [
+        45,
+        60,
+        75,
+        90
+      ],
+      "preset": "scene_perspective",
+      "preset_reason": "scene_perspective: mid-lit / fast / high-energy / cool / 120 bpm (fit 0.82)"
+    },
+    {
+      "font": "montserrat_black_italic",
+      "size": 0.135,
+      "fill": {
+        "mode": "gradient",
+        "colors": [
+          "gold",
+          "orange",
+          "pink"
+        ],
+        "angle": 95,
+        "opacity": 0.94
+      },
+      "echo": {
+        "count": 4,
+        "dx": -16,
+        "dy": 4,
+        "scale_step": -0.03,
+        "decay": 0.58,
+        "stroke_only": true,
+        "color": "cyan"
+      },
+      "motion_blur": {
+        "samples": 5,
+        "angle": 0,
+        "strength": 10
+      },
+      "perspective": {
+        "rotate_x": 14,
+        "rotate_y": -18,
+        "skew_x": -8,
+        "distance": 850
+      },
+      "text": "HIZLI DÖNÜŞ",
+      "style": "Clean Cinematic",
+      "start": 90,
+      "end": 135,
+      "words": [
+        {
+          "text": "HIZLI",
+          "start": 90,
+          "end": 112,
+          "beat_accent": true
+        },
+        {
+          "text": "DÖNÜŞ",
+          "start": 112,
+          "end": 135,
+          "beat_accent": false
+        }
+      ],
+      "beat_frames": [
+        90,
+        105,
+        120,
+        135
+      ],
+      "curves": {
+        "opacity": [
+          [
+            0.0,
+            0.0,
+            "ease_out"
+          ],
+          [
+            0.14,
+            1.0,
+            "ease_out"
+          ],
+          [
+            0.86,
+            1.0,
+            "linear"
+          ],
+          [
+            1.0,
+            0.0,
+            "ease_in"
+          ]
+        ],
+        "scale": [
+          [
+            0.0,
+            0.84,
+            "back_out"
+          ],
+          [
+            0.22,
+            1.0,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            1.04,
+            "linear"
+          ]
+        ],
+        "tracking": [
+          [
+            0.0,
+            -0.02,
+            "ease_out"
+          ],
+          [
+            0.35,
+            0.04,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            0.075,
+            "linear"
+          ]
+        ],
+        "mask_progress": [
+          [
+            0.0,
+            0.0,
+            "expo_out"
+          ],
+          [
+            0.28,
+            1.0,
+            "expo_out"
+          ],
+          [
+            1.0,
+            1.0,
+            "linear"
+          ]
+        ]
+      },
+      "preset": "velocity_echo_italic",
+      "preset_reason": "velocity_echo_italic: mid-lit / fast / high-energy / cool / 120 bpm (fit 0.75)"
+    },
+    {
+      "font": "anton",
+      "size": 0.16,
+      "scrim": false,
+      "underline": false,
+      "fill": {
+        "mode": "outline",
+        "color": "ink",
+        "opacity": 0.1
+      },
+      "outline": {
+        "width": 3.6,
+        "color": "paper",
+        "opacity": 0.98
+      },
+      "mask": {
+        "type": "center_split",
+        "feather": 0.18
+      },
+      "curves": {
+        "opacity": [
+          [
+            0.0,
+            0.0,
+            "ease_out"
+          ],
+          [
+            0.14,
+            1.0,
+            "ease_out"
+          ],
+          [
+            0.86,
+            1.0,
+            "linear"
+          ],
+          [
+            1.0,
+            0.0,
+            "ease_in"
+          ]
+        ],
+        "stroke_width": [
+          [
+            0.0,
+            6.5,
+            "expo_out"
+          ],
+          [
+            0.3,
+            3.6,
+            "smoothstep"
+          ],
+          [
+            0.72,
+            3.6,
+            "linear"
+          ],
+          [
+            1.0,
+            1.4,
+            "ease_in"
+          ]
+        ],
+        "tracking": [
+          [
+            0.0,
+            -0.02,
+            "ease_out"
+          ],
+          [
+            0.35,
+            0.04,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            0.075,
+            "linear"
+          ]
+        ],
+        "scale": [
+          [
+            0.0,
+            0.84,
+            "back_out"
+          ],
+          [
+            0.22,
+            1.0,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            1.04,
+            "linear"
+          ]
+        ],
+        "mask_progress": [
+          [
+            0.0,
+            0.0,
+            "expo_out"
+          ],
+          [
+            0.28,
+            1.0,
+            "expo_out"
+          ],
+          [
+            1.0,
+            1.0,
+            "linear"
+          ]
+        ]
+      },
+      "text": "SON IŞIK",
+      "style": "Clean Cinematic",
+      "start": 135,
+      "end": 180,
+      "words": [
+        {
+          "text": "SON",
+          "start": 135,
+          "end": 157,
+          "beat_accent": true
+        },
+        {
+          "text": "IŞIK",
+          "start": 157,
+          "end": 180,
+          "beat_accent": false
+        }
+      ],
+      "beat_frames": [
+        135,
+        150,
+        165
+      ],
+      "preset": "outline_typography",
+      "preset_reason": "outline_typography: mid-lit / fast / high-energy / cool / 120 bpm (fit 0.74)"
+    }
+  ],
+  "music": {
+    "source": "assets/Premiere_QA_120bpm.mp4",
+    "sha256": "8efd21db9993c1ce06751ea0f21cd07d4d9e86286529f670175ed787b231b932",
+    "db": -4
+  },
+  "stems": [],
+  "beat_frames": [
+    2,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165
+  ],
+  "preferences": {},
+  "typography_context": {
+    "light": 0.5148,
+    "energy": 1.0,
+    "motion": 7.5976,
+    "warmth": -0.0227,
+    "bpm": 120.185,
+    "auto_preset": true,
+    "style": "Clean Cinematic"
+  }
+}

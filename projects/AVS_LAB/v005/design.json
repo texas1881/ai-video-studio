@@ -1,0 +1,224 @@
+{
+  "palette": {
+    "ink": "#070B17",
+    "pink": "#FF4FD8",
+    "cyan": "#35D6FF",
+    "violet": "#7A5CFF",
+    "orange": "#FF8A3D",
+    "gold": "#FFD166",
+    "paper": "#F5F7FF"
+  },
+  "fonts": {
+    "display": {
+      "family": "Bebas Neue",
+      "path": "bebasneue/BebasNeue-Regular.ttf",
+      "weight": 400,
+      "style": "normal",
+      "license": "SIL OFL 1.1"
+    },
+    "accent": {
+      "family": "Montserrat",
+      "path": "montserrat/Montserrat-Variable.ttf",
+      "weight": 800,
+      "style": "normal",
+      "license": "SIL OFL 1.1"
+    },
+    "body": {
+      "family": "Outfit",
+      "path": "outfit/Outfit-Variable.ttf",
+      "weight": 550,
+      "style": "normal",
+      "license": "SIL OFL 1.1"
+    },
+    "montserrat_black_italic": {
+      "family": "Montserrat Italic",
+      "path": "montserrat/Montserrat-Italic-Variable.ttf",
+      "weight": 900,
+      "style": "italic",
+      "license": "SIL OFL 1.1"
+    },
+    "barlow_extrabold_italic": {
+      "family": "Barlow Condensed",
+      "path": "barlowcondensed/BarlowCondensed-ExtraBoldItalic.ttf",
+      "weight": 800,
+      "style": "italic",
+      "license": "SIL OFL 1.1"
+    },
+    "anton": {
+      "family": "Anton",
+      "path": "anton/Anton-Regular.ttf",
+      "weight": 400,
+      "style": "normal",
+      "license": "SIL OFL 1.1"
+    },
+    "marker": {
+      "family": "Permanent Marker",
+      "path": "permanentmarker/PermanentMarker-Regular.ttf",
+      "weight": 400,
+      "style": "normal",
+      "license": "Apache-2.0",
+      "missing_turkish_glyphs": [
+        "İ",
+        "Ş",
+        "ş",
+        "Ğ",
+        "ğ"
+      ],
+      "fallback": "accent"
+    }
+  },
+  "styles": {
+    "Night Neon": {
+      "shadow": "violet",
+      "light": "cyan",
+      "accent": "pink",
+      "font": "display",
+      "contrast": 1.11,
+      "saturation": 1.12,
+      "tint": 0.14
+    },
+    "Sunset Heat": {
+      "shadow": "pink",
+      "light": "gold",
+      "accent": "orange",
+      "font": "accent",
+      "contrast": 1.06,
+      "saturation": 1.08,
+      "tint": 0.115
+    },
+    "Clean Cinematic": {
+      "shadow": "ink",
+      "light": "paper",
+      "accent": "cyan",
+      "font": "body",
+      "contrast": 1.045,
+      "saturation": 0.97,
+      "tint": 0.045
+    }
+  },
+  "typography_presets": {
+    "vice_neon_impact": {
+      "font": "anton",
+      "size": 0.15,
+      "fill": {
+        "mode": "gradient",
+        "colors": [
+          "pink",
+          "cyan"
+        ],
+        "angle": 115,
+        "opacity": 0.96
+      },
+      "neon": {
+        "color": "pink",
+        "secondary": "cyan",
+        "radius": 26,
+        "intensity": 1.25,
+        "pulse_on_beat": true
+      },
+      "shadow3d": {
+        "depth": 8,
+        "angle": 135,
+        "color": "ink"
+      },
+      "chromatic": {
+        "offset": 3.5,
+        "angle": 0,
+        "pulse_on_beat": true
+      },
+      "mask": {
+        "type": "wipe_right",
+        "feather": 0.14
+      }
+    },
+    "velocity_echo_italic": {
+      "font": "montserrat_black_italic",
+      "size": 0.135,
+      "fill": {
+        "mode": "gradient",
+        "colors": [
+          "gold",
+          "orange",
+          "pink"
+        ],
+        "angle": 95,
+        "opacity": 0.94
+      },
+      "echo": {
+        "count": 4,
+        "dx": -16,
+        "dy": 4,
+        "scale_step": -0.03,
+        "decay": 0.58,
+        "stroke_only": true,
+        "color": "cyan"
+      },
+      "motion_blur": {
+        "samples": 5,
+        "angle": 0,
+        "strength": 10
+      },
+      "perspective": {
+        "rotate_x": 14,
+        "rotate_y": -18,
+        "skew_x": -8,
+        "distance": 850
+      }
+    },
+    "glass_hud_sub": {
+      "font": "barlow_extrabold_italic",
+      "size": 0.11,
+      "fill": {
+        "mode": "solid",
+        "color": "paper",
+        "opacity": 0.78
+      },
+      "glass": {
+        "enabled": true,
+        "tint": "cyan",
+        "opacity": 0.22,
+        "border_opacity": 0.55,
+        "highlight": 0.65,
+        "padding_x": 0.38,
+        "padding_y": 0.18,
+        "radius": 14
+      },
+      "inner_shadow": {
+        "dx": 2,
+        "dy": 3,
+        "blur": 4,
+        "color": "ink",
+        "opacity": 0.75
+      },
+      "outline": {
+        "width": 1.5,
+        "color": "cyan",
+        "opacity": 0.85
+      }
+    },
+    "hollow_street_marker": {
+      "font": "marker",
+      "size": 0.13,
+      "fill": {
+        "mode": "outline",
+        "opacity": 0.12,
+        "color": "paper"
+      },
+      "outline": {
+        "width": 3.2,
+        "color": "gold",
+        "opacity": 0.96
+      },
+      "neon": {
+        "color": "orange",
+        "secondary": "pink",
+        "radius": 18,
+        "intensity": 0.9
+      },
+      "mask": {
+        "type": "center_split",
+        "feather": 0.16
+      }
+    }
+  }
+}

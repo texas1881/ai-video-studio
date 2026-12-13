@@ -1,0 +1,443 @@
+{
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "start_time": "0.000000",
+      "duration": "7.000000",
+      "nb_read_frames": "210"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "7.000000",
+      "nb_read_frames": "329"
+    }
+  ],
+  "format": {
+    "duration": "7.000000",
+    "size": "9348156"
+  },
+  "review": [
+    "Verify typography on scene: cinematic_minimal, ghost_typography, soft_transparent"
+  ],
+  "lufs": -14.0,
+  "true_peak": -3.9,
+  "sha256": "79f19ec5507e60aaa110321ffe6c9772562101012562a68e37a5da825dee4c82",
+  "decoded": true,
+  "typography": [
+    {
+      "index": 0,
+      "text": "GHOST OF THE BAY",
+      "preset": "ghost_typography",
+      "preset_reason": "explicit: ghost_typography (outside scene ranking)",
+      "readability": {
+        "style": "Night Neon",
+        "contrast": 4.09,
+        "effective_contrast": 3.02,
+        "fill_opacity": 0.42,
+        "size": 0.17,
+        "smooth": {
+          "opacity": {
+            "max_step": 0.3634,
+            "max_jump_ratio": 1.57,
+            "jerk": 0.132,
+            "ok": true
+          },
+          "blur": {
+            "max_step": 0.231,
+            "max_jump_ratio": 1.43,
+            "jerk": 0.07,
+            "ok": true
+          },
+          "scale": {
+            "max_step": 0.0612,
+            "max_jump_ratio": 1.04,
+            "jerk": 0.0025,
+            "ok": true
+          },
+          "tracking": {
+            "max_step": 0.0312,
+            "max_jump_ratio": 1.0,
+            "jerk": 0.0025,
+            "ok": true
+          }
+        },
+        "ok": true,
+        "notes": [
+          "translucent fill (opacity 0.42) lowers effective contrast"
+        ]
+      },
+      "harmony": {
+        "to_accent": 172.8,
+        "to_light": 194.8,
+        "to_shadow": 197.9,
+        "family": "deliberate_contrast"
+      },
+      "ok": false,
+      "verify": [
+        "deliberate color contrast with low effective contrast: verify on scene"
+      ],
+      "notes": [
+        "translucent fill (opacity 0.42) lowers effective contrast",
+        "deliberate color contrast with low effective contrast: verify on scene"
+      ]
+    },
+    {
+      "index": 1,
+      "text": "SUNSET HEAT",
+      "preset": "sunset_gradient",
+      "preset_reason": "explicit: sunset_gradient: mid-lit / moving / mid-energy / warm / 120 bpm (fit 0.56)",
+      "readability": {
+        "style": "Sunset Heat",
+        "contrast": 13.62,
+        "effective_contrast": 13.62,
+        "fill_opacity": 0.97,
+        "size": 0.13,
+        "smooth": {
+          "opacity": {
+            "max_step": 0.2811,
+            "max_jump_ratio": 1.26,
+            "jerk": 0.1111,
+            "ok": true
+          },
+          "y": {
+            "max_step": 0.2367,
+            "max_jump_ratio": 1.43,
+            "jerk": 0.0717,
+            "ok": true
+          },
+          "gradient_angle": {
+            "max_step": 0.0612,
+            "max_jump_ratio": 1.04,
+            "jerk": 0.0025,
+            "ok": true
+          },
+          "scale": {
+            "max_step": 0.0612,
+            "max_jump_ratio": 1.04,
+            "jerk": 0.0025,
+            "ok": true
+          }
+        },
+        "ok": true,
+        "notes": []
+      },
+      "harmony": {
+        "to_accent": 0.0,
+        "to_light": 0.0,
+        "to_shadow": 0.0,
+        "family": "scene_family"
+      },
+      "ok": true,
+      "verify": [],
+      "notes": []
+    },
+    {
+      "index": 2,
+      "text": "HIZLI ŞERİT",
+      "preset": "velocity_impact",
+      "preset_reason": "explicit: velocity_impact (outside scene ranking)",
+      "readability": {
+        "style": "Night Neon",
+        "contrast": 18.36,
+        "effective_contrast": 18.36,
+        "fill_opacity": 1.0,
+        "size": 0.145,
+        "smooth": {
+          "scale": {
+            "max_step": 0.5955,
+            "max_jump_ratio": 2.47,
+            "jerk": 0.354,
+            "ok": true
+          },
+          "x": {
+            "max_step": 0.3418,
+            "max_jump_ratio": 1.62,
+            "jerk": 0.1306,
+            "ok": true
+          },
+          "rotation": {
+            "max_step": 0.2921,
+            "max_jump_ratio": 1.62,
+            "jerk": 0.1116,
+            "ok": true
+          }
+        },
+        "ok": true,
+        "notes": []
+      },
+      "harmony": {
+        "to_accent": 172.8,
+        "to_light": 194.8,
+        "to_shadow": 197.9,
+        "family": "deliberate_contrast"
+      },
+      "ok": true,
+      "verify": [],
+      "notes": []
+    },
+    {
+      "index": 3,
+      "text": "LEONIDA",
+      "preset": "cinematic_minimal",
+      "preset_reason": "explicit: cinematic_minimal: mid-lit / moving / mid-energy / warm / 120 bpm (fit 0.53)",
+      "readability": {
+        "style": "Clean Cinematic",
+        "contrast": 18.36,
+        "effective_contrast": 18.36,
+        "fill_opacity": 0.95,
+        "size": 0.095,
+        "smooth": {
+          "opacity": {
+            "max_step": 0.2385,
+            "max_jump_ratio": 1.21,
+            "jerk": 0.0885,
+            "ok": true
+          },
+          "tracking": {
+            "max_step": 0.223,
+            "max_jump_ratio": 1.33,
+            "jerk": 0.0559,
+            "ok": true
+          },
+          "y": {
+            "max_step": 0.0612,
+            "max_jump_ratio": 1.04,
+            "jerk": 0.0025,
+            "ok": true
+          }
+        },
+        "ok": true,
+        "notes": [
+          "no scrim and small size: verify against busy backgrounds"
+        ]
+      },
+      "harmony": {
+        "to_accent": 194.8,
+        "to_light": 0.0,
+        "to_shadow": 407.6,
+        "family": "scene_family"
+      },
+      "ok": false,
+      "verify": [
+        "no scrim and small size: verify against busy backgrounds"
+      ],
+      "notes": [
+        "no scrim and small size: verify against busy backgrounds"
+      ]
+    },
+    {
+      "index": 4,
+      "text": "ÇİZGİ",
+      "preset": "outline_typography",
+      "preset_reason": "explicit: outline_typography: mid-lit / moving / mid-energy / warm / 120 bpm (fit 0.81)",
+      "readability": {
+        "style": "Clean Cinematic",
+        "contrast": 18.36,
+        "effective_contrast": 18.36,
+        "fill_opacity": 0.98,
+        "size": 0.16,
+        "smooth": {
+          "opacity": {
+            "max_step": 0.5517,
+            "max_jump_ratio": 2.23,
+            "jerk": 0.3044,
+            "ok": true
+          },
+          "stroke_width": {
+            "max_step": 0.2172,
+            "max_jump_ratio": 1.62,
+            "jerk": 0.083,
+            "ok": true
+          },
+          "tracking": {
+            "max_step": 0.202,
+            "max_jump_ratio": 1.43,
+            "jerk": 0.0612,
+            "ok": true
+          }
+        },
+        "ok": true,
+        "notes": []
+      },
+      "harmony": {
+        "to_accent": 194.8,
+        "to_light": 0.0,
+        "to_shadow": 0.0,
+        "family": "scene_family"
+      },
+      "ok": true,
+      "verify": [],
+      "notes": []
+    },
+    {
+      "index": 5,
+      "text": "SAHNE DERİNLİĞİ",
+      "preset": "scene_perspective",
+      "preset_reason": "explicit: scene_perspective: mid-lit / moving / mid-energy / warm / 120 bpm (fit 0.62)",
+      "readability": {
+        "style": "Night Neon",
+        "contrast": 18.36,
+        "effective_contrast": 18.36,
+        "fill_opacity": 0.96,
+        "size": 0.14,
+        "smooth": {
+          "opacity": {
+            "max_step": 0.2811,
+            "max_jump_ratio": 1.26,
+            "jerk": 0.1071,
+            "ok": true
+          },
+          "perspective_rx": {
+            "max_step": 0.187,
+            "max_jump_ratio": 1.41,
+            "jerk": 0.0544,
+            "ok": true
+          },
+          "perspective_ry": {
+            "max_step": 0.1711,
+            "max_jump_ratio": 1.41,
+            "jerk": 0.0498,
+            "ok": true
+          },
+          "y": {
+            "max_step": 0.0612,
+            "max_jump_ratio": 1.04,
+            "jerk": 0.0025,
+            "ok": true
+          }
+        },
+        "ok": true,
+        "notes": []
+      },
+      "harmony": {
+        "to_accent": 172.8,
+        "to_light": 194.8,
+        "to_shadow": 197.9,
+        "family": "deliberate_contrast"
+      },
+      "ok": true,
+      "verify": [],
+      "notes": []
+    },
+    {
+      "index": 6,
+      "text": "YUMUŞAK KATMAN",
+      "preset": "soft_transparent",
+      "preset_reason": "explicit: soft_transparent (outside scene ranking)",
+      "readability": {
+        "style": "Clean Cinematic",
+        "contrast": 18.36,
+        "effective_contrast": 14.89,
+        "fill_opacity": 0.58,
+        "size": 0.105,
+        "smooth": {
+          "opacity": {
+            "max_step": 0.1942,
+            "max_jump_ratio": 1.16,
+            "jerk": 0.0741,
+            "ok": true
+          },
+          "tracking": {
+            "max_step": 0.2288,
+            "max_jump_ratio": 1.38,
+            "jerk": 0.0628,
+            "ok": true
+          },
+          "y": {
+            "max_step": 0.0612,
+            "max_jump_ratio": 1.04,
+            "jerk": 0.0025,
+            "ok": true
+          }
+        },
+        "ok": true,
+        "notes": [
+          "translucent fill (opacity 0.58) lowers effective contrast",
+          "no scrim and small size: verify against busy backgrounds"
+        ]
+      },
+      "harmony": {
+        "to_accent": 194.8,
+        "to_light": 0.0,
+        "to_shadow": 407.6,
+        "family": "scene_family"
+      },
+      "ok": false,
+      "verify": [
+        "no scrim and small size: verify against busy backgrounds"
+      ],
+      "notes": [
+        "translucent fill (opacity 0.58) lowers effective contrast",
+        "no scrim and small size: verify against busy backgrounds"
+      ]
+    },
+    {
+      "index": 7,
+      "text": "DERİNLİK TESTİ",
+      "preset": "vice_neon_impact",
+      "preset_reason": "explicit: vice_neon_impact (outside scene ranking)",
+      "readability": {
+        "style": "Night Neon",
+        "contrast": 6.89,
+        "effective_contrast": 6.89,
+        "fill_opacity": 0.96,
+        "size": 0.12,
+        "smooth": {},
+        "ok": true,
+        "notes": []
+      },
+      "harmony": {
+        "to_accent": 0.0,
+        "to_light": 0.0,
+        "to_shadow": 139.2,
+        "family": "scene_family"
+      },
+      "ok": true,
+      "verify": [],
+      "notes": []
+    }
+  ],
+  "tracking": [
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "offset": 0,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": []
+    },
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "offset": 71,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": []
+    },
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "offset": 146,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": []
+    },
+    {
+      "matte_updates": 56,
+      "matte_confidence": 0.99,
+      "matte_min_confidence": 0.982,
+      "matte_low_confidence_frames": 0,
+      "matte_is_depth_estimation": false
+    }
+  ]
+}

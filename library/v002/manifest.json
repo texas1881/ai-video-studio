@@ -1,0 +1,4127 @@
+{
+  "items": [
+    {
+      "category": "Font",
+      "name": "display",
+      "parameters": {
+        "family": "Bebas Neue",
+        "path": "bebasneue/BebasNeue-Regular.ttf",
+        "weight": 400,
+        "style": "normal",
+        "license": "SIL OFL 1.1"
+      },
+      "style": "local glyphs",
+      "use": "verify language coverage; fallback for missing glyphs",
+      "cost": "low",
+      "version": "97b86ff6f36da243cc5de16185f9e82eebec2970",
+      "creator": "Bebas Neue",
+      "license": "SIL OFL 1.1",
+      "source_url": "https://github.com/google/fonts",
+      "format": "ttf",
+      "dependencies": [
+        "local font face"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "08e4623805102d819f58601e46e345648846075e363b2ceb23313c2d1c83ec73",
+      "path": "assets/fonts/bebasneue/BebasNeue-Regular.ttf",
+      "terms": "assets/fonts/bebasneue/OFL.txt"
+    },
+    {
+      "category": "Font",
+      "name": "accent",
+      "parameters": {
+        "family": "Montserrat",
+        "path": "montserrat/Montserrat-Variable.ttf",
+        "weight": 800,
+        "style": "normal",
+        "license": "SIL OFL 1.1"
+      },
+      "style": "local glyphs",
+      "use": "verify language coverage; fallback for missing glyphs",
+      "cost": "low",
+      "version": "97b86ff6f36da243cc5de16185f9e82eebec2970",
+      "creator": "Montserrat",
+      "license": "SIL OFL 1.1",
+      "source_url": "https://github.com/google/fonts",
+      "format": "ttf",
+      "dependencies": [
+        "local font face"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "path": "assets/fonts/montserrat/Montserrat-Variable.ttf",
+      "terms": "assets/fonts/montserrat/OFL.txt"
+    },
+    {
+      "category": "Font",
+      "name": "body",
+      "parameters": {
+        "family": "Outfit",
+        "path": "outfit/Outfit-Variable.ttf",
+        "weight": 550,
+        "style": "normal",
+        "license": "SIL OFL 1.1"
+      },
+      "style": "local glyphs",
+      "use": "verify language coverage; fallback for missing glyphs",
+      "cost": "low",
+      "version": "97b86ff6f36da243cc5de16185f9e82eebec2970",
+      "creator": "Outfit",
+      "license": "SIL OFL 1.1",
+      "source_url": "https://github.com/google/fonts",
+      "format": "ttf",
+      "dependencies": [
+        "local font face"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "fc7287273e66929776e2ba54f144fe699080bec29f61bf649d70d871468aeade",
+      "path": "assets/fonts/outfit/Outfit-Variable.ttf",
+      "terms": "assets/fonts/outfit/OFL.txt"
+    },
+    {
+      "category": "Font",
+      "name": "montserrat_black_italic",
+      "parameters": {
+        "family": "Montserrat Italic",
+        "path": "montserrat/Montserrat-Italic-Variable.ttf",
+        "weight": 900,
+        "style": "italic",
+        "license": "SIL OFL 1.1"
+      },
+      "style": "local glyphs",
+      "use": "verify language coverage; fallback for missing glyphs",
+      "cost": "low",
+      "version": "97b86ff6f36da243cc5de16185f9e82eebec2970",
+      "creator": "Montserrat Italic",
+      "license": "SIL OFL 1.1",
+      "source_url": "https://github.com/google/fonts",
+      "format": "ttf",
+      "dependencies": [
+        "local font face"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "51607f316bc020e59f03cbf51543eecffbea501c0b31d73e5b82927c5cca442c",
+      "path": "assets/fonts/montserrat/Montserrat-Italic-Variable.ttf",
+      "terms": "assets/fonts/montserrat/OFL.txt"
+    },
+    {
+      "category": "Font",
+      "name": "barlow_extrabold_italic",
+      "parameters": {
+        "family": "Barlow Condensed",
+        "path": "barlowcondensed/BarlowCondensed-ExtraBoldItalic.ttf",
+        "weight": 800,
+        "style": "italic",
+        "license": "SIL OFL 1.1"
+      },
+      "style": "local glyphs",
+      "use": "verify language coverage; fallback for missing glyphs",
+      "cost": "low",
+      "version": "97b86ff6f36da243cc5de16185f9e82eebec2970",
+      "creator": "Barlow Condensed",
+      "license": "SIL OFL 1.1",
+      "source_url": "https://github.com/google/fonts",
+      "format": "ttf",
+      "dependencies": [
+        "local font face"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "331783dae9ec0c398f4d32c9fd5a56d4c602caa0c1628c2b9cbfe93f48eb68c9",
+      "path": "assets/fonts/barlowcondensed/BarlowCondensed-ExtraBoldItalic.ttf",
+      "terms": "assets/fonts/barlowcondensed/OFL.txt"
+    },
+    {
+      "category": "Font",
+      "name": "anton",
+      "parameters": {
+        "family": "Anton",
+        "path": "anton/Anton-Regular.ttf",
+        "weight": 400,
+        "style": "normal",
+        "license": "SIL OFL 1.1"
+      },
+      "style": "local glyphs",
+      "use": "verify language coverage; fallback for missing glyphs",
+      "cost": "low",
+      "version": "97b86ff6f36da243cc5de16185f9e82eebec2970",
+      "creator": "Anton",
+      "license": "SIL OFL 1.1",
+      "source_url": "https://github.com/google/fonts",
+      "format": "ttf",
+      "dependencies": [
+        "local font face"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+      "path": "assets/fonts/anton/Anton-Regular.ttf",
+      "terms": "assets/fonts/anton/OFL.txt"
+    },
+    {
+      "category": "Font",
+      "name": "marker",
+      "parameters": {
+        "family": "Permanent Marker",
+        "path": "permanentmarker/PermanentMarker-Regular.ttf",
+        "weight": 400,
+        "style": "normal",
+        "license": "Apache-2.0",
+        "missing_turkish_glyphs": [
+          "İ",
+          "Ş",
+          "ş",
+          "Ğ",
+          "ğ"
+        ],
+        "fallback": "accent"
+      },
+      "style": "local glyphs",
+      "use": "verify language coverage; fallback for missing glyphs",
+      "cost": "low",
+      "version": "97b86ff6f36da243cc5de16185f9e82eebec2970",
+      "creator": "Permanent Marker",
+      "license": "Apache-2.0",
+      "source_url": "https://github.com/google/fonts",
+      "format": "ttf",
+      "dependencies": [
+        "local font face"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "28f82c8a7943cb8e9d599f8554da1d4fc75dbcf69b9885ad6c0611d20c6946c5",
+      "path": "assets/fonts/permanentmarker/PermanentMarker-Regular.ttf",
+      "terms": "assets/fonts/permanentmarker/LICENSE.txt"
+    },
+    {
+      "category": "TXT",
+      "name": "vice_neon_impact",
+      "parameters": {
+        "font": "anton",
+        "size": 0.15,
+        "fill": {
+          "mode": "gradient",
+          "colors": [
+            "pink",
+            "cyan"
+          ],
+          "angle": 115,
+          "opacity": 0.96
+        },
+        "neon": {
+          "color": "pink",
+          "secondary": "cyan",
+          "radius": 26,
+          "intensity": 1.25,
+          "pulse_on_beat": true
+        },
+        "shadow3d": {
+          "depth": 8,
+          "angle": 135,
+          "color": "ink"
+        },
+        "chromatic": {
+          "offset": 3.5,
+          "angle": 0,
+          "pulse_on_beat": true
+        },
+        "mask": {
+          "type": "wipe_right",
+          "feather": 0.14
+        }
+      },
+      "style": "title phrase",
+      "use": "hold above UI, inspect local contrast; avoid busy subjects",
+      "cost": "Remotion",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/design.json",
+      "format": "JSON",
+      "dependencies": [
+        "Remotion 4.0.549",
+        "Chrome",
+        "anton"
+      ],
+      "validation": "single Remotion frame; verify on target footage",
+      "compatibility": "local",
+      "sha256": "7d475b3451c65f7f0449c8e1e8c34a4572c558ed709d996c31a581a4f8ff3885",
+      "title_tile": 0
+    },
+    {
+      "category": "TXT",
+      "name": "velocity_echo_italic",
+      "parameters": {
+        "font": "montserrat_black_italic",
+        "size": 0.135,
+        "fill": {
+          "mode": "gradient",
+          "colors": [
+            "gold",
+            "orange",
+            "pink"
+          ],
+          "angle": 95,
+          "opacity": 0.94
+        },
+        "echo": {
+          "count": 4,
+          "dx": -16,
+          "dy": 4,
+          "scale_step": -0.03,
+          "decay": 0.58,
+          "stroke_only": true,
+          "color": "cyan"
+        },
+        "motion_blur": {
+          "samples": 5,
+          "angle": 0,
+          "strength": 10
+        },
+        "perspective": {
+          "rotate_x": 14,
+          "rotate_y": -18,
+          "skew_x": -8,
+          "distance": 850
+        }
+      },
+      "style": "title phrase",
+      "use": "hold above UI, inspect local contrast; avoid busy subjects",
+      "cost": "Remotion",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/design.json",
+      "format": "JSON",
+      "dependencies": [
+        "Remotion 4.0.549",
+        "Chrome",
+        "montserrat_black_italic"
+      ],
+      "validation": "single Remotion frame; verify on target footage",
+      "compatibility": "local",
+      "sha256": "fa678cee0c47865be83f5d726e0dc651d5c7c0eca243762dc6907bdc6f7d6722",
+      "title_tile": 1
+    },
+    {
+      "category": "TXT",
+      "name": "glass_hud_sub",
+      "parameters": {
+        "font": "barlow_extrabold_italic",
+        "size": 0.11,
+        "fill": {
+          "mode": "solid",
+          "color": "paper",
+          "opacity": 0.78
+        },
+        "glass": {
+          "enabled": true,
+          "tint": "cyan",
+          "opacity": 0.22,
+          "border_opacity": 0.55,
+          "highlight": 0.65,
+          "padding_x": 0.38,
+          "padding_y": 0.18,
+          "radius": 14
+        },
+        "inner_shadow": {
+          "dx": 2,
+          "dy": 3,
+          "blur": 4,
+          "color": "ink",
+          "opacity": 0.75
+        },
+        "outline": {
+          "width": 1.5,
+          "color": "cyan",
+          "opacity": 0.85
+        }
+      },
+      "style": "title phrase",
+      "use": "hold above UI, inspect local contrast; avoid busy subjects",
+      "cost": "Remotion",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/design.json",
+      "format": "JSON",
+      "dependencies": [
+        "Remotion 4.0.549",
+        "Chrome",
+        "barlow_extrabold_italic"
+      ],
+      "validation": "single Remotion frame; verify on target footage",
+      "compatibility": "local",
+      "sha256": "aa8d59923947f96ae83ec0a46c0bfbcb5245dd2ca9474a0f7837213cda528a73",
+      "title_tile": 2
+    },
+    {
+      "category": "TXT",
+      "name": "hollow_street_marker",
+      "parameters": {
+        "font": "marker",
+        "size": 0.13,
+        "fill": {
+          "mode": "outline",
+          "opacity": 0.12,
+          "color": "paper"
+        },
+        "outline": {
+          "width": 3.2,
+          "color": "gold",
+          "opacity": 0.96
+        },
+        "neon": {
+          "color": "orange",
+          "secondary": "pink",
+          "radius": 18,
+          "intensity": 0.9
+        },
+        "mask": {
+          "type": "center_split",
+          "feather": 0.16
+        }
+      },
+      "style": "title phrase",
+      "use": "hold above UI, inspect local contrast; avoid busy subjects",
+      "cost": "Remotion",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/design.json",
+      "format": "JSON",
+      "dependencies": [
+        "Remotion 4.0.549",
+        "Chrome",
+        "marker"
+      ],
+      "validation": "single Remotion frame; verify on target footage",
+      "compatibility": "local",
+      "sha256": "2a61f34d2cbbd2f9e1f524c45ab90ae9717386fe31889fd0d19ed1b5d316d8e5",
+      "title_tile": 3
+    },
+    {
+      "category": "TXT",
+      "name": "soft_transparent",
+      "parameters": {
+        "font": "body",
+        "size": 0.105,
+        "scrim": false,
+        "underline": false,
+        "fill": {
+          "mode": "semi_transparent",
+          "color": "paper",
+          "opacity": 0.58
+        },
+        "outline": {
+          "width": 0.6,
+          "color": "paper",
+          "opacity": 0.3
+        },
+        "mask": {
+          "type": "wipe_up",
+          "feather": 0.3
+        },
+        "curves": {
+          "opacity": [
+            [
+              0.0,
+              0.0,
+              "ease_out"
+            ],
+            [
+              0.3,
+              0.62,
+              "smoothstep"
+            ],
+            [
+              0.82,
+              0.62,
+              "linear"
+            ],
+            [
+              1.0,
+              0.0,
+              "ease_in"
+            ]
+          ],
+          "tracking": [
+            [
+              0.0,
+              0.16,
+              "expo_out"
+            ],
+            [
+              0.45,
+              0.06,
+              "smoothstep"
+            ],
+            [
+              1.0,
+              0.04,
+              "linear"
+            ]
+          ],
+          "y": [
+            [
+              0.0,
+              0.03,
+              "ease_out"
+            ],
+            [
+              1.0,
+              -0.012,
+              "linear"
+            ]
+          ]
+        }
+      },
+      "style": "title phrase",
+      "use": "hold above UI, inspect local contrast; avoid busy subjects",
+      "cost": "Remotion",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/design.json",
+      "format": "JSON",
+      "dependencies": [
+        "Remotion 4.0.549",
+        "Chrome",
+        "body"
+      ],
+      "validation": "single Remotion frame; verify on target footage",
+      "compatibility": "local",
+      "sha256": "fb74008a4b3bd90cd7a3c6279b4b56143385ef8244ded69499f73d1c2ccad87c",
+      "title_tile": 4
+    },
+    {
+      "category": "TXT",
+      "name": "ghost_typography",
+      "parameters": {
+        "font": "display",
+        "size": 0.17,
+        "scrim": false,
+        "underline": false,
+        "fill": {
+          "mode": "outline",
+          "color": "paper",
+          "opacity": 0.06
+        },
+        "outline": {
+          "width": 1.6,
+          "color": "paper",
+          "opacity": 0.42
+        },
+        "mask": {
+          "type": "iris",
+          "feather": 0.34
+        },
+        "curves": {
+          "opacity": [
+            [
+              0.0,
+              0.0,
+              "expo_out"
+            ],
+            [
+              0.32,
+              0.46,
+              "smoothstep"
+            ],
+            [
+              0.7,
+              0.4,
+              "linear"
+            ],
+            [
+              1.0,
+              0.0,
+              "ease_in"
+            ]
+          ],
+          "blur": [
+            [
+              0.0,
+              7.0,
+              "expo_out"
+            ],
+            [
+              0.4,
+              0.6,
+              "smoothstep"
+            ],
+            [
+              0.8,
+              1.4,
+              "linear"
+            ],
+            [
+              1.0,
+              9.0,
+              "ease_in"
+            ]
+          ],
+          "scale": [
+            [
+              0.0,
+              1.05,
+              "ease_out"
+            ],
+            [
+              1.0,
+              1.16,
+              "linear"
+            ]
+          ],
+          "tracking": [
+            [
+              0.0,
+              0.05,
+              "smoothstep"
+            ],
+            [
+              1.0,
+              0.2,
+              "linear"
+            ]
+          ]
+        }
+      },
+      "style": "title phrase",
+      "use": "hold above UI, inspect local contrast; avoid busy subjects",
+      "cost": "Remotion",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/design.json",
+      "format": "JSON",
+      "dependencies": [
+        "Remotion 4.0.549",
+        "Chrome",
+        "display"
+      ],
+      "validation": "single Remotion frame; verify on target footage",
+      "compatibility": "local",
+      "sha256": "6ac3bb4223bf965bac272ff7bfe0c20b89a641261d6c2148cfa208c2daaf7166",
+      "title_tile": 5
+    },
+    {
+      "category": "TXT",
+      "name": "cinematic_minimal",
+      "parameters": {
+        "font": "body",
+        "size": 0.095,
+        "scrim": false,
+        "underline": false,
+        "fill": {
+          "mode": "solid",
+          "color": "paper",
+          "opacity": 0.95
+        },
+        "mask": {
+          "type": "wipe_right",
+          "feather": 0.24
+        },
+        "curves": {
+          "opacity": [
+            [
+              0.0,
+              0.0,
+              "ease_out"
+            ],
+            [
+              0.24,
+              0.95,
+              "ease_out"
+            ],
+            [
+              0.84,
+              0.95,
+              "linear"
+            ],
+            [
+              1.0,
+              0.0,
+              "ease_in"
+            ]
+          ],
+          "tracking": [
+            [
+              0.0,
+              0.3,
+              "expo_out"
+            ],
+            [
+              0.5,
+              0.14,
+              "smoothstep"
+            ],
+            [
+              1.0,
+              0.12,
+              "linear"
+            ]
+          ],
+          "y": [
+            [
+              0.0,
+              0.014,
+              "ease_out"
+            ],
+            [
+              1.0,
+              0.0,
+              "linear"
+            ]
+          ]
+        }
+      },
+      "style": "title phrase",
+      "use": "hold above UI, inspect local contrast; avoid busy subjects",
+      "cost": "Remotion",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/design.json",
+      "format": "JSON",
+      "dependencies": [
+        "Remotion 4.0.549",
+        "Chrome",
+        "body"
+      ],
+      "validation": "single Remotion frame; verify on target footage",
+      "compatibility": "local",
+      "sha256": "8f19e6e0de9eb44056106f951745440fe1f7e56a671c359282ea45c6f6349e36",
+      "title_tile": 6
+    },
+    {
+      "category": "TXT",
+      "name": "velocity_impact",
+      "parameters": {
+        "font": "barlow_extrabold_italic",
+        "size": 0.145,
+        "fill": {
+          "mode": "solid",
+          "color": "paper",
+          "opacity": 1.0
+        },
+        "shadow3d": {
+          "depth": 7,
+          "angle": 160,
+          "color": "ink",
+          "rim": "orange"
+        },
+        "echo": {
+          "count": 6,
+          "dx": -22,
+          "dy": 6,
+          "scale_step": -0.035,
+          "decay": 0.62,
+          "stroke_only": true,
+          "color": "pink"
+        },
+        "motion_blur": {
+          "samples": 7,
+          "angle": 6,
+          "strength": 16
+        },
+        "chromatic": {
+          "offset": 4.5,
+          "angle": 4,
+          "pulse_on_beat": true
+        },
+        "mask": {
+          "type": "diagonal_slash",
+          "feather": 0.12
+        },
+        "curves": {
+          "scale": [
+            [
+              0.0,
+              1.28,
+              "expo_out"
+            ],
+            [
+              0.16,
+              1.0,
+              "back_out"
+            ],
+            [
+              1.0,
+              1.03,
+              "linear"
+            ]
+          ],
+          "x": [
+            [
+              0.0,
+              -0.17,
+              "expo_out"
+            ],
+            [
+              0.3,
+              0.0,
+              "smoothstep"
+            ],
+            [
+              1.0,
+              0.02,
+              "linear"
+            ]
+          ],
+          "rotation": [
+            [
+              0.0,
+              -5.0,
+              "expo_out"
+            ],
+            [
+              0.3,
+              0.0,
+              "back_out"
+            ],
+            [
+              1.0,
+              1.4,
+              "linear"
+            ]
+          ]
+        }
+      },
+      "style": "title phrase",
+      "use": "hold above UI, inspect local contrast; avoid busy subjects",
+      "cost": "Remotion",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/design.json",
+      "format": "JSON",
+      "dependencies": [
+        "Remotion 4.0.549",
+        "Chrome",
+        "barlow_extrabold_italic"
+      ],
+      "validation": "single Remotion frame; verify on target footage",
+      "compatibility": "local",
+      "sha256": "4fbe5467e58c522024d2cfff6e9b9d7ba30a99bfc94c81d98a9a7b8cca31dc4c",
+      "title_tile": 7
+    },
+    {
+      "category": "TXT",
+      "name": "sunset_gradient",
+      "parameters": {
+        "font": "montserrat_black_italic",
+        "size": 0.13,
+        "fill": {
+          "mode": "gradient",
+          "colors": [
+            "gold",
+            "orange",
+            "pink"
+          ],
+          "angle": 165,
+          "opacity": 0.97
+        },
+        "neon": {
+          "color": "orange",
+          "secondary": "gold",
+          "radius": 22,
+          "intensity": 0.8,
+          "pulse_on_beat": false
+        },
+        "mask": {
+          "type": "wipe_up",
+          "feather": 0.2
+        },
+        "curves": {
+          "opacity": [
+            [
+              0.0,
+              0.0,
+              "ease_out"
+            ],
+            [
+              0.2,
+              0.97,
+              "ease_out"
+            ],
+            [
+              0.85,
+              0.97,
+              "linear"
+            ],
+            [
+              1.0,
+              0.0,
+              "ease_in"
+            ]
+          ],
+          "y": [
+            [
+              0.0,
+              0.05,
+              "expo_out"
+            ],
+            [
+              0.4,
+              0.0,
+              "smoothstep"
+            ],
+            [
+              1.0,
+              -0.014,
+              "linear"
+            ]
+          ],
+          "gradient_angle": [
+            [
+              0.0,
+              130.0,
+              "ease_out"
+            ],
+            [
+              1.0,
+              195.0,
+              "linear"
+            ]
+          ],
+          "scale": [
+            [
+              0.0,
+              0.94,
+              "ease_out"
+            ],
+            [
+              1.0,
+              1.02,
+              "linear"
+            ]
+          ]
+        }
+      },
+      "style": "title phrase",
+      "use": "hold above UI, inspect local contrast; avoid busy subjects",
+      "cost": "Remotion",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/design.json",
+      "format": "JSON",
+      "dependencies": [
+        "Remotion 4.0.549",
+        "Chrome",
+        "montserrat_black_italic"
+      ],
+      "validation": "single Remotion frame; verify on target footage",
+      "compatibility": "local",
+      "sha256": "96783ebebd526ba2b1bd073ce95f7f9bda2fbff3fc7d741cd221e7b98f5c59cc",
+      "title_tile": 8
+    },
+    {
+      "category": "TXT",
+      "name": "outline_typography",
+      "parameters": {
+        "font": "anton",
+        "size": 0.16,
+        "scrim": false,
+        "underline": false,
+        "fill": {
+          "mode": "outline",
+          "color": "ink",
+          "opacity": 0.1
+        },
+        "outline": {
+          "width": 3.6,
+          "color": "paper",
+          "opacity": 0.98
+        },
+        "mask": {
+          "type": "center_split",
+          "feather": 0.18
+        },
+        "curves": {
+          "opacity": [
+            [
+              0.0,
+              0.0,
+              "expo_out"
+            ],
+            [
+              0.18,
+              1.0,
+              "back_out"
+            ],
+            [
+              0.88,
+              1.0,
+              "linear"
+            ],
+            [
+              1.0,
+              0.0,
+              "ease_in"
+            ]
+          ],
+          "stroke_width": [
+            [
+              0.0,
+              6.5,
+              "expo_out"
+            ],
+            [
+              0.3,
+              3.6,
+              "smoothstep"
+            ],
+            [
+              0.72,
+              3.6,
+              "linear"
+            ],
+            [
+              1.0,
+              1.4,
+              "ease_in"
+            ]
+          ],
+          "tracking": [
+            [
+              0.0,
+              -0.04,
+              "expo_out"
+            ],
+            [
+              0.4,
+              0.02,
+              "smoothstep"
+            ],
+            [
+              1.0,
+              0.05,
+              "linear"
+            ]
+          ]
+        }
+      },
+      "style": "title phrase",
+      "use": "hold above UI, inspect local contrast; avoid busy subjects",
+      "cost": "Remotion",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/design.json",
+      "format": "JSON",
+      "dependencies": [
+        "Remotion 4.0.549",
+        "Chrome",
+        "anton"
+      ],
+      "validation": "single Remotion frame; verify on target footage",
+      "compatibility": "local",
+      "sha256": "1fb28b747c9c5501840742b0963a70f451ef5c47bafbddb927dccac3e63e0112",
+      "title_tile": 9
+    },
+    {
+      "category": "TXT",
+      "name": "scene_perspective",
+      "parameters": {
+        "font": "display",
+        "size": 0.155,
+        "fill": {
+          "mode": "solid",
+          "color": "paper",
+          "opacity": 0.96
+        },
+        "shadow3d": {
+          "depth": 5,
+          "angle": 135,
+          "color": "ink",
+          "rim": "violet"
+        },
+        "perspective": {
+          "rotate_x": 16,
+          "rotate_y": -22,
+          "skew_x": -6,
+          "distance": 780
+        },
+        "mask": {
+          "type": "wipe_right",
+          "feather": 0.16
+        },
+        "curves": {
+          "opacity": [
+            [
+              0.0,
+              0.0,
+              "ease_out"
+            ],
+            [
+              0.2,
+              0.96,
+              "ease_out"
+            ],
+            [
+              0.86,
+              0.96,
+              "linear"
+            ],
+            [
+              1.0,
+              0.0,
+              "ease_in"
+            ]
+          ],
+          "perspective_rx": [
+            [
+              0.0,
+              34.0,
+              "expo_out"
+            ],
+            [
+              0.42,
+              16.0,
+              "smoothstep"
+            ],
+            [
+              1.0,
+              6.0,
+              "linear"
+            ]
+          ],
+          "perspective_ry": [
+            [
+              0.0,
+              -42.0,
+              "expo_out"
+            ],
+            [
+              0.42,
+              -22.0,
+              "smoothstep"
+            ],
+            [
+              1.0,
+              -8.0,
+              "linear"
+            ]
+          ],
+          "y": [
+            [
+              0.0,
+              0.035,
+              "ease_out"
+            ],
+            [
+              1.0,
+              -0.008,
+              "linear"
+            ]
+          ]
+        }
+      },
+      "style": "title phrase",
+      "use": "hold above UI, inspect local contrast; avoid busy subjects",
+      "cost": "Remotion",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/design.json",
+      "format": "JSON",
+      "dependencies": [
+        "Remotion 4.0.549",
+        "Chrome",
+        "display"
+      ],
+      "validation": "single Remotion frame; verify on target footage",
+      "compatibility": "local",
+      "sha256": "7737c438e638e75c03dd0c8967f798e038110386e6c378dc067e9603a2758e1d",
+      "title_tile": 10
+    },
+    {
+      "category": "SFX",
+      "name": "whoosh-fast-hard",
+      "parameters": {
+        "sync": {
+          "at": 0.092,
+          "meets": "move-peak",
+          "how": "Ease-in-out: put the sync point at the middle of the move. Ease-out (fast start, slowing to a stop): about a quarter of the way in. Ease-in (slow start, fast exit): about three quarters of the way in."
+        },
+        "db": -10
+      },
+      "style": "balanced, airy",
+      "use": [
+        "Whip pans",
+        "Fast cuts between scenes",
+        "Quick zooms",
+        "Energetic social edits"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-fast-hard.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "c215bf14e1a09401f07869ed20f38f272681fbfbf176f1eaeba5a039d25006cd",
+      "path": "assets/sfx/whoosh-fast-hard.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Calm or corporate pieces",
+        "Small UI details",
+        "On top of speech: use a softer one"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "whoosh-medium-medium",
+      "parameters": {
+        "sync": {
+          "at": 0.209,
+          "meets": "move-peak",
+          "how": "Ease-in-out: put the sync point at the middle of the move. Ease-out (fast start, slowing to a stop): about a quarter of the way in. Ease-in (slow start, fast exit): about three quarters of the way in."
+        },
+        "db": -10
+      },
+      "style": "warm, airy",
+      "use": [
+        "Standard scene transitions",
+        "Cards and screens sliding across",
+        "A device moving into frame",
+        "Titles moving into place"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-medium-medium.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "f044a68bb41007a7c926b4d09c8755700c4770ac737a62a88f87af896c69a534",
+      "path": "assets/sfx/whoosh-medium-medium.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Tiny UI details",
+        "Very slow moves"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "whoosh-slow-soft",
+      "parameters": {
+        "sync": {
+          "at": 0.452,
+          "meets": "move-peak",
+          "how": "Ease-in-out: put the sync point at the middle of the move. Ease-out (fast start, slowing to a stop): about a quarter of the way in. Ease-in (slow start, fast exit): about three quarters of the way in."
+        },
+        "db": -10
+      },
+      "style": "dark, airy",
+      "use": [
+        "Slow camera drifts",
+        "Large shapes moving gently",
+        "Soft moves between calm scenes"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-slow-soft.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "9eadf61f7476f2ca0a6d6acd95a7be26a2ac57ed6c0ea7e76473051a926a2baa",
+      "path": "assets/sfx/whoosh-slow-soft.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Quick moves",
+        "Anything that needs energy"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "swish-hard",
+      "parameters": {
+        "sync": {
+          "at": 0.054,
+          "meets": "move-peak",
+          "how": "Put the sync point where the move is fastest: the middle of an ease-in-out move."
+        },
+        "db": -10
+      },
+      "style": "clean, thin and quick",
+      "use": [
+        "Text, icons or arrows flicked into place",
+        "Quick cuts, wipes and whip transitions",
+        "A line or pointer sweeping across"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/swish-hard.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "9001fbba7c50c7a3a60841fc35936f59b53d42257cb505cf1f16d40963bb5a9f",
+      "path": "assets/sfx/swish-hard.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Calm or understated films"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "swish-medium",
+      "parameters": {
+        "sync": {
+          "at": 0.076,
+          "meets": "move-peak",
+          "how": "Put the sync point where the move is fastest: the middle of an ease-in-out move."
+        },
+        "db": -10
+      },
+      "style": "clean, thin and quick",
+      "use": [
+        "Text, icons or arrows flicked into place",
+        "Quick cuts, wipes and whip transitions",
+        "A line or pointer sweeping across"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/swish-medium.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "41a97a849f311cdb0da2de185386fc88e74db2df54d214bc8d9ff931b5e83c9c",
+      "path": "assets/sfx/swish-medium.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Slow, calm moves (use a whoosh)"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "zip-in-hard",
+      "parameters": {
+        "sync": {
+          "at": 0.188,
+          "meets": "arrival",
+          "how": "Put the sync point (near the end) on the frame it arrives and stops: start = arrival − sync.at."
+        },
+        "db": -10
+      },
+      "style": "clean, thin and quick",
+      "use": [
+        "Icons, labels or badges zipping in and stopping",
+        "A line drawing to its end",
+        "Arrows reaching a target (add a light impact)"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/zip-in-hard.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "cc7ac891e6c5859ded16b886445e2891aad0067a8fce5c53e1153c661eccd219",
+      "path": "assets/sfx/zip-in-hard.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Calm or understated films",
+        "Things leaving (use zip out)"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "zip-out-hard",
+      "parameters": {
+        "sync": {
+          "at": 0.011,
+          "meets": "release",
+          "how": "Put the sync point (right at its start) on the frame the move begins."
+        },
+        "db": -10
+      },
+      "style": "clean, thin and quick",
+      "use": [
+        "Elements leaving the frame quickly",
+        "Something sent flying: a message, a file",
+        "Swiping an item away"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/zip-out-hard.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "b6371cca73f522ad52eb70b50e2189b2ef972043cf1617db4355b41f9684439c",
+      "path": "assets/sfx/zip-out-hard.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Calm or understated films",
+        "Things arriving (use zip in)"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "reverse-whoosh-medium-strong",
+      "parameters": {
+        "sync": {
+          "at": 0.682,
+          "meets": "arrival",
+          "how": "Place it so its end (the sync point) lands on the moment of collapse, the cut or the hit: start = that moment − sync.at."
+        },
+        "db": -10
+      },
+      "style": "bright, full pull to a stop",
+      "use": [
+        "Something collapsing or shrinking into a point",
+        "The build into a hard cut, a hit or a reveal",
+        "An element pulled back into a button or icon",
+        "A quick suck-in transition"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/reverse-whooshes/reverse-whoosh-medium-strong.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "334a35c64b5943029ab7bca0047e9f3a87d54a2fae961512ff24ccea86203d6e",
+      "path": "assets/sfx/reverse-whoosh-medium-strong.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Moments that should land softly (it stops dead)",
+        "Calm, understated films"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "reverse-whoosh-short-strong",
+      "parameters": {
+        "sync": {
+          "at": 0.34,
+          "meets": "arrival",
+          "how": "Place it so its end (the sync point) lands on the moment of collapse, the cut or the hit: start = that moment − sync.at."
+        },
+        "db": -10
+      },
+      "style": "bright, full pull to a stop",
+      "use": [
+        "Something collapsing or shrinking into a point",
+        "The build into a hard cut, a hit or a reveal",
+        "An element pulled back into a button or icon",
+        "A quick suck-in transition"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/reverse-whooshes/reverse-whoosh-short-strong.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "975b6bd10bfa463165804760eb25e635096d7d46ef8ab1869afd33d5286974ad",
+      "path": "assets/sfx/reverse-whoosh-short-strong.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Moments that should land softly (it stops dead)",
+        "Calm, understated films"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "faller-1s-strong",
+      "parameters": {
+        "sync": {
+          "at": 0.015,
+          "meets": "release",
+          "how": "Put the sync point (at its very start) on the moment of release."
+        },
+        "db": -10
+      },
+      "style": "bright, full fall",
+      "use": [
+        "Something leaving, dropping or powering down",
+        "The release after a reveal",
+        "Transitions out of a section"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/risers-and-fallers/faller-1s-strong.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "6c65505178a0c63805907004bbcea8411433a72f3e5d2a79ad2b0250a3ad9825",
+      "path": "assets/sfx/faller-1s-strong.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Arrivals (use a rise or an impact)",
+        "Calm, understated films"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "faller-2s-strong",
+      "parameters": {
+        "sync": {
+          "at": 0.034,
+          "meets": "release",
+          "how": "Put the sync point (at its very start) on the moment of release."
+        },
+        "db": -10
+      },
+      "style": "bright, full fall",
+      "use": [
+        "Something leaving, dropping or powering down",
+        "The release after a reveal",
+        "Transitions out of a section"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/risers-and-fallers/faller-2s-strong.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "c9287f9d15e56da733311ad6ade01905b2eb49bd4cd611ed018db11a51ba88ff",
+      "path": "assets/sfx/faller-2s-strong.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Arrivals (use a rise or an impact)",
+        "Calm, understated films"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "riser-1s-strong",
+      "parameters": {
+        "sync": {
+          "at": 0.984,
+          "meets": "arrival",
+          "how": "Place it so its end (the sync point) lands on the reveal: start = reveal − sync.at."
+        },
+        "db": -10
+      },
+      "style": "bright, full rise",
+      "use": [
+        "Building up to a reveal: a logo, a product, a big number",
+        "Leading into a new section",
+        "A short lift before something appears"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/risers-and-fallers/riser-1s-strong.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "fc8bcec731b4f0bc0bfa7f7d82c96efdaf3d1f807dbd02bb2b87ef27a8adebc3",
+      "path": "assets/sfx/riser-1s-strong.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Reveals that land before the rise ends: the peak is at its end",
+        "Calm, understated films"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "riser-2s-strong",
+      "parameters": {
+        "sync": {
+          "at": 1.978,
+          "meets": "arrival",
+          "how": "Place it so its end (the sync point) lands on the reveal: start = reveal − sync.at."
+        },
+        "db": -10
+      },
+      "style": "bright, full rise",
+      "use": [
+        "Building up to a reveal: a logo, a product, a big number",
+        "Leading into a new section",
+        "A short lift before something appears"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/risers-and-fallers/riser-2s-strong.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "26263a64a7b141a14f8bc6ab96db9c22926265b429a799d5f77db33c1a85d43f",
+      "path": "assets/sfx/riser-2s-strong.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Reveals that land before the rise ends: the peak is at its end",
+        "Calm, understated films"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "riser-4s-strong",
+      "parameters": {
+        "sync": {
+          "at": 3.977,
+          "meets": "arrival",
+          "how": "Place it so its end (the sync point) lands on the reveal: start = reveal − sync.at."
+        },
+        "db": -10
+      },
+      "style": "bright, full rise",
+      "use": [
+        "Building up to a reveal: a logo, a product, a big number",
+        "Leading into a new section",
+        "A long build under a title sequence"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/risers-and-fallers/riser-4s-strong.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "1b67475467df1818b0c175d1581db90e74951cf615c514269cdf29a527a5a63d",
+      "path": "assets/sfx/riser-4s-strong.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Reveals that land before the rise ends: the peak is at its end",
+        "Calm, understated films"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "impact-deep-hard",
+      "parameters": {
+        "sync": {
+          "at": 0.01,
+          "meets": "instant",
+          "how": "Put the sync point (the moment of contact) exactly where the thing lands: usually the last frame of its move, or the first frame it's at rest."
+        },
+        "db": -10
+      },
+      "style": "deep, solid",
+      "use": [
+        "Big, weighty landings with real bass",
+        "A title or object slamming down",
+        "Moments that need to be felt",
+        "Crisp, confident landings"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-deep-hard.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "dea74b82239476a68de92aea35c5609cbb23eaf40434fff315c294daf99036af",
+      "path": "assets/sfx/impact-deep-hard.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "On top of speech: the bass masks it",
+        "Small elements",
+        "Calm, softly spoken films"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "impact-heavy-hard",
+      "parameters": {
+        "sync": {
+          "at": 0.01,
+          "meets": "instant",
+          "how": "Put the sync point (the moment of contact) exactly where the thing lands: usually the last frame of its move, or the first frame it's at rest."
+        },
+        "db": -10
+      },
+      "style": "deep, solid",
+      "use": [
+        "Big elements landing",
+        "A product or device set down with weight",
+        "Section openers and emphatic beats",
+        "Crisp, confident landings"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-heavy-hard.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "94fd8e05f4f2dc85ce474925800474a1882bd7eeef29ffa09805a0d13ebdc61d",
+      "path": "assets/sfx/impact-heavy-hard.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Small elements",
+        "Calm, softly spoken films"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "impact-light-hard",
+      "parameters": {
+        "sync": {
+          "at": 0.01,
+          "meets": "instant",
+          "how": "Put the sync point (the moment of contact) exactly where the thing lands: usually the last frame of its move, or the first frame it's at rest."
+        },
+        "db": -10
+      },
+      "style": "warm, solid",
+      "use": [
+        "Small elements landing or snapping into place",
+        "Icons dropping into a grid",
+        "Labels and tags settling",
+        "Crisp, confident landings"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-light-hard.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "0ba62ffedc7c411e3e1ddca74c2fb732861af545516c5c694fcaee465d1bbd34",
+      "path": "assets/sfx/impact-light-hard.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Big, heavy moves",
+        "Calm, softly spoken films"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "impact-medium-hard",
+      "parameters": {
+        "sync": {
+          "at": 0.01,
+          "meets": "instant",
+          "how": "Put the sync point (the moment of contact) exactly where the thing lands: usually the last frame of its move, or the first frame it's at rest."
+        },
+        "db": -10
+      },
+      "style": "warm, solid",
+      "use": [
+        "Cards and panels landing",
+        "Objects dropping into frame",
+        "A title setting into place",
+        "Crisp, confident landings"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-medium-hard.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "2d4d40bae6b436f563b182d55f8bf1b15729e581731d841269b9436ab013a4a4",
+      "path": "assets/sfx/impact-medium-hard.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Tiny details",
+        "Calm, softly spoken films"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "cinematic-drum-big",
+      "parameters": {
+        "sync": {
+          "at": 0.011,
+          "meets": "instant",
+          "how": "Sync point on the frame of the hit: the title landing, the cut, the reveal. Let the hall ring out."
+        },
+        "db": -10
+      },
+      "style": "big, drum and boom",
+      "use": [
+        "Title slams and trailer beats",
+        "A logo or product landing with force",
+        "Dramatic reveals",
+        "Big moments: a title, a reveal, a turning point"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/cinematic-hits/cinematic-drum-big.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "1f6f457da20a1ec5362d8823926a4faa8f70b3e5a61d18894642022442fafbd1",
+      "path": "assets/sfx/cinematic-drum-big.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "On top of speech: the bass masks it",
+        "Calm, understated or friendly films",
+        "Small elements and UI"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "cinematic-slam-big",
+      "parameters": {
+        "sync": {
+          "at": 0.011,
+          "meets": "instant",
+          "how": "Sync point on the frame of the hit: the title landing, the cut, the reveal. Let the hall ring out."
+        },
+        "db": -10
+      },
+      "style": "big, wooden slam",
+      "use": [
+        "A door closing on a scene, or an ending",
+        "Something final: done, locked, decided",
+        "A hard cut to black",
+        "Big moments: a title, a reveal, a turning point"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/cinematic-hits/cinematic-slam-big.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "c408030e25e636a865678c25d0e6eceeee5d74e06f04e65f9353443cec46f8ca",
+      "path": "assets/sfx/cinematic-slam-big.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "On top of speech: the bass masks it",
+        "Calm, understated or friendly films",
+        "Small elements and UI"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "bass-sub-drop-medium",
+      "parameters": {
+        "sync": {
+          "at": 0.021,
+          "meets": "instant",
+          "how": "Sync point on the frame of the reveal, the beat or the hit (it's at the very start)."
+        },
+        "db": -10
+      },
+      "style": "deep, falling tone",
+      "use": [
+        "The moment after a build: a reveal, a logo or a big statement",
+        "Scene changes and title cards with weight",
+        "The bottom dropping out"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/booms-and-bass/bass-sub-drop-medium.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "90585643b1cb658a1edb16f083af184ed0545f2a913ee8408d9480bc9227f6d2",
+      "path": "assets/sfx/bass-sub-drop-medium.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "On top of speech: its low end masks it",
+        "Small elements and UI"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "boom-drop-strong",
+      "parameters": {
+        "sync": {
+          "at": 0.095,
+          "meets": "instant",
+          "how": "Sync point on the frame of the reveal or the landing (it's at the very start). Leave the tail to ring out: the hall is part of it."
+        },
+        "db": -10
+      },
+      "style": "huge, sinking boom",
+      "use": [
+        "The reveal after a build (a riser or reverse whoosh into it)",
+        "A bold opening or a section opener",
+        "A dramatic pause: the bottom dropping out"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/booms-and-bass/boom-drop-strong.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "7abccde8c5688ce083679d1fcb23a531674507ea3da806b95c07c2a718f7b010",
+      "path": "assets/sfx/boom-drop-strong.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "On top of speech: its low end masks it",
+        "Small elements and UI",
+        "Calm or understated films"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "boom-hit-strong",
+      "parameters": {
+        "sync": {
+          "at": 0.047,
+          "meets": "instant",
+          "how": "Sync point on the frame of the reveal or the landing (it's at the very start). Leave the tail to ring out: the hall is part of it."
+        },
+        "db": -10
+      },
+      "style": "huge, rounded boom",
+      "use": [
+        "A title card or logo landing with weight",
+        "A big statement or a key number",
+        "A scene change with impact"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/booms-and-bass/boom-hit-strong.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "481f40b8a436d1098869c55e3b8c293d150ffab91c55c4df9d205d2f19b209b6",
+      "path": "assets/sfx/boom-hit-strong.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "On top of speech: its low end masks it",
+        "Small elements and UI",
+        "Calm or understated films"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "appear-burst",
+      "parameters": {
+        "sync": {
+          "at": 0.01,
+          "meets": "instant",
+          "how": "Sync point on the frame it bursts."
+        },
+        "db": -10
+      },
+      "style": "pop and scatter",
+      "use": [
+        "A bubble or shape bursting",
+        "Breaking free, breaking through",
+        "An explosion of ideas or confetti"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/appear-and-vanish/appear-burst.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "61c25305c3b7eaa4f0e437de779939f75d42f022e20883527fd2670e51469e2b",
+      "path": "assets/sfx/appear-burst.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Things that simply slide or fade (a whoosh suits those)"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "digital-glitch-clear",
+      "parameters": {
+        "sync": {
+          "at": 0.018,
+          "meets": "instant",
+          "how": "Sync point on the frame it happens."
+        },
+        "db": -10
+      },
+      "style": "clear, clean digital",
+      "use": [
+        "A digital error or interference",
+        "A screen or text glitching",
+        "Switching between digital states"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/digital/digital-glitch-clear.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "0160031c5dd4e4c047224b2c0f79e822e7589d91e98dc321f1f79360ff8752f8",
+      "path": "assets/sfx/digital-glitch-clear.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Natural, physical subjects (use foley, impacts or whooshes)",
+        "Quiet, delicate scenes (use subtle)"
+      ]
+    },
+    {
+      "category": "SFX",
+      "name": "digital-signal-drop",
+      "parameters": {
+        "sync": {
+          "at": 0,
+          "meets": "action-start",
+          "how": "Start it with the glitch or the moment it happens; trim or fade to fit."
+        },
+        "db": -10
+      },
+      "style": "failing tone",
+      "use": [
+        "A connection lost: a call, a stream, a network",
+        "Something switching off or failing",
+        "The moment before a cut to black"
+      ],
+      "cost": "low",
+      "version": "1.0.0",
+      "creator": "Wyzowl",
+      "license": "CC0-1.0",
+      "source_url": "https://github.com/wyzowl/sfx-kit/blob/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/digital/digital-signal-drop.wav",
+      "format": "wav",
+      "dependencies": [
+        "FFmpeg"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "0ecb2e2495c327db6404c4c0c1bef8d084ac5138e09c4ea98dd8a9a1a0b2bca0",
+      "path": "assets/sfx/digital-signal-drop.wav",
+      "terms": "assets/sfx/LICENSE",
+      "avoid": [
+        "Calm, natural or friendly scenes"
+      ]
+    },
+    {
+      "category": "CC",
+      "name": "Clipabay - Soft Pastel",
+      "parameters": {
+        "lut": "library/looks/Clipabay - Soft Pastel.cube",
+        "mix": 0.45
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "fda079f1905d154f8b6a9351fcdfd9d50354552cd47cc5b29b202328cacfdd0b",
+      "creator": "clipabay",
+      "license": "CC0-1.0",
+      "source_url": "https://clipabay.com/free-luts",
+      "format": "cube",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "9d7d1d9c0784878f5dc2bd1c992c3567093239b5e30ae5dc1dded5d922f05449",
+      "path": "library/looks/Clipabay - Soft Pastel.cube",
+      "terms": "library/looks/clipabay_LICENSE.txt",
+      "profile": "Rec.709 SDR",
+      "tile": 1,
+      "sample_delta": 9.419403935185185
+    },
+    {
+      "category": "CC",
+      "name": "Clipabay - Neon Night",
+      "parameters": {
+        "lut": "library/looks/Clipabay - Neon Night.cube",
+        "mix": 0.45
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "fda079f1905d154f8b6a9351fcdfd9d50354552cd47cc5b29b202328cacfdd0b",
+      "creator": "clipabay",
+      "license": "CC0-1.0",
+      "source_url": "https://clipabay.com/free-luts",
+      "format": "cube",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "6711df9fa8a7b0e4605c81176e4d6aa1067827f41fabd25fe63ac531bb8f3584",
+      "path": "library/looks/Clipabay - Neon Night.cube",
+      "terms": "library/looks/clipabay_LICENSE.txt",
+      "profile": "Rec.709 SDR",
+      "tile": 2,
+      "sample_delta": 4.184039351851852
+    },
+    {
+      "category": "CC",
+      "name": "Clipabay - Golden Hour",
+      "parameters": {
+        "lut": "library/looks/Clipabay - Golden Hour.cube",
+        "mix": 0.45
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "fda079f1905d154f8b6a9351fcdfd9d50354552cd47cc5b29b202328cacfdd0b",
+      "creator": "clipabay",
+      "license": "CC0-1.0",
+      "source_url": "https://clipabay.com/free-luts",
+      "format": "cube",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "a762d1736ed4ed67ba7f99a682865b76430a878d91906799556ac2a7ff29b042",
+      "path": "library/looks/Clipabay - Golden Hour.cube",
+      "terms": "library/looks/clipabay_LICENSE.txt",
+      "profile": "Rec.709 SDR",
+      "tile": 3,
+      "sample_delta": 0.6009201388888888
+    },
+    {
+      "category": "CC",
+      "name": "Clipabay - Clean Punch",
+      "parameters": {
+        "lut": "library/looks/Clipabay - Clean Punch.cube",
+        "mix": 0.45
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "fda079f1905d154f8b6a9351fcdfd9d50354552cd47cc5b29b202328cacfdd0b",
+      "creator": "clipabay",
+      "license": "CC0-1.0",
+      "source_url": "https://clipabay.com/free-luts",
+      "format": "cube",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "588a7101cf27ce3fe9803e61b00387ae6ff5544047d2fff71064fa2365760ddd",
+      "path": "library/looks/Clipabay - Clean Punch.cube",
+      "terms": "library/looks/clipabay_LICENSE.txt",
+      "profile": "Rec.709 SDR",
+      "tile": 4,
+      "sample_delta": 0.8405613425925926
+    },
+    {
+      "category": "CC",
+      "name": "Clipabay - Noir BW",
+      "parameters": {
+        "lut": "library/looks/Clipabay - Noir BW.cube",
+        "mix": 0.45
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "fda079f1905d154f8b6a9351fcdfd9d50354552cd47cc5b29b202328cacfdd0b",
+      "creator": "clipabay",
+      "license": "CC0-1.0",
+      "source_url": "https://clipabay.com/free-luts",
+      "format": "cube",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "dab73022b949503df9783534ddfb7c1ef64d2ec7e8b4fd59b4b167ac906b8271",
+      "path": "library/looks/Clipabay - Noir BW.cube",
+      "terms": "library/looks/clipabay_LICENSE.txt",
+      "profile": "Rec.709 SDR",
+      "tile": 5,
+      "sample_delta": 2.985034722222222
+    },
+    {
+      "category": "CC",
+      "name": "DAEDAL_03_Nordic",
+      "parameters": {
+        "lut": "library/looks/DAEDAL_03_Nordic.cube",
+        "mix": 0.45
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "cbece54c88dd4189b86416359686431099c9914638633f42dac11b00ab7296f6",
+      "creator": "daedal",
+      "license": "CC0-1.0",
+      "source_url": "https://daedal.art/resources/cinematic-pack/",
+      "format": "cube",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "2f2d25513d745740d859c2984400d7b627521687b7bc6281fb01f9aec3664fa1",
+      "path": "library/looks/DAEDAL_03_Nordic.cube",
+      "terms": "library/looks/daedal_LICENSE.txt",
+      "profile": "Rec.709 SDR",
+      "tile": 6,
+      "sample_delta": 5.122280092592592
+    },
+    {
+      "category": "CC",
+      "name": "DAEDAL_06_Bleach_Bypass",
+      "parameters": {
+        "lut": "library/looks/DAEDAL_06_Bleach_Bypass.cube",
+        "mix": 0.45
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "cbece54c88dd4189b86416359686431099c9914638633f42dac11b00ab7296f6",
+      "creator": "daedal",
+      "license": "CC0-1.0",
+      "source_url": "https://daedal.art/resources/cinematic-pack/",
+      "format": "cube",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "91697ef969adc6030286e1dc0283222e625a398b75111f7a09771e27fae50dc1",
+      "path": "library/looks/DAEDAL_06_Bleach_Bypass.cube",
+      "terms": "library/looks/daedal_LICENSE.txt",
+      "profile": "Rec.709 SDR",
+      "tile": 7,
+      "sample_delta": 1.5877488425925925
+    },
+    {
+      "category": "CC",
+      "name": "DAEDAL_07_Night_City",
+      "parameters": {
+        "lut": "library/looks/DAEDAL_07_Night_City.cube",
+        "mix": 0.45
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "cbece54c88dd4189b86416359686431099c9914638633f42dac11b00ab7296f6",
+      "creator": "daedal",
+      "license": "CC0-1.0",
+      "source_url": "https://daedal.art/resources/cinematic-pack/",
+      "format": "cube",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "09eec6d97a01d1758b87ada22152931810fcc2028e8e1d2dfaa3602eef5a522e",
+      "path": "library/looks/DAEDAL_07_Night_City.cube",
+      "terms": "library/looks/daedal_LICENSE.txt",
+      "profile": "Rec.709 SDR",
+      "tile": 8,
+      "sample_delta": 5.885457175925926
+    },
+    {
+      "category": "CC",
+      "name": "slay-01-amber",
+      "parameters": {
+        "lut": "assets/luts/slay-01-amber.cube",
+        "mix": 0.4
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "a1709044efe115640dde1dee17d4185fc059af0d",
+      "creator": "slaycamera.com",
+      "license": "CC BY 4.0",
+      "source_url": "https://github.com/slaycamera/luts",
+      "format": "cube",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "review only",
+      "sha256": "5912a5761bb9663901ae1a311add997055390e94972f77fe32407d88dca20b08",
+      "path": "assets/luts/slay-01-amber.cube",
+      "terms": "assets/luts/LICENSE",
+      "profile": "normalized SDR test; camera profile unverified",
+      "tile": 9,
+      "sample_delta": 1.2827141203703705
+    },
+    {
+      "category": "CC",
+      "name": "slay-02-fade",
+      "parameters": {
+        "lut": "assets/luts/slay-02-fade.cube",
+        "mix": 0.4
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "a1709044efe115640dde1dee17d4185fc059af0d",
+      "creator": "slaycamera.com",
+      "license": "CC BY 4.0",
+      "source_url": "https://github.com/slaycamera/luts",
+      "format": "cube",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "review only",
+      "sha256": "0fc029d88a11c13abad35729c4a665ccd4bccfe8fb841d89874ab6c74651dc96",
+      "path": "assets/luts/slay-02-fade.cube",
+      "terms": "assets/luts/LICENSE",
+      "profile": "normalized SDR test; camera profile unverified",
+      "tile": 10,
+      "sample_delta": 8.547644675925927
+    },
+    {
+      "category": "CC",
+      "name": "slay-03-neon",
+      "parameters": {
+        "lut": "assets/luts/slay-03-neon.cube",
+        "mix": 0.4
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "a1709044efe115640dde1dee17d4185fc059af0d",
+      "creator": "slaycamera.com",
+      "license": "CC BY 4.0",
+      "source_url": "https://github.com/slaycamera/luts",
+      "format": "cube",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "review only",
+      "sha256": "07ac89f666c74e638d79fb28f4de5a5e18ae47bfc9ba04bb5c50e005555e7141",
+      "path": "assets/luts/slay-03-neon.cube",
+      "terms": "assets/luts/LICENSE",
+      "profile": "normalized SDR test; camera profile unverified",
+      "tile": 11,
+      "sample_delta": 2.5502372685185186
+    },
+    {
+      "category": "CC",
+      "name": "slay-04-film",
+      "parameters": {
+        "lut": "assets/luts/slay-04-film.cube",
+        "mix": 0.4
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "a1709044efe115640dde1dee17d4185fc059af0d",
+      "creator": "slaycamera.com",
+      "license": "CC BY 4.0",
+      "source_url": "https://github.com/slaycamera/luts",
+      "format": "cube",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "review only",
+      "sha256": "d846f24a0ce3affbeaa5f3969b0dde5b54018a9aedf7e46614bf963fffbf4738",
+      "path": "assets/luts/slay-04-film.cube",
+      "terms": "assets/luts/LICENSE",
+      "profile": "normalized SDR test; camera profile unverified",
+      "tile": 12,
+      "sample_delta": 2.1852893518518517
+    },
+    {
+      "category": "CC",
+      "name": "slay-05-portrait",
+      "parameters": {
+        "lut": "assets/luts/slay-05-portrait.cube",
+        "mix": 0.4
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "a1709044efe115640dde1dee17d4185fc059af0d",
+      "creator": "slaycamera.com",
+      "license": "CC BY 4.0",
+      "source_url": "https://github.com/slaycamera/luts",
+      "format": "cube",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "review only",
+      "sha256": "432898146d41e061db1d36d37f89130d1394fb9f4eb13e80630e18e10d2cc895",
+      "path": "assets/luts/slay-05-portrait.cube",
+      "terms": "assets/luts/LICENSE",
+      "profile": "normalized SDR test; camera profile unverified",
+      "tile": 13,
+      "sample_delta": 2.7755729166666665
+    },
+    {
+      "category": "CC",
+      "name": "Dark Mist",
+      "parameters": {
+        "gamma": 1.09,
+        "saturation": 0.76,
+        "shadow_tint": [
+          0.036,
+          0.019,
+          0.012
+        ],
+        "highlight_recovery": 0.52
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/looks.json",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "1617e6fd9ab29120a810d161ecf592198bc7ce856188ce635a32d041d3f584d4",
+      "profile": "normalized SDR",
+      "tile": 14,
+      "sample_delta": 8.54670138888889
+    },
+    {
+      "category": "CC",
+      "name": "Winter Lilac",
+      "parameters": {
+        "temperature": -0.12,
+        "tint": -0.11,
+        "shadow_tint": [
+          0.04,
+          0.012,
+          0.028
+        ],
+        "saturation": 0.82,
+        "skin_protection": 0.65
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/looks.json",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "9658bc62162466d75c5271d7843c64e0f91821f549f3a0189883ee2455f177f9",
+      "profile": "normalized SDR",
+      "tile": 15,
+      "sample_delta": 4.935515046296296
+    },
+    {
+      "category": "CC",
+      "name": "Dreamy Glow",
+      "parameters": {
+        "exposure": 0.08,
+        "highlight_recovery": 0.68,
+        "gamma": 1.09,
+        "lut": "library/looks/Clipabay - Soft Pastel.cube",
+        "mix": 0.26
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/looks.json",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "4040b6c1d63d6e2b887f498c59153437486a9e68e521942cf5858ca8eb5705c2",
+      "profile": "normalized SDR",
+      "tile": 16,
+      "sample_delta": 10.026892361111111
+    },
+    {
+      "category": "CC",
+      "name": "Cold Blue",
+      "parameters": {
+        "lut": "library/looks/DAEDAL_03_Nordic.cube",
+        "mix": 0.35,
+        "temperature": -0.07,
+        "skin_protection": 0.5
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/looks.json",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "797ef29db89e89335cfaba46b903c50d98685cd71bc43a0646b758e4197434cd",
+      "profile": "normalized SDR",
+      "tile": 17,
+      "sample_delta": 4.226273148148148
+    },
+    {
+      "category": "CC",
+      "name": "Dark Aesthetic",
+      "parameters": {
+        "gamma": 0.96,
+        "saturation": 0.8,
+        "gradient": [
+          "#090f21",
+          "#efcfa4",
+          0.16
+        ]
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/looks.json",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "b107004337bf0adad4d8647f4ba3968151ea658ed8b1b1ece6d931c3224f9d40",
+      "profile": "normalized SDR",
+      "tile": 18,
+      "sample_delta": 2.0401041666666666
+    },
+    {
+      "category": "CC",
+      "name": "Soft Glow",
+      "parameters": {
+        "gamma": 1.04,
+        "highlight_recovery": 0.7,
+        "contrast": 0.96,
+        "vibrance": 0.06
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/looks.json",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "30e150382361a0eab41e804eb8b513ceb74bd0f5da1b4c5b5fbecf548345ad75",
+      "profile": "normalized SDR",
+      "tile": 19,
+      "sample_delta": 6.057702546296296
+    },
+    {
+      "category": "CC",
+      "name": "Hardstyle",
+      "parameters": {
+        "lut": "library/looks/DAEDAL_06_Bleach_Bypass.cube",
+        "mix": 0.26,
+        "vibrance": 0.17,
+        "highlight_recovery": 0.38
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/looks.json",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "aa0b247a40d60c98a13fa46db49f6e35c9d4cddd367594c3abc40be75ef30bf3",
+      "profile": "normalized SDR",
+      "tile": 20,
+      "sample_delta": 0.9969618055555556
+    },
+    {
+      "category": "CC",
+      "name": "High Contrast",
+      "parameters": {
+        "contrast": 1.07,
+        "gamma": 1.03,
+        "highlight_recovery": 0.62
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/looks.json",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "8dba46656ddeec6126b1ded942780b5316ebdc86a8a9493d5ddf60f9e13ce048",
+      "profile": "normalized SDR",
+      "tile": 21,
+      "sample_delta": 5.211730324074074
+    },
+    {
+      "category": "CC",
+      "name": "Neon Night",
+      "parameters": {
+        "lut": "library/looks/DAEDAL_07_Night_City.cube",
+        "mix": 0.23,
+        "gamma": 1.08,
+        "select": [
+          [
+            200,
+            50,
+            -6,
+            1.08,
+            0
+          ]
+        ]
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/looks.json",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "3e9f56e376a356f112c5b0de5fc7185b12f7fb6631f8792d0386a6a92ca78225",
+      "profile": "normalized SDR",
+      "tile": 22,
+      "sample_delta": 5.56027199074074
+    },
+    {
+      "category": "CC",
+      "name": "Vice Sunset",
+      "parameters": {
+        "lut": "library/looks/Clipabay - Golden Hour.cube",
+        "mix": 0.32,
+        "highlight_recovery": 0.5,
+        "skin_protection": 0.58
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/looks.json",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "66f82ab54e1b3a87340c62db35a718ae8a5e8e269511acf32552d660ea14be57",
+      "profile": "normalized SDR",
+      "tile": 23,
+      "sample_delta": 0.6197974537037036
+    },
+    {
+      "category": "CC",
+      "name": "Retro Film",
+      "parameters": {
+        "contrast": 0.95,
+        "saturation": 0.89,
+        "highlight_tint": [
+          -0.026,
+          0.012,
+          0.035
+        ],
+        "shadow_tint": [
+          0.021,
+          0.02,
+          0.004
+        ]
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/looks.json",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "bdf3097a403100ce58723d34c13a3e147428caa6faf4352b6de79110aa685acb",
+      "profile": "normalized SDR",
+      "tile": 24,
+      "sample_delta": 9.062505787037036
+    },
+    {
+      "category": "CC",
+      "name": "Clean Cinematic",
+      "parameters": {
+        "gamma": 1.035,
+        "saturation": 1.035,
+        "highlight_recovery": 0.38
+      },
+      "style": "low frequency",
+      "use": "SDR only; match shots before look, check clipping",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/looks.json",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "e042546d572d91ae6a3cb84b58e244d93f130cedf22f3aff6688d511cde70f97",
+      "profile": "normalized SDR",
+      "tile": 25,
+      "sample_delta": 1.1652430555555555
+    },
+    {
+      "category": "Overlay",
+      "name": "film_grain",
+      "parameters": {
+        "kind": "film_grain",
+        "amount": 0.38
+      },
+      "style": "texture",
+      "use": "combine with neutral grade; avoid stacking noise or lost HUD",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "f84a23321e05b544778ede1613f7e4fddeb31ce737eabd7cc8ab081ffb89ca72",
+      "tile": 26,
+      "sample_delta": 6.629021990740741
+    },
+    {
+      "category": "Overlay",
+      "name": "dust",
+      "parameters": {
+        "kind": "dust",
+        "amount": 0.38
+      },
+      "style": "texture",
+      "use": "combine with neutral grade; avoid stacking noise or lost HUD",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "f800e7878de05257629335e00d7434dc8b4220e918ba1c48384a3bb9a3846731",
+      "tile": 27,
+      "sample_delta": 2.2366608796296297
+    },
+    {
+      "category": "FX",
+      "name": "halftone",
+      "parameters": {
+        "kind": "halftone",
+        "amount": 0.38
+      },
+      "style": "moving detail",
+      "use": "key amount down before a hold; do not stack warps",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "3f148c277684530c7be3a72adcc8ff0595244ef30a4e0f407a63138bc1f76f63",
+      "tile": 28,
+      "sample_delta": 3.4859837962962965
+    },
+    {
+      "category": "Overlay",
+      "name": "light_leak",
+      "parameters": {
+        "kind": "light_leak",
+        "amount": 0.38
+      },
+      "style": "texture",
+      "use": "combine with neutral grade; avoid stacking noise or lost HUD",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "2c19c6b13dc06050dd9bea95f23842648194cc3e9cbf49a7ed0a66f74e83b33c",
+      "tile": 29,
+      "sample_delta": 14.764450231481481
+    },
+    {
+      "category": "Overlay",
+      "name": "vignette",
+      "parameters": {
+        "kind": "vignette",
+        "amount": 0.38
+      },
+      "style": "texture",
+      "use": "combine with neutral grade; avoid stacking noise or lost HUD",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "84521c55513c4f361d9dda557efdd893927896acfb86fc0181b7697deaf3f6c2",
+      "tile": 30,
+      "sample_delta": 1.3275462962962963
+    },
+    {
+      "category": "Overlay",
+      "name": "scanlines",
+      "parameters": {
+        "kind": "scanlines",
+        "amount": 0.38
+      },
+      "style": "texture",
+      "use": "combine with neutral grade; avoid stacking noise or lost HUD",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "ed0a24fe36d085c38dc374d1fa429a76b7e59b876d7e2f35225cdb306e739824",
+      "tile": 31,
+      "sample_delta": 0.7104976851851852
+    },
+    {
+      "category": "Overlay",
+      "name": "vhs",
+      "parameters": {
+        "kind": "vhs",
+        "amount": 0.38
+      },
+      "style": "texture",
+      "use": "combine with neutral grade; avoid stacking noise or lost HUD",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "69231264f22a15788c47f637e47e0ca9b42df03bd1a0ad3c9260d18db6e95aee",
+      "tile": 32,
+      "sample_delta": 7.1987905092592595
+    },
+    {
+      "category": "FX",
+      "name": "chromatic",
+      "parameters": {
+        "kind": "chromatic",
+        "amount": 0.38
+      },
+      "style": "moving detail",
+      "use": "key amount down before a hold; do not stack warps",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "51d4752ef56bf02952b941a73a8ddd056e83bbd432275af3c8d1b520a5ba7e3c",
+      "tile": 33,
+      "sample_delta": 2.4499421296296298
+    },
+    {
+      "category": "FX",
+      "name": "bloom",
+      "parameters": {
+        "kind": "bloom",
+        "amount": 0.38
+      },
+      "style": "moving detail",
+      "use": "key amount down before a hold; do not stack warps",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "5ce387e076f5a65d623a4c0af65e176556949af56456f601dd5630d061c99ef5",
+      "tile": 34,
+      "sample_delta": 0.04272569444444444
+    },
+    {
+      "category": "FX",
+      "name": "glitch_lines",
+      "parameters": {
+        "kind": "glitch_lines",
+        "amount": 0.38
+      },
+      "style": "moving detail",
+      "use": "key amount down before a hold; do not stack warps",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "7067338cb7f37ae7361e085c207a494c32fb891baa1d0bfbfbaec40422bf693f",
+      "tile": 35,
+      "sample_delta": 0.010243055555555556
+    },
+    {
+      "category": "FX",
+      "name": "halation",
+      "parameters": {
+        "kind": "halation",
+        "amount": 0.38
+      },
+      "style": "moving detail",
+      "use": "key amount down before a hold; do not stack warps",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "22dee9f24fbfba94554754054cc46163a081fbb25dea8549deafd90bcd19715e",
+      "tile": 36,
+      "sample_delta": 0.03787615740740741
+    },
+    {
+      "category": "FX",
+      "name": "edge_glow",
+      "parameters": {
+        "kind": "edge_glow",
+        "amount": 0.38
+      },
+      "style": "moving detail",
+      "use": "key amount down before a hold; do not stack warps",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "4b24fd42793cb2b7405d3d9f0d84485c5474ca2c30045eb0c76adbd8cc4bbbac",
+      "tile": 37,
+      "sample_delta": 7.3755497685185185
+    },
+    {
+      "category": "FX",
+      "name": "wave",
+      "parameters": {
+        "kind": "wave",
+        "amount": 0.38
+      },
+      "style": "moving detail",
+      "use": "key amount down before a hold; do not stack warps",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "cfc2e233e33bdc1786d2a3734c0a851ddcd16f94b4db87591f004b084de75a94",
+      "tile": 38,
+      "sample_delta": 4.04990162037037
+    },
+    {
+      "category": "FX",
+      "name": "fisheye",
+      "parameters": {
+        "kind": "fisheye",
+        "amount": 0.38
+      },
+      "style": "moving detail",
+      "use": "key amount down before a hold; do not stack warps",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "0a9adf02dfbb838dee8783c770c67e01af5235581eeae5bbab441e84c73d0669",
+      "tile": 39,
+      "sample_delta": 4.767673611111111
+    },
+    {
+      "category": "FX",
+      "name": "sharpen",
+      "parameters": {
+        "kind": "sharpen",
+        "amount": 0.38
+      },
+      "style": "moving detail",
+      "use": "key amount down before a hold; do not stack warps",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "497276ae043beb197666541049cefaa9c8b8b9431dfcc33c425b19893399072c",
+      "tile": 40,
+      "sample_delta": 1.1781365740740741
+    },
+    {
+      "category": "FX",
+      "name": "zoom_blur",
+      "parameters": {
+        "kind": "zoom_blur",
+        "amount": 0.38
+      },
+      "style": "moving detail",
+      "use": "key amount down before a hold; do not stack warps",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "e2e69a47b94615469ea504c30e8533c806897e4cd89473d773013688479e95e5",
+      "tile": 41,
+      "sample_delta": 4.303275462962963
+    },
+    {
+      "category": "Overlay",
+      "name": "particles",
+      "parameters": {
+        "kind": "particles",
+        "amount": 0.38
+      },
+      "style": "texture",
+      "use": "combine with neutral grade; avoid stacking noise or lost HUD",
+      "cost": "medium",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "096fc5ba8b6f2e943ac251a41003dc373cffabf218d71d1fef757cb2c717bf95",
+      "tile": 42,
+      "sample_delta": 0.6390509259259259
+    },
+    {
+      "category": "FX",
+      "name": "mirror",
+      "parameters": {
+        "kind": "mirror",
+        "amount": 0.38
+      },
+      "style": "moving detail",
+      "use": "key amount down before a hold; do not stack warps",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "62834814f34ad494979a13242d648f8558a5082008e52da46fbf36ef88c14333",
+      "tile": 43,
+      "sample_delta": 4.217934027777778
+    },
+    {
+      "category": "FX",
+      "name": "directional",
+      "parameters": {
+        "kind": "directional",
+        "amount": 0.38
+      },
+      "style": "moving detail",
+      "use": "key amount down before a hold; do not stack warps",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/fx.py",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "8c7a22864c120b6d90c94140c014d5ffc4759c440438b8a241ddeef225c4c8dd",
+      "tile": 44,
+      "sample_delta": 3.325931712962963
+    },
+    {
+      "category": "Shader",
+      "name": "prism",
+      "parameters": {
+        "kind": "prism",
+        "amount": 0.38
+      },
+      "style": "impact",
+      "use": "use at the accent only; avoid type edges",
+      "cost": "OpenCL or CPU",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/prism.cl",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "b1c0878ca2abeb81dc1081945d102db7e14d32f46286dc6145953f326233109a",
+      "tile": 45,
+      "sample_delta": 1.1396064814814815
+    },
+    {
+      "category": "Transition",
+      "name": "cut",
+      "parameters": {
+        "transition": "cut",
+        "transition_frames": 0
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "8bffd32d55701baadbf7ec3114a8deb88bc03d08eb5551c633e14ec5da301ca3",
+      "tile": 46,
+      "sample_delta": 11.793200231481482
+    },
+    {
+      "category": "Transition",
+      "name": "left",
+      "parameters": {
+        "transition": "left",
+        "transition_frames": 8
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "dbb349909c5498ecccdb8b5e809b90ccbd9a3d9283fe767e886ffb003c9a3804",
+      "tile": 47,
+      "sample_delta": 11.978350694444444
+    },
+    {
+      "category": "Transition",
+      "name": "right",
+      "parameters": {
+        "transition": "right",
+        "transition_frames": 8
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "b5a5f9d29791746af71e2256d2d3e922abd783fe5309e8fbb41dba8d15457ca8",
+      "tile": 48,
+      "sample_delta": 12.714681712962962
+    },
+    {
+      "category": "Transition",
+      "name": "up",
+      "parameters": {
+        "transition": "up",
+        "transition_frames": 8
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "ae0e9cb7719362de37db5be952105cfaeaa6fdb479056fa5b051fa72ffc0cff7",
+      "tile": 49,
+      "sample_delta": 17.04884837962963
+    },
+    {
+      "category": "Transition",
+      "name": "down",
+      "parameters": {
+        "transition": "down",
+        "transition_frames": 8
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "6fbe47cac37bf12fbeba257d9df31aeed9828c6ee6ba36df76c5718ac4666870",
+      "tile": 50,
+      "sample_delta": 8.831163194444445
+    },
+    {
+      "category": "Transition",
+      "name": "dissolve",
+      "parameters": {
+        "transition": "dissolve",
+        "transition_frames": 8
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "69dcf10df6061ebac5d485080402be4b02d50a8b3e276c7bdc161b9262283203",
+      "tile": 51,
+      "sample_delta": 5.894074074074074
+    },
+    {
+      "category": "Transition",
+      "name": "whip",
+      "parameters": {
+        "transition": "whip",
+        "transition_frames": 8
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "954fc49882184153389691e01fcd6e8759f9e9381fefeaa63d14fb547bfc457a",
+      "tile": 52,
+      "sample_delta": 7.740023148148148
+    },
+    {
+      "category": "Transition",
+      "name": "blur_morph",
+      "parameters": {
+        "transition": "blur_morph",
+        "transition_frames": 8
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "487a4f2b47e2dbb0cd2b97fd2b7226b00960c4461c614daa9233700f1b6ee087",
+      "tile": 53,
+      "sample_delta": 7.763628472222222
+    },
+    {
+      "category": "Transition",
+      "name": "mask_reveal",
+      "parameters": {
+        "transition": "mask_reveal",
+        "transition_frames": 8
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "c4c7297ce5e38d5dbb6c24b56fa7cdab28bf5f8c5145ab778ce1e9c7921776bf",
+      "tile": 54,
+      "sample_delta": 14.256168981481482
+    },
+    {
+      "category": "Transition",
+      "name": "light_leak",
+      "parameters": {
+        "transition": "light_leak",
+        "transition_frames": 8
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "e2fef4251dd70e7e280fb0f825f71b0a4a8b1e254796e07c0c9edc8d69a12d27",
+      "tile": 55,
+      "sample_delta": 80.25843171296296
+    },
+    {
+      "category": "Transition",
+      "name": "film_burn",
+      "parameters": {
+        "transition": "film_burn",
+        "transition_frames": 8
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "1d4ad24aaaa2157c2e6018cb1d8cee584a36203f95761d3575a61fad12db8480",
+      "tile": 56,
+      "sample_delta": 90.94376736111111
+    },
+    {
+      "category": "Transition",
+      "name": "zoom_punch",
+      "parameters": {
+        "transition": "zoom_punch",
+        "transition_frames": 8
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "d1b4b1d6add49bcf32caff265feac1af4984432fa9b7912f8d67adc089a4a2ae",
+      "tile": 57,
+      "sample_delta": 7.964357638888889
+    },
+    {
+      "category": "Transition",
+      "name": "glitch",
+      "parameters": {
+        "transition": "glitch",
+        "transition_frames": 8
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "418e7ca5a119d76c65fed5d85446ab32d2c505783634268e199a79567dee4a40",
+      "tile": 58,
+      "sample_delta": 8.11066550925926
+    },
+    {
+      "category": "Transition",
+      "name": "flash",
+      "parameters": {
+        "transition": "flash",
+        "transition_frames": 8
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "9bf769eaab2fd76c0cc1535a2d5f047872dfdeced2d94c80cca7272e2e8d900d",
+      "tile": 59,
+      "sample_delta": 76.24890625
+    },
+    {
+      "category": "Transition",
+      "name": "shake",
+      "parameters": {
+        "transition": "shake",
+        "transition_frames": 8
+      },
+      "style": "cut or phrase boundary",
+      "use": "match screen direction; avoid bright repeats",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "rendered single sample; no temporal certification",
+      "compatibility": "local",
+      "sha256": "5be591ff8fa67868bf224b283c40052cc8b194bfd227e6da64bbd2b07a97f98f",
+      "tile": 60,
+      "sample_delta": 7.525844907407407
+    },
+    {
+      "category": "Shake",
+      "name": "drift",
+      "parameters": {
+        "camera": {
+          "shake": {
+            "amount": 0.005,
+            "frequency": 4
+          }
+        }
+      },
+      "style": "bass",
+      "use": "decay after impact, avoid faces and unstable edges",
+      "cost": "low",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "f7f081e70c31e0c8ce6ac0843a12ce75810a67819f93f6d90fe5b85841046961"
+    },
+    {
+      "category": "Shake",
+      "name": "bass",
+      "parameters": {
+        "camera": {
+          "shake": {
+            "amount": 0.022,
+            "frequency": 11,
+            "damping": 6
+          }
+        }
+      },
+      "style": "bass",
+      "use": "decay after impact, avoid faces and unstable edges",
+      "cost": "low",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "8e5111123f5124fb10d0583c8fbf72c400a75a0a9e4ed50dce0a78ee33325793"
+    },
+    {
+      "category": "Shake",
+      "name": "lateral",
+      "parameters": {
+        "camera": {
+          "shake": {
+            "x": 1,
+            "y": 0,
+            "amount": 0.012,
+            "frequency": 9
+          }
+        }
+      },
+      "style": "bass",
+      "use": "decay after impact, avoid faces and unstable edges",
+      "cost": "low",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "107fa5e1533de8c85e85f6ec22222b07743d37847799a5c4ec26ae549e2a8501"
+    },
+    {
+      "category": "Zoom",
+      "name": "settle",
+      "parameters": {
+        "camera": {
+          "zoom": {
+            "keys": [
+              [
+                0,
+                1.18
+              ],
+              [
+                0.42,
+                1
+              ],
+              [
+                0.64,
+                1.025
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        }
+      },
+      "style": "approach",
+      "use": "reserve headroom, avoid cropping action",
+      "cost": "low",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "6682aca4c6b18a4b6fc8478435f1fa68e4cec5ec2ba3d22ec106857bc285ea6d"
+    },
+    {
+      "category": "Velocity",
+      "name": "brake",
+      "parameters": {
+        "speed_bezier": [
+          [
+            0,
+            1.45,
+            [
+              0.4,
+              0,
+              0.7,
+              1
+            ]
+          ],
+          [
+            0.52,
+            0.65,
+            [
+              0.2,
+              0,
+              0.65,
+              1
+            ]
+          ],
+          [
+            1,
+            1.1
+          ]
+        ]
+      },
+      "style": "action peak",
+      "use": "flow only within one take, check ±2 frames",
+      "cost": "high with flow",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "0e70c02071269a253fb8b20409eb8dd702fabd74c30f329cb9ba6e1127991abe"
+    },
+    {
+      "category": "Velocity",
+      "name": "launch",
+      "parameters": {
+        "speed_bezier": [
+          [
+            0,
+            0.95,
+            [
+              0.26,
+              0,
+              0.46,
+              1
+            ]
+          ],
+          [
+            0.6,
+            0.85,
+            [
+              0.45,
+              0,
+              0.8,
+              1
+            ]
+          ],
+          [
+            1,
+            2.15
+          ]
+        ]
+      },
+      "style": "action peak",
+      "use": "flow only within one take, check ±2 frames",
+      "cost": "high with flow",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "61991ff7ac533c6c0b1b545fb77c297f7978bce42b13ecf6a9569f66fb1bf0a6"
+    },
+    {
+      "category": "Velocity",
+      "name": "replay",
+      "parameters": {
+        "reverse": true
+      },
+      "style": "action peak",
+      "use": "Short inserts only; 512 MiB reverse cap. Game audio reverses.",
+      "cost": "high with flow",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "1bf503e4ee6175172600238afe500a845723de25f6808a16e4a266f646637478"
+    },
+    {
+      "category": "Velocity",
+      "name": "hold",
+      "parameters": {
+        "freeze": [
+          8,
+          13
+        ]
+      },
+      "style": "action peak",
+      "use": "At least 14 frames including handles; game sound mutes during hold.",
+      "cost": "high with flow",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "8f7dc2ad792a6cc35751113cdfe99a477c71c2348877c1db88543e2ce573e955"
+    },
+    {
+      "category": "Velocity",
+      "name": "step",
+      "parameters": {
+        "stutter": 2
+      },
+      "style": "action peak",
+      "use": "Brief rhythmic inserts; affects picture only.",
+      "cost": "high with flow",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "ceff822ab7df54681a91a12b580a9a575ec9eafcd8ef3fab3dddb1df8c9a5d00"
+    },
+    {
+      "category": "FX",
+      "name": "trail",
+      "parameters": {
+        "echo": 0.22
+      },
+      "style": "moving detail",
+      "use": "Clip property, not an overlay. Avoid on fast detailed faces.",
+      "cost": "burst",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "fbf048af28d0b2bd6cf4d8b93c8c10920511631e223921efc8fab48b4068572b"
+    },
+    {
+      "category": "Composite",
+      "name": "foreground",
+      "parameters": {
+        "occlusion": {
+          "mode": "combined_subject",
+          "strength": 0.85
+        }
+      },
+      "style": "foreground",
+      "use": "use tracked ROI; no semantic guarantee",
+      "cost": "high",
+      "version": "AVS-1",
+      "creator": "AI-Video-Studio",
+      "license": "project-local original",
+      "source_url": "engine/",
+      "format": "JSON",
+      "dependencies": [
+        "OpenCV",
+        "NumPy"
+      ],
+      "validation": "not individually rendered",
+      "compatibility": "local",
+      "sha256": "c051056850a33eeba1556af867daef74dca966396514f401d2177cd57c9b9d50"
+    }
+  ],
+  "modes": {
+    "cinematic": [
+      3.2,
+      "Clean Cinematic",
+      "Dark Mist",
+      0.025,
+      "dissolve"
+    ],
+    "aesthetic": [
+      2.8,
+      "Dreamy Glow",
+      "Winter Lilac",
+      0.02,
+      "blur_morph"
+    ],
+    "automotive": [
+      2.0,
+      "High Contrast",
+      "Neon Night",
+      0.06,
+      "whip"
+    ],
+    "velocity": [
+      1.6,
+      "Clean Cinematic",
+      "Cold Blue",
+      0.075,
+      "zoom_punch"
+    ],
+    "phonk": [
+      1.8,
+      "Retro Film",
+      "Dark Aesthetic",
+      0.055,
+      "shake"
+    ],
+    "hardstyle": [
+      1.3,
+      "Hardstyle",
+      "Neon Night",
+      0.09,
+      "glitch"
+    ]
+  },
+  "atlas": "atlas.jpg",
+  "columns": 7,
+  "typography": {
+    "path": "type.jpg",
+    "columns": 4,
+    "sha256": "cd30f2170bc27eb3cb065043f9bbc16d893db13de945456229c4334d7e3caf70"
+  },
+  "atlas_sha256": "f6d834c53f4859f3a5ee80a2c5b2dbeab19a5697a24ca33a24feb8c1982ee003",
+  "build": {
+    "alight.py": "a0bd0f602b38227c1664a1abb7934ed1b5a7ffec887a35a507387cd58faaa921",
+    "color.py": "ff7992dae8483f28366a387eda80dfc9decef526bb7ef37b58467e1a8e35b519",
+    "common.py": "7fbd8e3ba9a4fc3611c4f9589d0c01fba2656e8d51785c9586fa1c012d12cef3",
+    "design.json": "ca7115ffd562b792c8301951cd4faa8f5dc99995a2c2633cdb9612f1c2fcd465",
+    "director.py": "f47d222b48633b8324c7b721c2d35fa8d8e667d97d5d70728228203f6759b97c",
+    "edit.py": "f910c375a2ef0c549d814270794844f53e60e768b974c5607275798dac861dbe",
+    "fx.py": "a9fe480417e8640d88fb33fd382dccccdc2ff327ff0f4f996c11dcafd6344286",
+    "lab.json": "da5b3c412c8b3e233a1dab4e84e83fd16b611667b08fc6a4c90bd5619ba15d3d",
+    "lab_typography.json": "19f104ccb992cf1e96f48974e75ed9f8a4d09de733983fcbbdc18122a70e81f4",
+    "looks.json": "8892738e57c3f35f412449540f68d7b6d8da33188cd75366f88cd493b108599f",
+    "mix.py": "c149412a068b61504c10dd0307a6945ae2980badeafd64388d8b4037a3e88f8b",
+    "overlay.mjs": "76ba42f0fe7467281bb8161ad89945c83f92061ef9f286ea3d95e9dd880a17c3",
+    "package-lock.json": "8626886ce0b53ec801beb9ec3587ed73526b82eb533b3cca218ff466a8e9a241",
+    "package.json": "7c5603404a87bf9f011d1562998d6f9c5f187936d1f55992accce00ee3c0d768",
+    "perception.py": "71c60bac3ef1a21c31f09411c938c00322e541830b28cd6a2e4659ae2467fba6",
+    "picture.py": "9cbe876eb9bd4273d0cf618ae7aeef735cd546677959a329f1e10794c9ad5588",
+    "prism.cl": "47f20216f703d368a01abfd38f251f7e56c46b844c54d716cd5f8cdea3754f20",
+    "prism.py": "49e85ebd9ac81f780f2897580cd87d99f5f0e3feef589bddbbe8063f172f1051",
+    "render.py": "41e29f6256fea50b39d0c7ea105fa0c874d0ef5f2608d1ef87d0feb62b74832e",
+    "review.py": "8ea69c3f75831d6c36d4bc4acb04ae709f15d37d99d72b9b46d95eac5b3708c7",
+    "studio.py": "737f201c2081e84eca6c40e0eef2176456b0746d9fff8e4daaf50be2721e7261",
+    "test_engine.py": "5dc1bec4f405f96e4ed0b196099c163cc98ac0c4417af0d45f87a514056e47cc",
+    "test_production.py": "1c9b524c64529ae1078b4c6fec9f6abbd65f59882d8c59eb39320aec18897054",
+    "titles.jsx": "cc7c9ce31409445838224b1277dbaf9cd1578c30420a64428e54247f6f13c0f5",
+    "typography.py": "65b44f311f56f14769095ff1be4912e9fee003c7e8a1ac97e0e52661713ce848"
+  },
+  "motion": {
+    "path": "motion.mp4",
+    "sha256": "5c58747f1c7a9f9e2a5519087721305149922e43a546792984b602ab4b38195a",
+    "grid": [
+      "whip",
+      "blur_morph",
+      "mask_reveal",
+      "light_leak",
+      "film_burn",
+      "zoom_punch",
+      "glitch",
+      "flash",
+      "shake"
+    ]
+  },
+  "credits": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. https://eol.jsc.nasa.gov/ | LUTs by slaycamera.com (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), applied at reduced intensity."
+}

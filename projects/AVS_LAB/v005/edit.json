@@ -1,0 +1,295 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frames": 180,
+  "beat_frames": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165
+  ],
+  "clips": [
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "source_in": 0,
+      "source_out": 2,
+      "frames": 60,
+      "style": "Night Neon",
+      "light": 0.48,
+      "energy": 0.86,
+      "speed": [
+        [
+          0,
+          1
+        ],
+        [
+          0.3,
+          1.8
+        ],
+        [
+          0.55,
+          0.4
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shutter": 120,
+      "interpolation": "flow",
+      "roi": [
+        0.22,
+        0.18,
+        0.52,
+        0.64
+      ],
+      "mask": "subject",
+      "game_db": -18,
+      "sha256": "8efd21db9993c1ce06751ea0f21cd07d4d9e86286529f670175ed787b231b932"
+    },
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "source_in": 2,
+      "source_out": 4,
+      "frames": 60,
+      "style": "Sunset Heat",
+      "transition": "right",
+      "transition_frames": 10,
+      "interpolation": "blend",
+      "shutter": 75,
+      "game_db": -18,
+      "sha256": "8efd21db9993c1ce06751ea0f21cd07d4d9e86286529f670175ed787b231b932"
+    },
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "source_in": 4,
+      "source_out": 6,
+      "frames": 60,
+      "style": "Clean Cinematic",
+      "transition": "dissolve",
+      "transition_frames": 8,
+      "game_db": -18,
+      "sha256": "8efd21db9993c1ce06751ea0f21cd07d4d9e86286529f670175ed787b231b932"
+    }
+  ],
+  "music": {
+    "source": "assets/Premiere_QA_120bpm.mp4",
+    "db": -4,
+    "sha256": "8efd21db9993c1ce06751ea0f21cd07d4d9e86286529f670175ed787b231b932"
+  },
+  "stems": [
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "role": "voice",
+      "at": 2,
+      "length": 1,
+      "db": -6,
+      "sha256": "8efd21db9993c1ce06751ea0f21cd07d4d9e86286529f670175ed787b231b932"
+    }
+  ],
+  "titles": [
+    {
+      "text": "VICE NIGHTS",
+      "style": "Night Neon",
+      "preset": "vice_neon_impact",
+      "font": "anton",
+      "start": 0,
+      "end": 56,
+      "size": 0.16,
+      "x": 0.11,
+      "y": 0.42,
+      "occlusion": {
+        "mode": "combined_subject",
+        "roi": [
+          0.34,
+          0.22,
+          0.32,
+          0.56
+        ],
+        "strength": 0.88,
+        "feather": 0.04
+      },
+      "curves": {
+        "opacity": [
+          [
+            0.0,
+            0.0,
+            "ease_out"
+          ],
+          [
+            0.15,
+            1.0,
+            "ease_out"
+          ],
+          [
+            0.85,
+            1.0,
+            "linear"
+          ],
+          [
+            1.0,
+            0.0,
+            "ease_in"
+          ]
+        ],
+        "scale": [
+          [
+            0.0,
+            0.85,
+            "back_out"
+          ],
+          [
+            0.25,
+            1.0,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            1.06,
+            "linear"
+          ]
+        ],
+        "tracking": [
+          [
+            0.0,
+            -0.02,
+            "ease_out"
+          ],
+          [
+            0.4,
+            0.045,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            0.08,
+            "linear"
+          ]
+        ],
+        "mask_progress": [
+          [
+            0.0,
+            0.0,
+            "expo_out"
+          ],
+          [
+            0.3,
+            1.0,
+            "expo_out"
+          ],
+          [
+            1.0,
+            1.0,
+            "linear"
+          ]
+        ]
+      }
+    },
+    {
+      "text": "VELOCITY RAMP",
+      "style": "Sunset Heat",
+      "preset": "velocity_echo_italic",
+      "font": "montserrat_black_italic",
+      "start": 62,
+      "end": 116,
+      "size": 0.14,
+      "x": 0.11,
+      "y": 0.54,
+      "curves": {
+        "opacity": [
+          [
+            0.0,
+            0.0,
+            "ease_out"
+          ],
+          [
+            0.14,
+            1.0,
+            "ease_out"
+          ],
+          [
+            0.86,
+            1.0,
+            "linear"
+          ],
+          [
+            1.0,
+            0.0,
+            "ease_in"
+          ]
+        ],
+        "perspective_ry": [
+          [
+            0.0,
+            -24,
+            "expo_out"
+          ],
+          [
+            0.45,
+            -10,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            6,
+            "linear"
+          ]
+        ],
+        "chromatic_offset": [
+          [
+            0.0,
+            6.0,
+            "ease_out"
+          ],
+          [
+            0.35,
+            2.0,
+            "smoothstep"
+          ],
+          [
+            1.0,
+            4.0,
+            "linear"
+          ]
+        ]
+      }
+    },
+    {
+      "text": "LEONIDA • ŞAFAK",
+      "style": "Clean Cinematic",
+      "preset": "glass_hud_sub",
+      "font": "barlow_extrabold_italic",
+      "start": 122,
+      "end": 180,
+      "size": 0.115,
+      "x": 0.11,
+      "y": 0.62,
+      "words": [
+        {
+          "text": "LEONIDA",
+          "start": 122,
+          "end": 148
+        },
+        {
+          "text": "•",
+          "start": 135,
+          "end": 160
+        },
+        {
+          "text": "ŞAFAK",
+          "start": 150,
+          "end": 180
+        }
+      ]
+    }
+  ]
+}

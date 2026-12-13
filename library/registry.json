@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "id": "pack-all-in-one",
+      "kind": "editor-pack-collection",
+      "path": "vendor/collections/PACK_ALL_İN_ONE",
+      "origin": "user-provided (six Payhip editor products)",
+      "staging": "downloads/staging/editors",
+      "status": [
+        "received",
+        "analyzed",
+        "adapted",
+        "usable-with-credit"
+      ],
+      "license_summary": "mixed per-item terms in the inventory; no redistribution inferred",
+      "usage_keys": [
+        "lc_velocity",
+        "lc_release",
+        "mn_recoil",
+        "mn_willow",
+        "mn_sulani",
+        "lc_selector",
+        "lc_light",
+        "assets/packs/"
+      ],
+      "manifest": {
+        "files": 45,
+        "bytes": 99511145,
+        "manifest_sha256": "e08d513f18239938a1e2174d1e54e9d3e50a47d95e8dce5fce786aaacdc37622"
+      }
+    },
+    {
+      "id": "astra-edits-kit",
+      "kind": "creative-kit",
+      "path": "vendor/collections/astra-edits-kit",
+      "origin": "user-provided",
+      "license_summary": "not yet reviewed",
+      "status": [
+        "received"
+      ],
+      "usage_keys": [
+        "astra"
+      ]
+    },
+    {
+      "id": "video-editing-skills",
+      "kind": "skill-set-repo",
+      "path": "vendor/repos/video-editing-skills",
+      "origin": "upstream clone (provenance in library/skill-sources.json)",
+      "status": [
+        "received",
+        "analyzed",
+        "adapted"
+      ],
+      "license_summary": "see repo NOTICE/README; definitions adapted into .opencode/skills",
+      "usage_keys": [
+        "vendor/repos/video-editing-skills"
+      ]
+    },
+    {
+      "id": "premiere-pro-mcp",
+      "kind": "integration-repo",
+      "path": "mcp/premiere-pro",
+      "origin": "https://github.com/leancoderkavy/premiere-pro-mcp (v1.32.0 tree)",
+      "status": [
+        "received"
+      ],
+      "archives": [
+        "downloads/MCPBridgeCEP-1.32.0.zxp",
+        "downloads/premiere-pro-mcp-uxp-1.32.0-direct.ccx"
+      ],
+      "license_summary": "upstream repository license applies",
+      "usage_keys": [
+        "scripts/premiere.mjs",
+        "mcp/premiere-pro"
+      ]
+    },
+    {
+      "id": "after-effects-mcp",
+      "kind": "integration-repo",
+      "path": "mcp/after-effects",
+      "origin": "upstream repository clone",
+      "status": [
+        "received"
+      ],
+      "license_summary": "upstream repository license applies",
+      "usage_keys": [
+        "mcp/after-effects"
+      ]
+    },
+    {
+      "id": "portable-ffmpeg",
+      "kind": "toolchain",
+      "path": "tools/ffmpeg",
+      "origin": "gyan.dev FFmpeg 9.1 essentials build",
+      "status": [
+        "received",
+        "production-verified"
+      ],
+      "archives": [
+        "downloads/ffmpeg.zip"
+      ],
+      "license_summary": "FFmpeg/GPL components as distributed",
+      "usage_keys": [
+        "tools/ffmpeg"
+      ]
+    },
+    {
+      "id": "rife-ncnn-vulkan",
+      "kind": "model+tool",
+      "path": "tools/rife",
+      "origin": "nihui/rife-ncnn-vulkan 20221029 + RIFE v4.6 weights",
+      "status": [
+        "received",
+        "analyzed",
+        "production-verified"
+      ],
+      "archives": [
+        "downloads/rife-ncnn-vulkan-20221029-windows.zip"
+      ],
+      "license_summary": "MIT (binary, models and upstream LICENSE files stored)",
+      "usage_keys": [
+        "tools/rife",
+        "interpolation"
+      ]
+    },
+    {
+      "id": "deeplab-mobilenet",
+      "kind": "model",
+      "path": "tools/deeplab",
+      "origin": "qualcomm/DeepLabV3-Plus-MobileNet ONNX (VOC)",
+      "status": [
+        "received",
+        "analyzed",
+        "production-verified"
+      ],
+      "archives": [
+        "downloads/DeepLab_mobile.zip"
+      ],
+      "license_summary": "MIT wrapper license; upstream model license file stored",
+      "usage_keys": [
+        "tools/deeplab",
+        "semantic_subject"
+      ]
+    },
+    {
+      "id": "uvg-jockey",
+      "kind": "test-media",
+      "path": "downloads/staging/UVG",
+      "origin": "ultravideo.fi UVG dataset",
+      "status": [
+        "received",
+        "analyzed",
+        "blocked"
+      ],
+      "license_summary": "CC BY-NC 3.0 - measurement only, never in delivery",
+      "usage_keys": [
+        "downloads/staging/UVG"
+      ]
+    },
+    {
+      "id": "alight-fixtures",
+      "kind": "research-fixtures",
+      "path": "downloads/staging/alight",
+      "origin": "boiniArun2006 schema (MIT) + Comett1225 AbsentMotion (Apache-2.0)",
+      "status": [
+        "received",
+        "analyzed"
+      ],
+      "license_summary": "MIT/Apache-2.0 reference files",
+      "usage_keys": [
+        "downloads/staging/alight"
+      ]
+    },
+    {
+      "id": "mixkit-vice",
+      "kind": "media-set",
+      "path": "library/vice",
+      "origin": "Mixkit Stock Video Free License",
+      "status": [
+        "received",
+        "analyzed"
+      ],
+      "license_summary": "free stock video license; see sources.json",
+      "usage_keys": [
+        "library/vice/"
+      ]
+    },
+    {
+      "id": "nasa-iss",
+      "kind": "media-set",
+      "path": "library/iss",
+      "origin": "NASA/JSC Earth Science and Remote Sensing Unit",
+      "status": [
+        "received",
+        "analyzed"
+      ],
+      "license_summary": "NASA imagery use with credit; see library/README.md",
+      "usage_keys": [
+        "library/iss/"
+      ]
+    },
+    {
+      "id": "lut-sets",
+      "kind": "media-set",
+      "path": "library/looks",
+      "origin": "Clipabay (CC0) + DAEDAL (CC BY 4.0)",
+      "status": [
+        "received",
+        "analyzed"
+      ],
+      "archives": [
+        "downloads/clipabay.zip",
+        "downloads/daedal.zip"
+      ],
+      "license_summary": "see library/looks/sources.json",
+      "usage_keys": [
+        "library/looks/"
+      ]
+    },
+    {
+      "id": "wyzowl-sfx",
+      "kind": "media-set",
+      "path": "assets/sfx",
+      "origin": "Wyzowl free SFX",
+      "status": [
+        "received",
+        "analyzed",
+        "usable-with-credit"
+      ],
+      "license_summary": "CC0; metadata includes per-file sync points",
+      "usage_keys": [
+        "assets/sfx/"
+      ]
+    },
+    {
+      "id": "fupi-music",
+      "kind": "media-set",
+      "path": "library/orbit",
+      "origin": "Fupi - Elevate",
+      "status": [
+        "received",
+        "analyzed",
+        "usable-with-credit"
+      ],
+      "license_summary": "CC0",
+      "usage_keys": [
+        "library/orbit/"
+      ]
+    },
+    {
+      "id": "solo-packs-assets",
+      "kind": "derived-assets",
+      "path": "assets/packs",
+      "origin": "Solo.aeppp 6K Editing Pack (from pack-all-in-one)",
+      "status": [
+        "received",
+        "usable-with-credit"
+      ],
+      "license_summary": "free for use in edits with credit @solo.aep; no redistribution",
+      "usage_keys": [
+        "assets/packs/"
+      ]
+    },
+    {
+      "id": "skill-definitions",
+      "kind": "skill-set",
+      "path": "library/skill-sources.json",
+      "origin": "eight public skill repositories, 38 definitions verified",
+      "status": [
+        "received",
+        "analyzed",
+        "adapted"
+      ],
+      "license_summary": "per-repo records; unlicensed repos were not copied",
+      "usage_keys": [
+        ".opencode/skills/"
+      ]
+    }
+  ]
+}

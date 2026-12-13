@@ -1,0 +1,66 @@
+{
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "start_time": "0.000000",
+      "duration": "6.000000",
+      "nb_read_frames": "180"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "6.000000",
+      "nb_read_frames": "282"
+    }
+  ],
+  "format": {
+    "duration": "6.000000",
+    "size": "7440228"
+  },
+  "review": [],
+  "lufs": -14.0,
+  "true_peak": -2.0,
+  "sha256": "b6c95e8c012bf3f518c8566e4f2c5bb1c87ad6221ca66ae97c8a78b287c72076",
+  "decoded": true,
+  "tracking": [
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "offset": 0,
+      "lost": 0,
+      "updates": 59,
+      "held_source_frames": [],
+      "final_roi": [
+        0.15008773803710923,
+        0.15014683758770972,
+        0.68,
+        0.7
+      ]
+    },
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "offset": 55,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": []
+    },
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "offset": 116,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": []
+    }
+  ]
+}

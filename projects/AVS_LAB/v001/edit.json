@@ -1,0 +1,108 @@
+{
+  "width": 960,
+  "height": 540,
+  "fps": 30,
+  "frames": 180,
+  "clips": [
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "source_in": 0,
+      "source_out": 2,
+      "frames": 60,
+      "style": "Night Neon",
+      "light": 0.48,
+      "energy": 0.86,
+      "speed": [
+        [
+          0,
+          1
+        ],
+        [
+          0.3,
+          1.8
+        ],
+        [
+          0.55,
+          0.4
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "shutter": 120,
+      "interpolation": "flow",
+      "roi": [
+        0.15,
+        0.15,
+        0.68,
+        0.7
+      ],
+      "mask": "subject",
+      "game_db": -18,
+      "sha256": "8efd21db9993c1ce06751ea0f21cd07d4d9e86286529f670175ed787b231b932"
+    },
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "source_in": 2,
+      "source_out": 4,
+      "frames": 60,
+      "style": "Sunset Heat",
+      "transition": "right",
+      "transition_frames": 10,
+      "interpolation": "blend",
+      "shutter": 75,
+      "game_db": -18,
+      "sha256": "8efd21db9993c1ce06751ea0f21cd07d4d9e86286529f670175ed787b231b932"
+    },
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "source_in": 4,
+      "source_out": 6,
+      "frames": 60,
+      "style": "Clean Cinematic",
+      "transition": "dissolve",
+      "transition_frames": 8,
+      "game_db": -18,
+      "sha256": "8efd21db9993c1ce06751ea0f21cd07d4d9e86286529f670175ed787b231b932"
+    }
+  ],
+  "music": {
+    "source": "assets/Premiere_QA_120bpm.mp4",
+    "db": -4,
+    "sha256": "8efd21db9993c1ce06751ea0f21cd07d4d9e86286529f670175ed787b231b932"
+  },
+  "stems": [
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "role": "voice",
+      "at": 2,
+      "length": 1,
+      "db": -6,
+      "sha256": "8efd21db9993c1ce06751ea0f21cd07d4d9e86286529f670175ed787b231b932"
+    }
+  ],
+  "titles": [
+    {
+      "text": "NIGHT NEON",
+      "style": "Night Neon",
+      "start": 0,
+      "end": 55,
+      "size": 0.16,
+      "highlight": 6
+    },
+    {
+      "text": "SUNSET HEAT",
+      "style": "Sunset Heat",
+      "start": 65,
+      "end": 116,
+      "highlight": 7
+    },
+    {
+      "text": "Clean Cinematic",
+      "style": "Clean Cinematic",
+      "start": 124,
+      "end": 180
+    }
+  ]
+}

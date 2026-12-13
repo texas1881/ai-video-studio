@@ -1,0 +1,480 @@
+{
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "pix_fmt": "yuv420p",
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "start_time": "0.000000",
+      "duration": "28.000000",
+      "bits_per_raw_sample": "8",
+      "nb_read_frames": "840"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "28.000000",
+      "nb_read_frames": "1313"
+    }
+  ],
+  "format": {
+    "duration": "28.000000",
+    "size": "90130612"
+  },
+  "review": [
+    "Check clipped highlights",
+    "Verify typography on scene: ?, cinematic_minimal"
+  ],
+  "lufs": -13.8,
+  "true_peak": -3.4,
+  "picture": {
+    "duplicates": [],
+    "black": [],
+    "shadow_fraction_mean": 0.04071754092261905,
+    "clipped_channel_fraction_max": 0.1107421875,
+    "luma_range": [
+      10.888411458333334,
+      175.38671875
+    ]
+  },
+  "cut_beat_offsets": [
+    {
+      "frame": 77,
+      "offset_frames": 0
+    },
+    {
+      "frame": 150,
+      "offset_frames": 0
+    },
+    {
+      "frame": 261,
+      "offset_frames": 0
+    },
+    {
+      "frame": 298,
+      "offset_frames": 0
+    },
+    {
+      "frame": 372,
+      "offset_frames": 0
+    },
+    {
+      "frame": 409,
+      "offset_frames": 0
+    },
+    {
+      "frame": 483,
+      "offset_frames": 0
+    },
+    {
+      "frame": 520,
+      "offset_frames": 0
+    },
+    {
+      "frame": 593,
+      "offset_frames": 0
+    },
+    {
+      "frame": 667,
+      "offset_frames": 0
+    },
+    {
+      "frame": 778,
+      "offset_frames": 0
+    }
+  ],
+  "sfx_sync": [
+    {
+      "frame": 261,
+      "schedule_error_samples": 0
+    },
+    {
+      "frame": 261,
+      "schedule_error_samples": 0
+    },
+    {
+      "frame": 372,
+      "schedule_error_samples": 0
+    }
+  ],
+  "flash_screen": {
+    "swings_per_second_max": 3,
+    "threshold": 0.1,
+    "certified_harding_pass": false
+  },
+  "sha256": "29491dc9ff77d50b9b85dc7ad8724efcc044160fffe4da1a81bfda5cc57be069",
+  "decoded": true,
+  "typography": [
+    {
+      "index": 0,
+      "text": "ROSES",
+      "preset": "cinematic_minimal",
+      "preset_reason": null,
+      "readability": {
+        "style": "Night Neon",
+        "contrast": 4.09,
+        "effective_contrast": 3.68,
+        "contrast_is_estimate": true,
+        "painted": "fill colour",
+        "background": "violet",
+        "fill_opacity": 0.78,
+        "size": 0.075,
+        "smooth": {
+          "opacity": {
+            "max_step": 0.2212,
+            "max_jump_ratio": 1.07,
+            "jerk": 0.099,
+            "ok": true
+          },
+          "tracking": {
+            "max_step": 0.1942,
+            "max_jump_ratio": 1.16,
+            "jerk": 0.0269,
+            "ok": true
+          },
+          "y": {
+            "max_step": 0.0612,
+            "max_jump_ratio": 1.04,
+            "jerk": 0.0025,
+            "ok": true
+          }
+        },
+        "ok": true,
+        "notes": [
+          "translucent fill (opacity 0.78) lowers effective contrast",
+          "small size 0.075 needs a close viewing distance",
+          "no scrim and small size: verify against busy backgrounds"
+        ]
+      },
+      "harmony": {
+        "to_accent": 172.8,
+        "to_light": 194.8,
+        "to_shadow": 197.9,
+        "family": "deliberate_contrast"
+      },
+      "ok": false,
+      "verify": [
+        "no scrim and small size: verify against busy backgrounds",
+        "deliberate color contrast with low effective contrast: verify on scene"
+      ],
+      "notes": [
+        "translucent fill (opacity 0.78) lowers effective contrast",
+        "small size 0.075 needs a close viewing distance",
+        "no scrim and small size: verify against busy backgrounds",
+        "deliberate color contrast with low effective contrast: verify on scene"
+      ]
+    },
+    {
+      "index": 1,
+      "text": "SAINT JHN  /  IMANBEK",
+      "preset": null,
+      "preset_reason": null,
+      "readability": {
+        "style": "Night Neon",
+        "contrast": 4.09,
+        "effective_contrast": 3.26,
+        "contrast_is_estimate": true,
+        "painted": "fill colour",
+        "background": "violet",
+        "fill_opacity": 0.55,
+        "size": 0.036,
+        "smooth": {
+          "opacity": {
+            "max_step": 0.1038,
+            "max_jump_ratio": 1.01,
+            "jerk": 0.0249,
+            "ok": true
+          }
+        },
+        "ok": true,
+        "notes": [
+          "translucent fill (opacity 0.55) lowers effective contrast",
+          "small size 0.036 needs a close viewing distance",
+          "no scrim and small size: verify against busy backgrounds"
+        ]
+      },
+      "harmony": {
+        "to_accent": 172.8,
+        "to_light": 194.8,
+        "to_shadow": 197.9,
+        "family": "deliberate_contrast"
+      },
+      "ok": false,
+      "verify": [
+        "no scrim and small size: verify against busy backgrounds",
+        "deliberate color contrast with low effective contrast: verify on scene"
+      ],
+      "notes": [
+        "translucent fill (opacity 0.55) lowers effective contrast",
+        "small size 0.036 needs a close viewing distance",
+        "no scrim and small size: verify against busy backgrounds",
+        "deliberate color contrast with low effective contrast: verify on scene"
+      ]
+    }
+  ],
+  "encoder": [
+    "libx264",
+    "-crf",
+    "16",
+    "-preset",
+    "medium"
+  ],
+  "gl": {
+    "renderer": null,
+    "frames": {},
+    "seconds": {},
+    "fallbacks": {}
+  },
+  "unsafe_title_frames": [],
+  "overlay_core_contrast": [
+    {
+      "frame": 168,
+      "pixels": 5791,
+      "p10": 4.36,
+      "median": 6.77
+    },
+    {
+      "frame": 174,
+      "pixels": 10006,
+      "p10": 1.57,
+      "median": 8.56
+    },
+    {
+      "frame": 180,
+      "pixels": 10071,
+      "p10": 1.58,
+      "median": 8.39
+    },
+    {
+      "frame": 186,
+      "pixels": 10227,
+      "p10": 1.6,
+      "median": 8.46
+    },
+    {
+      "frame": 192,
+      "pixels": 10098,
+      "p10": 1.58,
+      "median": 8.46
+    },
+    {
+      "frame": 198,
+      "pixels": 10071,
+      "p10": 1.58,
+      "median": 8.47
+    },
+    {
+      "frame": 204,
+      "pixels": 10227,
+      "p10": 1.6,
+      "median": 8.46
+    },
+    {
+      "frame": 210,
+      "pixels": 10098,
+      "p10": 1.6,
+      "median": 8.45
+    },
+    {
+      "frame": 216,
+      "pixels": 10071,
+      "p10": 1.6,
+      "median": 8.49
+    },
+    {
+      "frame": 222,
+      "pixels": 10110,
+      "p10": 1.62,
+      "median": 8.55
+    },
+    {
+      "frame": 228,
+      "pixels": 10110,
+      "p10": 1.63,
+      "median": 8.45
+    },
+    {
+      "frame": 234,
+      "pixels": 10071,
+      "p10": 1.66,
+      "median": 8.13
+    },
+    {
+      "frame": 240,
+      "pixels": 10110,
+      "p10": 1.67,
+      "median": 8.29
+    },
+    {
+      "frame": 246,
+      "pixels": 9986,
+      "p10": 1.69,
+      "median": 8.16
+    }
+  ],
+  "prism": {
+    "gpu": null,
+    "gpu_frames": 0,
+    "cpu_frames": 0
+  },
+  "elapsed_s": 1254.33,
+  "tracking": [
+    {
+      "source": "library/vice/1147.mp4",
+      "offset": 0,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": [],
+      "rife": {
+        "frames": 108,
+        "inputs": 36,
+        "seconds": 10.15,
+        "device": "[0 Intel(R) Iris(R) Xe Graphics]  queueC=0[1]  queueG=0[1]  queueT=0[1]"
+      }
+    },
+    {
+      "source": "library/vice/49.mp4",
+      "offset": 77,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": [],
+      "rife": {
+        "frames": 87,
+        "inputs": 29,
+        "seconds": 6.75,
+        "device": "[0 Intel(R) Iris(R) Xe Graphics]  queueC=0[1]  queueG=0[1]  queueT=0[1]"
+      }
+    },
+    {
+      "source": "library/vice/66.mp4",
+      "offset": 147,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": [],
+      "rife": {
+        "frames": 135,
+        "inputs": 45,
+        "seconds": 15.77,
+        "device": "[0 Intel(R) Iris(R) Xe Graphics]  queueC=0[1]  queueG=0[1]  queueT=0[1]"
+      }
+    },
+    {
+      "source": "library/vice/63.mp4",
+      "offset": 261,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": []
+    },
+    {
+      "source": "library/vice/50.mp4",
+      "offset": 298,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": [],
+      "rife": {
+        "frames": 108,
+        "inputs": 36,
+        "seconds": 10.19,
+        "device": "[0 Intel(R) Iris(R) Xe Graphics]  queueC=0[1]  queueG=0[1]  queueT=0[1]"
+      }
+    },
+    {
+      "source": "library/vice/65.mp4",
+      "offset": 369,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": []
+    },
+    {
+      "source": "library/vice/42034.mp4",
+      "offset": 407,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": [],
+      "rife": {
+        "frames": 177,
+        "inputs": 59,
+        "seconds": 13.64,
+        "device": "[0 Intel(R) Iris(R) Xe Graphics]  queueC=0[1]  queueG=0[1]  queueT=0[1]"
+      }
+    },
+    {
+      "source": "library/vice/74.mp4",
+      "offset": 483,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": []
+    },
+    {
+      "source": "library/vice/64.mp4",
+      "offset": 520,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": []
+    },
+    {
+      "source": "library/vice/42038.mp4",
+      "offset": 593,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": []
+    },
+    {
+      "source": "library/vice/52427.mp4",
+      "offset": 664,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": [],
+      "rife": {
+        "frames": 186,
+        "inputs": 62,
+        "seconds": 14.05,
+        "device": "[0 Intel(R) Iris(R) Xe Graphics]  queueC=0[1]  queueG=0[1]  queueT=0[1]"
+      }
+    },
+    {
+      "source": "library/vice/1147.mp4",
+      "offset": 774,
+      "lost": 0,
+      "updates": 0,
+      "held_source_frames": [],
+      "rife": {
+        "frames": 90,
+        "inputs": 30,
+        "seconds": 8.65,
+        "device": "[0 Intel(R) Iris(R) Xe Graphics]  queueC=0[1]  queueG=0[1]  queueT=0[1]"
+      }
+    },
+    {
+      "matte_updates": 110,
+      "matte_confidence": 0.993,
+      "matte_min_confidence": 0.971,
+      "matte_low_confidence_frames": 0,
+      "matte_is_depth_estimation": false
+    },
+    {
+      "semantic_updates": 110,
+      "semantic_classes": [
+        "car"
+      ],
+      "semantic_confidence": 0.99,
+      "semantic_min_confidence": 0.96,
+      "semantic_low_confidence_frames": 0,
+      "semantic_is_depth_estimation": false,
+      "model": "deeplabv3_plus_mobilenet.onnx",
+      "model_sha256": "910f7644d8430ecab739876905944fefd49ac130850442e250fdce556ac477e2"
+    }
+  ]
+}

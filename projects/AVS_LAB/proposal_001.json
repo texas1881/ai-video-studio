@@ -1,0 +1,70 @@
+{
+  "width": 960,
+  "height": 540,
+  "fps": 30,
+  "frames": 180,
+  "clips": [
+    {
+      "source": "assets/Premiere_QA_120bpm.mp4",
+      "sha256": "8efd21db9993c1ce06751ea0f21cd07d4d9e86286529f670175ed787b231b932",
+      "source_in": 0.0,
+      "source_out": 6.0,
+      "frames": 180,
+      "style": "Clean Cinematic",
+      "energy": 1,
+      "light": 0.5148,
+      "motion": 7.5976,
+      "transition": "cut",
+      "transition_frames": 7,
+      "speed": [
+        [
+          0,
+          1
+        ],
+        [
+          0.28,
+          1.6
+        ],
+        [
+          0.55,
+          0.54
+        ],
+        [
+          0.78,
+          0.82
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "interpolation": "flow",
+      "shutter": 90,
+      "grade": 1,
+      "game_db": -12,
+      "decision": "frames 0:180; light 0.5148, motion 7.5976, energy 1.00, Clean Cinematic"
+    }
+  ],
+  "titles": [],
+  "music": {
+    "source": "assets/Premiere_QA_120bpm.mp4",
+    "sha256": "8efd21db9993c1ce06751ea0f21cd07d4d9e86286529f670175ed787b231b932",
+    "db": -4
+  },
+  "stems": [],
+  "beat_frames": [
+    2,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165
+  ],
+  "preferences": {}
+}
