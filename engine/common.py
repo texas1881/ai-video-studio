@@ -9,6 +9,12 @@ ROOT = HERE.parent
 BIN = ROOT / "tools/ffmpeg/ffmpeg-9.1-essentials_build/bin"
 FF = BIN / "ffmpeg.exe"
 PROBE = BIN / "ffprobe.exe"
+# Portable bundle is preferred (reproducible versions); fall back to a system
+# FFmpeg on machines where the bundle is not installed (CI, Linux/macOS).
+if not FF.is_file() or not PROBE.is_file():
+    import shutil as _shutil
+    FF = Path(_shutil.which("ffmpeg") or FF)
+    PROBE = Path(_shutil.which("ffprobe") or PROBE)
 DESIGN = json.loads((HERE / "design.json").read_text("utf8"))
 os.environ.setdefault("NUMBA_CACHE_DIR", str(ROOT / "cache/numba"))
 os.environ.setdefault("JOBLIB_TEMP_FOLDER", str(ROOT / "cache"))
