@@ -73,8 +73,7 @@ class StudioContracts(unittest.TestCase):
         self.assertEqual(plan["clips"][0]["style"],"Night Neon")
 
     def test_overlap_and_source_guard(self):
-        fixtures.lab_clip()
-        plan=read(HERE/"lab.json")
+        plan=fixtures.lab_plan(HERE/"lab.json")
         segments=validate(plan)
         self.assertEqual(sum(len(curve)-1-left for _,_,curve,left,*_ in segments),180)
         plan["clips"][0]["sha256"]="altered"
@@ -216,8 +215,7 @@ class StudioContracts(unittest.TestCase):
         self.assertGreaterEqual(harm["to_accent"], 0.0)
 
     def test_typography_qa_report_on_lab_plan(self):
-        fixtures.lab_clip()
-        plan=read(HERE/"lab.json")
+        plan=fixtures.lab_plan(HERE/"lab.json")
         validate(plan)
         report=typography_qa(plan)
         self.assertEqual(len(report), len(plan["titles"]))

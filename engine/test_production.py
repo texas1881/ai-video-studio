@@ -85,8 +85,7 @@ class Production(unittest.TestCase):
     def test_decode_retime(self):
         from picture import frames
         from common import asset
-        fixtures.lab_clip()
-        plan=read(ROOT/"engine/lab.json")
+        plan=fixtures.lab_plan(ROOT/"engine/lab.json")
         c=plan["clips"][0].copy()
         rate=validate(plan)[0][-1]
         c.update(source_in=0,source_out=16/rate,shutter=0,interpolation="nearest",grade=0)

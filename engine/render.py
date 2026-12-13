@@ -70,7 +70,7 @@ def validate(plan):
     timeline=[]
     start=0
     for i,c in enumerate(clips):
-        if not 0<=c.get("crop_x",.5)<=1 or (c.get("grade_backend") or (c.get("color") or {}).get("grade_backend","cpu")) not in ("gl","cpu"):
+        if not 0<=c.get("crop_x",.5)<=1 or not 0<=c.get("crop_y",.5)<=1 or (c.get("grade_backend") or (c.get("color") or {}).get("grade_backend","cpu")) not in ("gl","cpu"):
             raise ValueError("Invalid framing or grade backend")
         info=sources[c["source"]][0]
         v=next(s for s in info["streams"] if s["codec_type"]=="video")
