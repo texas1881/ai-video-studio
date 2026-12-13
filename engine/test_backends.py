@@ -239,5 +239,41 @@ class ResourceRegistry(unittest.TestCase):
             self.assertTrue(row["stages"])
 
 
+class InsightLayer(unittest.TestCase):
+    def test_build_and_query_with_provenance(self):
+        import insight, fixtures, tempfile
+        src = fixtures.lab_clip()
+        with tempfile.TemporaryDirectory(dir=ROOT / "cache") as work:
+            index = insight.build(src.relative_to(ROOT).as_posix(), Path(work))
+            self.assertTrue(index["counts"].get("visual", 0) > 4)
+            rows = insight.query(Path(work), at=1.0, window=0.6)
+            self.assertTrue(rows["rows"])
+            for row in rows["rows"]:
+                self.assertIn("method", row["provenance"])
+                self.assertIn("confidence", row["provenance"])
+            # measured rows must never claim model confidence
+            for row in rows["rows"]:
+                if row["provenance"]["method"].endswith("measured") or row["provenance"]["method"] in (
+                        "downsampled-frame-stats", "pcm-rms", "ffprobe", "frame-difference"):
+                    self.assertGreaterEqual(row["provenance"]["confidence"], 0.9)
+            limited = insight.query(Path(work), kind="visual")
+            self.assertTrue(all(r["kind"] == "visual" for r in limited["rows"]))
+
+
+class PremiereWrapperContract(unittest.TestCase):
+    """Static safety contract for the connection wrapper - NOT a live test.
+
+    A live host test requires a verified Adobe installation and user approval;
+    what we can enforce here is that the wrapper refuses to connect without a
+    decrypted token and checks its authority profile first.
+    """
+    def test_wrapper_refuses_without_token_and_checks_authority(self):
+        script = (ROOT / "scripts/premiere.mjs").read_text("utf8")
+        self.assertIn("UXP token unavailable", script)
+        self.assertIn("PREMIERE_MCP_CAPABILITIES", script)
+        self.assertIn("inspect,edit,export,filesystem", script)
+        self.assertIn("import.meta.url", script)  # root-relative, portable
+
+
 if __name__ == "__main__":
     unittest.main()

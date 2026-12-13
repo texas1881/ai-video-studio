@@ -2,6 +2,8 @@
 
 Bu belge **değerlendirme aşamasındaki** fikirleri listeler. Buradaki hiçbir madde mevcut yetenek olarak sunulmaz; mimari dokümanlarda özellik gibi geçmez. Öncelikler gerçek ihtiyaç, kanıt ve maliyetle yeniden değerlendirilir.
 
+> **Durum notu (2026-12):** Medya zekâsı katmanı artık **sınırlı biçimde uygulandı** — `engine/insight.py` (kanıt damgalı, sorgulanabilir zaman kodlu temsil) + `inspect-media`/`media-query`. Karşılaştırmalı test kanıtı `docs/evidence/umil-comparative-2026-12.json`. Aşağıdaki UMIL maddesindeki ileri fikirler (Video-RAG, scene graph, QA-VPA) hâlâ değerlendirilmektedir.
+
 ## Mimari fikirler
 
 - **Universal Timeline IR**: farklı kaynak plan formatlarını (JSON plan, FCP XML, EDL, OTIO benzeri) ortak bir ara temsile indirgeme. Değerlendirme: OpenTimelineIO'nun veri modeli incelemesi; ancak mevcut plan şeması tek gerçek olduğundan ekleme maliyeti ölçülmeli.

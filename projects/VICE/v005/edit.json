@@ -1,0 +1,974 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 528,
+  "clips": [
+    {
+      "source": "library/vice/49.mp4",
+      "sha256": "125ecf8a6445e86103360f6c48e08aa06ab9c4ba0a4ee31ab163819ea5f35fd0",
+      "source_in": 1.6,
+      "source_out": 2.67,
+      "frames": 32,
+      "style": "Night Neon",
+      "light": 0.224,
+      "motion": 9.4664,
+      "grade": 0.25,
+      "look": "Neon Night",
+      "color": {
+        "exposure": -0.18,
+        "gamma": 1.02,
+        "saturation": 0.92,
+        "vibrance": 0.05,
+        "highlight_recovery": 0.72,
+        "select": [
+          [
+            60,
+            45,
+            0,
+            0.45,
+            0
+          ],
+          [
+            95,
+            35,
+            0,
+            0.55,
+            0
+          ]
+        ],
+        "shadow_tint": [
+          0.022,
+          0.01,
+          0.018
+        ],
+        "highlight_tint": [
+          -0.01,
+          0.004,
+          0.01
+        ],
+        "grade_backend": "gl"
+      },
+      "crop_x": 0.58,
+      "transition": "cut",
+      "transition_frames": 0,
+      "interpolation": "nearest",
+      "decision": "Hook 1/2: flare already in frame one; fast-to-settle speed and the beat-11 punch land CHALLENGE. Opens at source 1.60 s exactly where the last shot ends.",
+      "camera": {
+        "zoom": {
+          "keys": [
+            [
+              0,
+              1.0
+            ],
+            [
+              1,
+              1.1
+            ]
+          ]
+        }
+      },
+      "speed_bezier": [
+        [
+          0,
+          1.35,
+          [
+            0.2,
+            0,
+            0.4,
+            1
+          ]
+        ],
+        [
+          0.55,
+          0.85,
+          [
+            0.4,
+            0,
+            0.8,
+            1
+          ]
+        ],
+        [
+          1,
+          0.8
+        ]
+      ]
+    },
+    {
+      "source": "library/vice/63.mp4",
+      "sha256": "e2218cabce9878cdab8537eb0df285dcf85307489999f29b50a3f6d378eda1ac",
+      "source_in": 0.55,
+      "source_out": 1.22,
+      "frames": 20,
+      "style": "Night Neon",
+      "light": 0.1385,
+      "motion": 10.0625,
+      "grade": 0.25,
+      "look": "Neon Night",
+      "color": {
+        "gamma": 1.03,
+        "saturation": 0.95,
+        "vibrance": 0.15,
+        "highlight_recovery": 0.5,
+        "shadow_tint": [
+          0.022,
+          0.01,
+          0.018
+        ],
+        "highlight_tint": [
+          -0.01,
+          0.004,
+          0.01
+        ],
+        "grade_backend": "gl"
+      },
+      "crop_x": 0.55,
+      "transition": "cut",
+      "transition_frames": 0,
+      "interpolation": "nearest",
+      "decision": "Hook 2/2: red tail-light macro on beat 32 answers the flare with colour; the adapted recoil preset gives the cut its kick.",
+      "camera": {
+        "pan_x": [
+          [
+            0,
+            0.018
+          ],
+          [
+            0.235,
+            -0.0072
+          ],
+          [
+            0.647,
+            0.00432
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "motion_samples": 3,
+        "shutter": 0.55
+      }
+    },
+    {
+      "source": "library/vice/66.mp4",
+      "sha256": "e2294599dcec24427460c6f637d461fd75053f7dd435ce77272debe33f955e2e",
+      "source_in": 2.8,
+      "source_out": 5.4,
+      "frames": 42,
+      "style": "Night Neon",
+      "light": 0.0979,
+      "motion": 3.8564,
+      "grade": 0.25,
+      "look": "Dark Aesthetic",
+      "color": {
+        "exposure": 0.16,
+        "contrast": 1.05,
+        "gamma": 1.08,
+        "saturation": 1.0,
+        "vibrance": 0.15,
+        "shadow_tint": [
+          0.022,
+          0.01,
+          0.018
+        ],
+        "highlight_tint": [
+          -0.01,
+          0.004,
+          0.01
+        ],
+        "grade_backend": "gl"
+      },
+      "crop_x": 0.42,
+      "transition": "cut",
+      "transition_frames": 0,
+      "interpolation": "nearest",
+      "decision": "The reveal answers the hook: car emerges from behind the pillar under the title wall.",
+      "speed": [
+        [
+          0,
+          0.85
+        ],
+        [
+          1,
+          1.15
+        ]
+      ]
+    },
+    {
+      "source": "library/vice/63.mp4",
+      "sha256": "e2218cabce9878cdab8537eb0df285dcf85307489999f29b50a3f6d378eda1ac",
+      "source_in": 1.35,
+      "source_out": 2.75,
+      "frames": 41,
+      "style": "Night Neon",
+      "light": 0.1385,
+      "motion": 10.0625,
+      "grade": 0.25,
+      "look": "Neon Night",
+      "color": {
+        "gamma": 1.02,
+        "saturation": 0.95,
+        "vibrance": 0.18,
+        "highlight_recovery": 0.45,
+        "shadow_tint": [
+          0.022,
+          0.01,
+          0.018
+        ],
+        "highlight_tint": [
+          -0.01,
+          0.004,
+          0.01
+        ],
+        "grade_backend": "gl"
+      },
+      "crop_x": 0.45,
+      "transition": "cut",
+      "transition_frames": 0,
+      "interpolation": "nearest",
+      "decision": "Body pan keeps the red motif; enters on a measured bass beat. mn_sulani-derived colour, vibrance restrained so red does not bloom."
+    },
+    {
+      "source": "library/vice/50.mp4",
+      "sha256": "1cddc9e58dfe42fe154a9909aeeb1bfe8c22bf7eac2d3337efdf3affcb42d1f8",
+      "source_in": 2.2,
+      "source_out": 3.0,
+      "frames": 42,
+      "style": "Night Neon",
+      "light": 0.1148,
+      "motion": 8.584,
+      "grade": 0.25,
+      "look": "Dark Aesthetic",
+      "color": {
+        "exposure": 0.1,
+        "gamma": 1.1,
+        "saturation": 0.95,
+        "vibrance": 0.15,
+        "highlight_recovery": 0.55,
+        "shadow_tint": [
+          0.022,
+          0.01,
+          0.018
+        ],
+        "highlight_tint": [
+          -0.01,
+          0.004,
+          0.01
+        ],
+        "grade_backend": "gl"
+      },
+      "crop_x": 0.5,
+      "transition": "cut",
+      "transition_frames": 0,
+      "interpolation": "rife",
+      "decision": "Wheel held at 0.57x (RIFE). Its circular rim sets up the match cut; highlights protected.",
+      "rife_factor": 3
+    },
+    {
+      "source": "library/vice/64.mp4",
+      "sha256": "b05a5160e2206ef5ad3ac98a4baa3c1387a8a29ec8a9e8857894d95f65f0146d",
+      "source_in": 3.6,
+      "source_out": 6.0,
+      "frames": 41,
+      "style": "Night Neon",
+      "light": 0.0598,
+      "motion": 0.3828,
+      "grade": 0.25,
+      "look": "Neon Night",
+      "color": {
+        "contrast": 1.08,
+        "gamma": 1.0,
+        "saturation": 0.92,
+        "vibrance": 0.1,
+        "highlight_recovery": 0.6,
+        "shadow_tint": [
+          0.022,
+          0.01,
+          0.018
+        ],
+        "highlight_tint": [
+          -0.01,
+          0.004,
+          0.01
+        ],
+        "grade_backend": "gl"
+      },
+      "crop_x": 0.45,
+      "transition": "cut",
+      "transition_frames": 0,
+      "interpolation": "nearest",
+      "decision": "MATCH CUT: gauge circle continues the wheel circle at similar scale (zoom 1.22 to settle); needle rises through the build.",
+      "camera": {
+        "zoom": {
+          "keys": [
+            [
+              0,
+              1.22
+            ],
+            [
+              1,
+              1.08
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "source": "library/vice/74.mp4",
+      "sha256": "a2c7ad31a52f01ee2d63b11bc17445593e12a315ca1907bb3f4ce7b0673253be",
+      "source_in": 1.1,
+      "source_out": 2.5,
+      "frames": 41,
+      "style": "Night Neon",
+      "light": 0.1726,
+      "motion": 2.9478,
+      "grade": 0.25,
+      "look": "Clean Cinematic",
+      "color": {
+        "exposure": 0.08,
+        "gamma": 1.05,
+        "saturation": 1.0,
+        "vibrance": 0.15,
+        "highlight_recovery": 0.5,
+        "shadow_tint": [
+          0.022,
+          0.01,
+          0.018
+        ],
+        "highlight_tint": [
+          -0.01,
+          0.004,
+          0.01
+        ],
+        "grade_backend": "gl"
+      },
+      "crop_x": 0.45,
+      "transition": "cut",
+      "transition_frames": 0,
+      "interpolation": "nearest",
+      "decision": "Hero low angle with the adapted zoom-out preset (scale 1.15 to 1.0, 3 degree settle) after the tension peak.",
+      "camera": {
+        "zoom": {
+          "keys": [
+            [
+              0,
+              1.15
+            ],
+            [
+              1,
+              1.0
+            ]
+          ]
+        },
+        "rotation": [
+          [
+            0,
+            -3.0
+          ],
+          [
+            1,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "source": "library/vice/65.mp4",
+      "sha256": "fc4910a29a49138317afc2403d3665842df52cf81fea9358a74f78e7aaafc832",
+      "source_in": 0.3,
+      "source_out": 1.75,
+      "frames": 42,
+      "style": "Clean Cinematic",
+      "light": 0.1286,
+      "motion": 10.869,
+      "grade": 0.25,
+      "look": "Clean Cinematic",
+      "color": {
+        "gamma": 1.04,
+        "saturation": 1.0,
+        "vibrance": 0.12,
+        "temperature": -0.04,
+        "shadow_tint": [
+          0.022,
+          0.01,
+          0.018
+        ],
+        "highlight_tint": [
+          -0.01,
+          0.004,
+          0.01
+        ],
+        "grade_backend": "gl"
+      },
+      "crop_x": 0.5,
+      "transition": "whip",
+      "transition_frames": 6,
+      "interpolation": "nearest",
+      "decision": "Engine pan already moves fast; whip enters with its motion direction, then the adapted Alight shake values settle it.",
+      "camera": {
+        "shake": {
+          "amount": 0.03,
+          "frequency": 16,
+          "damping": 2.8,
+          "rotation": 2,
+          "seed": 8
+        }
+      }
+    },
+    {
+      "source": "library/vice/42034.mp4",
+      "sha256": "23189e84b97356033656fdd9fd828f72b415253175e1e53214dcf23a277f6a0f",
+      "source_in": 1.0,
+      "source_out": 2.4,
+      "frames": 41,
+      "style": "Night Neon",
+      "light": 0.1724,
+      "motion": 13.4582,
+      "grade": 0.25,
+      "look": "Neon Night",
+      "color": {
+        "lut": "library/looks/DAEDAL_07_Night_City.cube",
+        "mix": 0.18,
+        "gamma": 1.06,
+        "vibrance": 0.1,
+        "saturation": 1.0,
+        "shadow_tint": [
+          0.022,
+          0.01,
+          0.018
+        ],
+        "highlight_tint": [
+          -0.01,
+          0.004,
+          0.01
+        ],
+        "grade_backend": "gl",
+        "lut_sha256": "09eec6d97a01d1758b87ada22152931810fcc2028e8e1d2dfaa3602eef5a522e",
+        "highlight_recovery": 0.65,
+        "exposure": -0.12
+      },
+      "crop_x": 0.5,
+      "transition": "slipstream",
+      "transition_frames": 7,
+      "interpolation": "rife",
+      "decision": "Velocity peak: adapted Cazully No Twixtor curve 30-100-20 over real footage; slipstream shader rides the light streaks.",
+      "speed_bezier": [
+        [
+          0.0,
+          0.3,
+          [
+            0.033,
+            0,
+            0.203,
+            1
+          ]
+        ],
+        [
+          0.484,
+          1.0,
+          [
+            1.0,
+            0,
+            0.969,
+            1
+          ]
+        ],
+        [
+          1.0,
+          0.2
+        ]
+      ],
+      "rife_factor": 3
+    },
+    {
+      "source": "library/vice/2026.mp4",
+      "sha256": "16a85b0e3f9a6a9c27930826b99c39b1e39e8048c1ab4114128f86d3501586ac",
+      "source_in": 6.5,
+      "source_out": 9.0,
+      "frames": 41,
+      "style": "Night Neon",
+      "light": 0.096,
+      "motion": 3.1621,
+      "grade": 0.25,
+      "look": "Clean Cinematic",
+      "color": {
+        "gamma": 1.05,
+        "saturation": 0.98,
+        "vibrance": 0.12,
+        "highlight_recovery": 0.5,
+        "shadow_tint": [
+          0.022,
+          0.01,
+          0.018
+        ],
+        "highlight_tint": [
+          -0.01,
+          0.004,
+          0.01
+        ],
+        "grade_backend": "gl"
+      },
+      "crop_x": 0.5,
+      "transition": "cut",
+      "transition_frames": 0,
+      "interpolation": "nearest",
+      "decision": "v004: the night POV was the measured flash source (4 luminance swings/sec from passing headlights). Replaced with the calm tunnel-mouth approach (objective swing screen: zero risky swings); forward motion continuity with the streaks kept.",
+      "camera": {
+        "zoom": {
+          "keys": [
+            [
+              0,
+              1.0
+            ],
+            [
+              1,
+              1.05
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "source": "library/vice/52427.mp4",
+      "sha256": "ca6981c2dbc2dbfa26d7c5b3cf9ca0ab95bd506d78d3fca02d84449895c1bdb5",
+      "source_in": 0.8,
+      "source_out": 2.2,
+      "frames": 42,
+      "style": "Sunset Heat",
+      "light": 0.3287,
+      "motion": 5.6898,
+      "grade": 0.25,
+      "look": "Vice Sunset",
+      "color": {
+        "lut": "library/looks/Clipabay - Golden Hour.cube",
+        "mix": 0.2,
+        "highlight_recovery": 0.62,
+        "vibrance": 0.12,
+        "select": [
+          [
+            30,
+            30,
+            0,
+            0.75,
+            0
+          ]
+        ],
+        "shadow_tint": [
+          0.022,
+          0.01,
+          0.018
+        ],
+        "highlight_tint": [
+          -0.01,
+          0.004,
+          0.01
+        ],
+        "grade_backend": "gl",
+        "lut_sha256": "a762d1736ed4ed67ba7f99a682865b76430a878d91906799556ac2a7ff29b042"
+      },
+      "crop_x": 0.5,
+      "transition": "light_leak",
+      "transition_frames": 8,
+      "interpolation": "nearest",
+      "decision": "Warm reveal resolves the night; the optical leak fits the sun and the yellow is selectively held back.",
+      "speed": [
+        [
+          0,
+          1.15
+        ],
+        [
+          1,
+          0.9
+        ]
+      ]
+    },
+    {
+      "source": "library/vice/1147.mp4",
+      "sha256": "ab57a3aa4086fe11c8357eec0916bf099b918bda71a2e2132b52b2172d1fb572",
+      "source_in": 2.0,
+      "source_out": 3.37,
+      "frames": 41,
+      "style": "Night Neon",
+      "light": 0.0785,
+      "motion": 8.3471,
+      "grade": 0.25,
+      "look": "Neon Night",
+      "color": {
+        "lut": "library/looks/DAEDAL_07_Night_City.cube",
+        "mix": 0.14,
+        "gamma": 1.03,
+        "saturation": 0.92,
+        "vibrance": 0.08,
+        "shadow_tint": [
+          0.022,
+          0.01,
+          0.018
+        ],
+        "highlight_tint": [
+          -0.01,
+          0.004,
+          0.01
+        ],
+        "grade_backend": "gl",
+        "lut_sha256": "09eec6d97a01d1758b87ada22152931810fcc2028e8e1d2dfaa3602eef5a522e"
+      },
+      "crop_x": 0.5,
+      "transition": "cut",
+      "transition_frames": 0,
+      "interpolation": "nearest",
+      "decision": "City lights widen the scale briefly (1.37 s only) before the loop; the shot is not allowed to linger.",
+      "camera": {
+        "zoom": {
+          "keys": [
+            [
+              0,
+              1.0
+            ],
+            [
+              1,
+              1.05
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "source": "library/vice/49.mp4",
+      "sha256": "125ecf8a6445e86103360f6c48e08aa06ab9c4ba0a4ee31ab163819ea5f35fd0",
+      "source_in": 0.3,
+      "source_out": 1.6,
+      "frames": 62,
+      "style": "Night Neon",
+      "light": 0.224,
+      "motion": 9.4664,
+      "grade": 0.25,
+      "look": "Neon Night",
+      "color": {
+        "exposure": -0.18,
+        "gamma": 1.02,
+        "saturation": 0.92,
+        "vibrance": 0.05,
+        "highlight_recovery": 0.72,
+        "select": [
+          [
+            60,
+            45,
+            0,
+            0.45,
+            0
+          ],
+          [
+            95,
+            35,
+            0,
+            0.55,
+            0
+          ]
+        ],
+        "shadow_tint": [
+          0.022,
+          0.01,
+          0.018
+        ],
+        "highlight_tint": [
+          -0.01,
+          0.004,
+          0.01
+        ],
+        "grade_backend": "gl"
+      },
+      "crop_x": 0.58,
+      "transition": "dissolve",
+      "transition_frames": 8,
+      "interpolation": "rife",
+      "decision": "LOOP: slow 0.63x return of the opening flare, stopping at source 1.60 s so the last frame equals frame zero. Fallers descend into it.",
+      "camera": {
+        "zoom": {
+          "keys": [
+            [
+              0,
+              1.14
+            ],
+            [
+              1,
+              1.0
+            ]
+          ]
+        }
+      },
+      "rife_factor": 3
+    }
+  ],
+  "titles": [
+    {
+      "text": "CHALLENGE",
+      "start": 52,
+      "end": 114,
+      "style": "Night Neon",
+      "preset": "vice_challenge",
+      "x": 0.5,
+      "y": 0.44,
+      "anchor_center": true,
+      "size": 0.15,
+      "width_factor": 0.55,
+      "scrim": false,
+      "fill": {
+        "mode": "gradient",
+        "colors": [
+          "#FFF8F2",
+          "#FFB3E0",
+          "#FF6FBE",
+          "#A87BFF"
+        ],
+        "angle": 175,
+        "opacity": 0.82
+      },
+      "outline": {
+        "color": "#2A1440",
+        "width": 1.2,
+        "opacity": 0.82
+      },
+      "shade_passes": [],
+      "neon": {
+        "radius": 6,
+        "intensity": 0.5,
+        "color": "#FF7FD0",
+        "secondary": "#8E6BFF",
+        "pulse_on_beat": true
+      },
+      "occlusion": {
+        "mode": "semantic_subject",
+        "classes": [
+          "car"
+        ],
+        "strength": 0.7,
+        "feather": 0.02,
+        "decay": 0.8
+      }
+    },
+    {
+      "text": "VICE CITY",
+      "start": 301,
+      "end": 383,
+      "style": "Night Neon",
+      "preset": "vice_challenge",
+      "font": "montserrat_black_italic",
+      "x": 0.5,
+      "y": 0.7,
+      "anchor_center": true,
+      "size": 0.1,
+      "width_factor": 0.62,
+      "scrim": false,
+      "fill": {
+        "mode": "semi_transparent",
+        "color": "paper",
+        "opacity": 0.78
+      },
+      "outline": {
+        "width": 0
+      },
+      "shade_passes": [],
+      "neon": {
+        "radius": 7,
+        "intensity": 0.62,
+        "color": "cyan",
+        "secondary": "pink",
+        "pulse_on_beat": true
+      },
+      "curves": {
+        "tracking": [
+          [
+            0,
+            0.07,
+            "ease_out"
+          ],
+          [
+            0.3,
+            0.045
+          ],
+          [
+            1,
+            0.045
+          ]
+        ]
+      }
+    }
+  ],
+  "music": {
+    "source": "library/orbit/music-energetic-22s.mp3",
+    "db": -3,
+    "sha256": "ab2c856a0a168041ed1f607693f12057857ad0343865044a62e75d0fcb0c3a38"
+  },
+  "stems": [
+    {
+      "source": "assets/sfx/impact-light-hard.wav",
+      "sha256": "0ba62ffedc7c411e3e1ddca74c2fb732861af545516c5c694fcaee465d1bbd34",
+      "at": 0.35666666666666663,
+      "in": 0,
+      "db": -16,
+      "role": "sfx",
+      "sync_frame": 11,
+      "sync_s": 0.01
+    },
+    {
+      "source": "assets/sfx/impact-heavy-hard.wav",
+      "sha256": "94fd8e05f4f2dc85ce474925800474a1882bd7eeef29ffa09805a0d13ebdc61d",
+      "at": 4.49,
+      "in": 0,
+      "db": -13,
+      "role": "sfx",
+      "sync_frame": 135,
+      "sync_s": 0.01
+    },
+    {
+      "source": "assets/sfx/riser-1s-strong.wav",
+      "sha256": "fc8bcec731b4f0bc0bfa7f7d82c96efdaf3d1f807dbd02bb2b87ef27a8adebc3",
+      "at": 7.649333333333333,
+      "in": 0,
+      "db": -19,
+      "role": "sfx",
+      "sync_frame": 259,
+      "sync_s": 0.984
+    },
+    {
+      "source": "assets/sfx/whoosh-medium-medium.wav",
+      "sha256": "f044a68bb41007a7c926b4d09c8755700c4770ac737a62a88f87af896c69a534",
+      "at": 9.824333333333334,
+      "in": 0,
+      "db": -17,
+      "role": "sfx",
+      "sync_frame": 301,
+      "sync_s": 0.209
+    },
+    {
+      "source": "assets/packs/fire_whoosh_2.wav",
+      "at": 12.36,
+      "length": 1.7,
+      "db": -17,
+      "role": "sfx",
+      "sync_frame": 383,
+      "sync_s": 0.557,
+      "credit": "@solo.aep 6K Editing Pack",
+      "in": 0.15,
+      "sha256": "71f3536660bf57ecc097b7a6da662694dedb28826c3d01c51d31ee054270b926"
+    },
+    {
+      "source": "assets/sfx/faller-1s-strong.wav",
+      "sha256": "6c65505178a0c63805907004bbcea8411433a72f3e5d2a79ad2b0250a3ad9825",
+      "at": 15.518333333333333,
+      "in": 0,
+      "db": -18,
+      "role": "sfx",
+      "sync_frame": 466,
+      "sync_s": 0.015
+    }
+  ],
+  "beat_frames": [
+    11,
+    32,
+    52,
+    73,
+    94,
+    114,
+    135,
+    156,
+    177,
+    197,
+    218,
+    239,
+    259,
+    280,
+    301,
+    321,
+    342,
+    363,
+    383,
+    404,
+    425,
+    445,
+    466,
+    487,
+    507
+  ],
+  "fade_out_s": 0.05,
+  "direction": "automotive",
+  "typography_context": {
+    "light": 0.22,
+    "energy": 0.72,
+    "motion": 9.5,
+    "warmth": 0.02,
+    "bpm": 87.593,
+    "style": "Night Neon",
+    "auto_preset": false
+  },
+  "opening_candidates": [
+    {
+      "candidate": "49 flare + 63 red macro hook",
+      "selected": true,
+      "reason": "Two beat-locked flashes open the motif (light, then colour) and land the title on beat 11; loop closes on the same flare."
+    },
+    {
+      "candidate": "66 garage reveal",
+      "selected": false,
+      "reason": "Strong subject but its first second is concrete; used third so the reveal answers the hook instead of delaying it."
+    }
+  ],
+  "fx": {
+    "overlays": [
+      {
+        "kind": "film_grain",
+        "amount": 0.05,
+        "start": 0,
+        "end": 528,
+        "seed": 4
+      },
+      {
+        "kind": "halation",
+        "amount": 0.16,
+        "start": 218,
+        "end": 425
+      },
+      {
+        "kind": "refraction",
+        "amount": 0.16,
+        "start": 303,
+        "end": 330,
+        "direction": 1,
+        "alpha": 0.6,
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            0.3,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "impacts": [
+      {
+        "kind": "zoom",
+        "frame": 11,
+        "duration": 9,
+        "amount": 0.025,
+        "decay": 2.4
+      },
+      {
+        "kind": "zoom",
+        "frame": 301,
+        "duration": 10,
+        "amount": 0.02,
+        "decay": 2.2
+      }
+    ]
+  },
+  "credits": "Footage: Mixkit Stock Video Free License (12 clips) | Music: Fupi - Elevate (CC0) | Sound effects: Wyzowl (CC0) + fire whoosh from Solo.aeppp 6K Editing Pack (credit @solo.aep) | Preset parameters adapted from the downloaded editor packs; see downloads/editors/inventory.json"
+}

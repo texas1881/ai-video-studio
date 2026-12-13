@@ -64,8 +64,13 @@ Seçim popülerliğe değil ölçülen sahne davranışına dayanır: UVG refera
 - **Yazı preset'i:** `engine/design.json` → `typography_presets`; kanallar `typography.py` `ANIMATABLE_CHANNELS` ile sınırlıdır.
 - **Hız davranışı:** `edit.time_map`/`speed_map` sözleşmesi korunarak plan `speed`/`speed_bezier`.
 - **Interpolasyon backend'i:** `picture.frames` içindeki sağlayıcı yoluna yeni mod; `render.validate` listesine eklenir; benchmark ile doğrulanır.
-- **Algılama aracı:** `scripts/` altına bağımsız çıktı üreten araç; `perception.py` çağırır.
-- **Kaynak türü:** `library/registry.py` SEED/`ingest` ile kayıt; elden envanter düzenlenmez.
+- **Algılama aracı:** `scripts/` veya `engine/insight.py` olay satırları (kanıt damgalı) + `studio.py inspect-media`/`media-query`.
+- **Kaynak türü:** `library/registry.py` SEED/`ingest` ile kayıt; elden envanter düzenlenmez. `production-verified` yalnız render manifesti + QA kanıtıyla verilir (`resources evidence`).
+- **Tanılama:** `studio.py doctor` (makine yetenekleri) ve `studio.py benchmark` (ölçülen maliyetler) — yeni backend eklemeden önce buraya bakılır.
+
+## Kanıt katmanları (medya algılama)
+
+`engine/insight.py` (UMIL uygulaması): bir kaynak için iki seviyeli, zaman kodlu, **kanıt damgalı** temsil üretir — `insight.json` (indeks) + `events.jsonl` (olay satırları) + temas sayfası. Her satır `provenance` taşır (`method`, `model`, `confidence`); ölçülen değerler, model tahminleri ve yaratıcı öneriler ayrıdır. Karşılaştırmalı değerlendirme: [evidence/umil-comparative-2026-12.json](evidence/umil-comparative-2026-12.json) — metadata-only katmanı bu görevleri yanıtlayamaz; insight katmanı zamansal lokalizasyon ve uygulanabilirlik filtresi sağlar; yoğun zamansal QA ve estetik yargı yerine geçmez.
 
 ## Önemli mühendislik kararları
 
