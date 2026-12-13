@@ -181,8 +181,8 @@ def _light_leak(a, b, k):
     h, w = a.shape[:2]
     field = _leak_field(h, w)[:, :, None]
     tint = np.array([0.15, 0.55, 1.0], np.float32)  # BGR: warm orange wash
-    # Capped gain: a leak should tint, not white out the frame on mobile screens.
-    return np.clip(out + field * tint * (s * 150), 0, 255).astype(np.uint8)
+    # Capped gain: a leak should tint, not white out the frame (v004 measured 29% clip at peak).
+    return np.clip(out + field * tint * (s * 95), 0, 255).astype(np.uint8)
 
 
 def _film_burn(a, b, k):

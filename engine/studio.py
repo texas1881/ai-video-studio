@@ -63,6 +63,8 @@ def main():
     packs_cmd=sub.add_parser("inspect-packs")
     packs_cmd.add_argument("source")
     packs_cmd.add_argument("label")
+    sub.add_parser("doctor")
+    sub.add_parser("benchmark")
     res=sub.add_parser("resources")
     res.add_argument("command",choices=["status","scan","ingest","verify","evidence"])
     res.add_argument("target",nargs="?")
@@ -114,6 +116,14 @@ def main():
     f.add_argument("--note",required=True)
     f.add_argument("--studio",action="store_true")
     args=parser.parse_args()
+    if args.action=="doctor":
+        import diagnostics, json as _json
+        print(_json.dumps(diagnostics.doctor(),indent=2,default=str))
+        return
+    if args.action=="benchmark":
+        import diagnostics, json as _json
+        print(_json.dumps(diagnostics.benchmark(),indent=2,default=str))
+        return
     if args.action=="resources":
         import registry
         fn={"status":registry.status,"scan":registry.scan,

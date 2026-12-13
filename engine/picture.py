@@ -282,7 +282,7 @@ def frames(path,clip,w,h,source_fps,curve,stats):
     count=max(1,round(duration*source_fps))
     crop_x=clip.get("crop_x",.5)
     filters=(f"fps={source_fps},scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,"
-             f"crop={w}:{h}:(iw-ow)*{crop_x}:(ih-oh)/2,setsar=1")
+             f"crop={w}:{h}:(iw-ow)*{crop_x}:(ih-oh)*{clip.get('crop_y',.5)},setsar=1")
     if clip.get("reverse"):
         filters+=f",trim=end_frame={count},reverse,setpts=PTS-STARTPTS"
     tracker=Tracker(clip["roi"]) if clip.get("roi") else None
