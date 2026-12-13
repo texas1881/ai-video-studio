@@ -275,6 +275,26 @@ class ResourceRegistry(unittest.TestCase):
 
 
 class InsightLayer(unittest.TestCase):
+    def test_variable_rate_window_against_ffprobe(self):
+        import insight, subprocess
+        from common import BASE, PROBE
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp)/"variable.mp4"
+            subprocess.run([*BASE,"-f","lavfi","-i","testsrc2=size=320x180:rate=30:duration=6",
+                            "-vf","select='if(lt(t,3),not(mod(n,3)),1)'",
+                            "-fps_mode","vfr","-c:v","libx264","-g","45",src],check=True)
+            report = subprocess.check_output([PROBE,"-v","error","-select_streams","v:0",
+                "-show_frames","-show_entries","frame=best_effort_timestamp_time","-of","json",src])
+            pts = [float(r["best_effort_timestamp_time"]) for r in json.loads(report)["frames"]]
+            timing = {"estimated_frames":0}
+            profile = insight._pass_one(src,20,2,4,timing)
+            self.assertEqual(timing["estimated_frames"],0)
+            np.testing.assert_allclose([r[1] for r in profile],np.arange(0,4,.5),atol=.001)
+            rows = insight._samples(src,20,2,4,timing,insight._adaptive_indices(profile))
+            for idx,t,_ in rows:
+                self.assertLess(t,4)
+                self.assertAlmostEqual(t,pts[idx],places=5)
+
     def test_rates_and_scene_means(self):
         import insight
         for bad in ("0", "-1/5", "1/0", "__import__('os')", "nan"):
