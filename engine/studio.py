@@ -63,6 +63,11 @@ def main():
     packs_cmd=sub.add_parser("inspect-packs")
     packs_cmd.add_argument("source")
     packs_cmd.add_argument("label")
+    tm=sub.add_parser("timeline-migrate")
+    tm.add_argument("file")
+    td=sub.add_parser("timeline-diff")
+    td.add_argument("left")
+    td.add_argument("right")
     sub.add_parser("doctor")
     sub.add_parser("benchmark")
     res=sub.add_parser("resources")
@@ -117,6 +122,17 @@ def main():
     f.add_argument("--note",required=True)
     f.add_argument("--studio",action="store_true")
     args=parser.parse_args()
+    if args.action=="timeline-migrate":
+        import timeline
+        plan=read(args.file)
+        ir=timeline.migrate(plan)
+        print(json.dumps(ir,ensure_ascii=False,indent=2,default=str))
+        return
+    if args.action=="timeline-diff":
+        import timeline
+        a=timeline.migrate(read(args.left)); b=timeline.migrate(read(args.right))
+        print(json.dumps(timeline.diff(a,b),ensure_ascii=False,indent=2))
+        return
     if args.action=="doctor":
         import diagnostics, json as _json
         print(_json.dumps(diagnostics.doctor(),indent=2,default=str))
