@@ -304,5 +304,55 @@ class PremiereWrapperContract(unittest.TestCase):
         self.assertIn("import.meta.url", script)  # root-relative, portable
 
 
+class TimelineIR(unittest.TestCase):
+    def test_rational_time_is_exact(self):
+        import timeline
+        fps = "30000/1001"
+        # 29.97 fps: the 1001st boundary must land exactly, no float drift
+        self.assertEqual(timeline.frame_at(timeline.time_of(1001, fps), fps), 1001)
+        self.assertEqual(timeline.frame_at(1.001, fps), 30)
+        for frame in (0, 1, 29, 30, 1001, 123457):
+            self.assertEqual(timeline.frame_at(timeline.time_of(frame, fps), fps), frame)
+
+    def test_migrate_flatten_roundtrip_on_real_plans(self):
+        import timeline, json
+        for rel in ("projects/VICE/proposal_005.json", "projects/ROSES/proposal_004.json",
+                    "projects/ORBIT/proposal_004.json"):
+            plan = json.loads((ROOT / rel).read_text("utf-8-sig"))
+            ir = timeline.migrate(plan)
+            back, warnings = timeline.flatten(ir)
+            self.assertEqual(len(back["clips"]), len(plan["clips"]))
+            self.assertEqual(back["frames"], plan["frames"])
+            self.assertEqual(len(back["titles"]), len(plan.get("titles", [])))
+            self.assertFalse([w for w in warnings if "extra video track" in w])
+
+    def test_ops_undo_and_diff(self):
+        import timeline, json
+        plan = json.loads((ROOT / "projects/ROSES/proposal_004.json").read_text("utf-8-sig"))
+        ir = timeline.migrate(plan)
+        edited, record = timeline.apply(ir, {"op": "trim", "track": "V1",
+                                             "clip": ir["tracks"][0]["clips"][0]["id"],
+                                             "frames": 40})
+        self.assertEqual(edited["tracks"][0]["clips"][0]["frames"], 40)
+        change = timeline.diff(ir, edited)
+        self.assertTrue(change["tracks"] and change["tracks"][0]["changed"])
+        restored, _ = timeline.undo(edited)
+        self.assertEqual(restored["tracks"][0]["clips"][0]["frames"],
+                         ir["tracks"][0]["clips"][0]["frames"])
+        self.assertFalse(restored["ops"])
+
+    def test_nested_cycle_and_depth_guard(self):
+        import timeline, json
+        ir = timeline.migrate(json.loads((ROOT / "projects/ROSES/proposal_004.json").read_text("utf-8-sig")))
+        # the same sequence included twice is a duplicated timeline = cycle
+        ir["nested"] = [{"id": "a", "ref": "projects/ROSES/proposal_004.json", "offset": 0},
+                        {"id": "b", "ref": "projects/ROSES/proposal_004.json", "offset": 1}]
+        with self.assertRaises(ValueError):
+            timeline.expand_nested(ir)
+        ir["nested"] = [{"id": "x", "ref": "../../etc/passwd", "offset": 0}]
+        with self.assertRaises(ValueError):
+            timeline.expand_nested(ir)
+
+
 if __name__ == "__main__":
     unittest.main()
