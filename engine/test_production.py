@@ -4,6 +4,7 @@ from pathlib import Path
 import cv2 as cv
 import numpy as np
 import alight, color, fx, prism
+import fixtures
 from common import ROOT, read, digest
 from director import LOOKS,sfx
 from edit import time_map,bezier
@@ -84,6 +85,7 @@ class Production(unittest.TestCase):
     def test_decode_retime(self):
         from picture import frames
         from common import asset
+        fixtures.lab_clip()
         plan=read(ROOT/"engine/lab.json")
         c=plan["clips"][0].copy()
         rate=validate(plan)[0][-1]

@@ -76,6 +76,10 @@ class PackInspection(unittest.TestCase):
 class LensShader(unittest.TestCase):
     def test_grade_matches_cpu_pipeline(self):
         import lens, color
+        try:
+            lens.context()
+        except Exception:
+            raise unittest.SkipTest("no GL context on this machine")
         im = frame(CAR, 288) if CAR.is_file() else np.random.default_rng(1).integers(0, 255, (96, 64, 3), np.uint8)
         spec = dict(gamma=1.15, saturation=1.1, vibrance=.25, highlight_recovery=.5,
                     shadow_tint=[.03, .006, .024])
