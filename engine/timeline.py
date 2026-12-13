@@ -23,7 +23,7 @@ Supported track kinds:
               video clips (deterministic order)
 
 Non-destructive operations (`apply`) return a new IR plus an operation record;
-`undo`/`redo` walk the op stack. `diff` reports structural differences.
+`undo` reverses the last edit; replay its op to redo. `diff` compares clips.
 """
 from fractions import Fraction
 import copy
@@ -44,7 +44,9 @@ def seconds(value):
 
 
 def frame_at(time_s, fps):
-    return int((seconds(time_s) * seconds(fps)).limit_denominator(1000000))
+    if seconds(fps) <= 0:
+        raise ValueError("invalid frame rate")
+    return (seconds(time_s) * seconds(fps)) // 1
 
 
 def time_of(frame, fps):
@@ -53,6 +55,10 @@ def time_of(frame, fps):
 
 def migrate(plan):
     """v1 proposal JSON -> IR. The input is never modified."""
+    if "schema" in plan:
+        if plan["schema"] != SCHEMA:
+            raise ValueError("unknown timeline schema")
+        return copy.deepcopy(plan)
     doc = copy.deepcopy(plan)
     fps = doc.get("fps", 30)
     total = doc["frames"]
@@ -82,15 +88,18 @@ def migrate(plan):
     ir = {
         "schema": SCHEMA,
         "id": doc.get("job", "migrated"),
-        "fps": str(Fraction(str(fps)).limit_denominator(1000000)),
+        "fps": str(seconds(fps)),
+        "music_id": audio_clips[0]["id"] if doc.get("music") else None,
+        "original_ids": [row["id"] for row in [*doc.get("clips", []), *doc.get("titles", []),
+                         *doc.get("stems", []), doc.get("music") or {}] if "id" in row],
+        "fields": list(doc),
         "frames": total,
         "tracks": tracks,
         "nested": [],
         "unrendered": [],
         "ops": [],
-        "meta": {k: doc[k] for k in ("credits", "fade_in_s", "fade_out_s", "lufs",
-                                     "beat_frames", "direction", "fx", "typography_context", "width", "height")
-                 if k in doc},
+        "meta": {k:v for k,v in doc.items() if k not in
+                 ("clips","music","stems","titles","frames","fps")},
     }
     return ir
 
@@ -100,44 +109,54 @@ def flatten(ir):
     if ir.get("schema") != SCHEMA:
         raise ValueError("Expected " + SCHEMA)
     fps_value = Fraction(ir["fps"])
-    if fps_value.denominator != 1:
-        # the renderer accepts fractional rates through Fraction parsing
-        pass
-    warnings = []
-    tracks = ir["tracks"]
+    if fps_value <= 0:
+        raise ValueError("invalid frame rate")
+    warnings = ["fractional fps converted to float for v1"] if fps_value.denominator != 1 else []
+    tracks = copy.deepcopy(ir["tracks"])
+    def export(clip):
+        return {k:v for k,v in clip.items() if k != "id" or v in ir.get("original_ids", [])}
     if len(tracks) > MAX_TRACKS:
         raise ValueError("Too many tracks")
-    kinds = [t["kind"] for t in tracks]
+    if any(t["kind"] not in ("video","graphics","overlay","adjustment","audio") for t in tracks):
+        raise ValueError("unsupported track kind")
     video_tracks = [t for t in tracks if t["kind"] == "video"]
     if len(video_tracks) > 1:
         warnings.append(f"{len(video_tracks)-1} extra video track(s) are not composited by the renderer")
-        for track in video_tracks[1:]:
-            ir.setdefault("unrendered", []).append(track["id"])
     plan = {"width": 0, "height": 0, "fps": int(fps_value) if fps_value.denominator == 1 else float(fps_value),
             "frames": ir["frames"], "clips": [], "titles": [], "stems": []}
     main = video_tracks[0] if video_tracks else {"clips": []}
     for clip in main["clips"]:
-        entry = {k: v for k, v in clip.items() if k != "id"}
+        entry = export(clip)
+        if "at" in clip:
+            warnings.append("v1 plays video sequentially; explicit placement needs composition")
         plan["clips"].append(entry)
     if plan["clips"]:
         plan["width"] = plan["clips"][0].get("width") or 1080
         plan["height"] = plan["clips"][0].get("height") or 1920
     for track in tracks:
+        if track.get("offset_frames"):
+            warnings.append(f"{track['id']}: offset requires composition")
+            continue
         if track["kind"] == "audio":
             for clip in track["clips"]:
-                entry = {k: v for k, v in clip.items() if k != "id"}
-                if entry.get("role") == "music" or "role" not in entry and entry is track["clips"][0]:
-                    entry.setdefault("role", "music")
-                plan["stems"].append(entry)
+                if clip["id"] == ir.get("music_id"):
+                    plan["music"] = export(clip)
+                else:
+                    plan["stems"].append(export(clip))
         elif track["kind"] == "graphics":
-            plan["titles"].extend({k: v for k, v in clip.items() if k != "id"}
-                                 for clip in track["clips"])
+            plan["titles"].extend(export(clip) for clip in track["clips"])
         elif track["kind"] == "adjustment":
             for clip in track["clips"]:
                 lo, hi = frame_at(clip["start"], ir["fps"]), frame_at(clip["end"], ir["fps"])
                 hit = False
+                cursor = 0
                 for target in plan["clips"]:
-                    if lo < frame_at(target.get("at", 0), ir["fps"]) + target["frames"] and hi > frame_at(target.get("at", 0), ir["fps"]):
+                    start = frame_at(target["at"], ir["fps"]) if "at" in target else cursor
+                    cursor = start + target["frames"]
+                    if lo < cursor and hi > start:
+                        if lo > start or hi < cursor:
+                            warnings.append("partial adjustment needs a clip split")
+                            continue
                         for key in ("color", "grade", "camera"):
                             if key in clip:
                                 target[key] = copy.deepcopy(clip[key])
@@ -146,14 +165,11 @@ def flatten(ir):
                     warnings.append(f"adjustment {clip.get('id')} intersects no video clip")
         elif track["kind"] == "overlay":
             warnings.append(f"overlay track {track['id']}: composite manually (renderer has no file-overlay stage)")
-            ir.setdefault("unrendered", []).append(track["id"])
     if ir.get("nested"):
         warnings.append(f"{len(ir['nested'])} nested sequence(s) require expand() before flatten()")
-    if "music" not in plan and plan["stems"]:
-        music = next((s for s in plan["stems"] if s.get("role") == "music"), None)
-        if music:
-            plan["music"] = music
-            plan["stems"].remove(music)
+    for field in ("stems", "titles"):
+        if not plan[field] and field not in ir.get("fields", []):
+            del plan[field]
     for key, value in (ir.get("meta") or {}).items():
         plan[key] = copy.deepcopy(value)
     plan["width"] = plan.get("width") or 1080
@@ -168,27 +184,26 @@ def expand_nested(ir, seen=(), depth=0):
     result = copy.deepcopy(ir)
     pending = result.get("nested", [])
     result["nested"] = []
-    keys = list(seen)
     for ref in pending:
         target = (ROOT / ref["ref"]).resolve()
         if not target.is_relative_to(ROOT):
             raise ValueError("nested reference escaped the workspace")
         key = str(target)
-        if key in keys or ref.get("id") in keys:
+        if key in seen:
             raise ValueError("Nested sequence cycle detected")
-        keys.append(key)
         child = migrate(json.loads(target.read_text("utf-8-sig")))
         child = expand_nested(child, tuple(seen) + (key,), depth + 1)
+        if seconds(child["fps"]) != seconds(result["fps"]):
+            raise ValueError("nested rate conversion required")
         offset = frame_at(ref.get("offset", 0), result["fps"])
+        if offset < 0 or len(result["tracks"]) + len(child["tracks"]) > MAX_TRACKS:
+            raise ValueError("invalid nested placement or track count")
         for track in child["tracks"]:
-            mine = next((t for t in result["tracks"] if t["id"] == track["id"]), None)
-            if mine is None:
-                result["tracks"].append(copy.deepcopy(track))
-            else:
-                for clip in track["clips"]:
-                    shifted = copy.deepcopy(clip)
-                    shifted["id"] = f"{ref['id']}:{clip['id']}"
-                    mine["clips"].append(shifted)
+            track["id"] = f"{ref['id']}:{track['id']}"
+            if any(t["id"] == track["id"] for t in result["tracks"]):
+                raise ValueError("duplicate nested track")
+            track["offset_frames"] = offset + track.get("offset_frames", 0)
+            result["tracks"].append(track)
     return result
 
 
@@ -203,15 +218,20 @@ def apply(ir, op):
     if track is None:
         raise ValueError("Unknown track: " + str(op.get("track")))
     clip = next((c for c in track["clips"] if c.get("id") == op.get("clip")), None)
-    record = {"op": op, "before": None}
+    record = {"op": copy.deepcopy(op), "before": None, "frames": out["frames"]}
+    old_length = sum(c["frames"] for c in track["clips"]) if track["kind"] == "video" else None
     if op["op"] == "remove":
         if clip is None:
             raise ValueError("Unknown clip")
         record["before"] = copy.deepcopy(clip)
+        record["index"] = track["clips"].index(clip)
         track["clips"].remove(clip)
     elif op["op"] == "insert":
         entry = copy.deepcopy(op["clip"])
         entry.setdefault("id", f"op-{len(out['ops'])}")
+        if any(c["id"] == entry["id"] for c in track["clips"]):
+            raise ValueError("duplicate clip id")
+        record["after_id"] = entry["id"]
         track["clips"].append(entry)
         record["before"] = None
     elif op["op"] == "trim":
@@ -231,7 +251,12 @@ def apply(ir, op):
         clip["at"] = op["at"]
     else:
         raise ValueError("Unknown operation")
-    out.setdefault("ops", []).append(record)
+    if old_length is not None:
+        if any(type(c.get("frames")) is not int or c["frames"] <= 0 for c in track["clips"]):
+            raise ValueError("positive frame counts required")
+        if track["id"] == "V1":
+            out["frames"] += sum(c["frames"] for c in track["clips"]) - old_length
+    out.setdefault("ops", []).append(copy.deepcopy(record))
     return out, record
 
 
@@ -241,6 +266,7 @@ def undo(ir):
         raise ValueError("Nothing to undo")
     out = copy.deepcopy(ir)
     record = out["ops"].pop()
+    out["frames"] = record["frames"]
     op, before = record["op"], record["before"]
     track = next(t for t in out["tracks"] if t["id"] == op["track"])
     if op["op"] == "insert":
@@ -251,7 +277,7 @@ def undo(ir):
             clip.clear()
             clip.update(before)
         elif before is not None:
-            track["clips"].append(before)
+            track["clips"].insert(record["index"],before)
     return out, record
 
 

@@ -107,6 +107,7 @@ def main():
     im=sub.add_parser("inspect-media")
     im.add_argument("source")
     im.add_argument("out")
+    im.add_argument("--ocr-every",type=int,default=0,help="OCR sample stride; 0 disables OCR")
     mq=sub.add_parser("media-query")
     mq.add_argument("out")
     mq.add_argument("--at",type=float)
@@ -159,7 +160,7 @@ def main():
         return
     if args.action=="inspect-media":
         import insight
-        index=insight.build(args.source,ROOT/args.out)
+        index=insight.build(args.source,ROOT/args.out,ocr_every=args.ocr_every)
         print(json.dumps(index,ensure_ascii=False,indent=2))
         return
     if args.action=="media-query":
