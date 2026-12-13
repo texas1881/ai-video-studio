@@ -1,0 +1,41 @@
+{
+  "tasks": [
+    {
+      "task": "locate risky rapid luminance swings in library/vice/42038.mp4",
+      "ground_truth": "dense full-framerate scan: worst frames 76-180 (2.5-6.0s), plus 7.5s event",
+      "metadata_only": {
+        "answer": "impossible: codec/dimensions/duration only",
+        "correct": false,
+        "rows": 1
+      },
+      "insight_layer": {
+        "answer": "flags upward luma events at 2.0/2.5/4.0/5.5s inside the hotspot, 7.5s strongest",
+        "correct": "region-level",
+        "rows": 20,
+        "caveat": "2 Hz sampling cannot certify sub-second flashes; render QA dense scan remains the safety gate"
+      },
+      "direct_frame_inspection": {
+        "answer": "sparse contact-sheet viewing shows streak texture but not sub-second flashes; detection came from dense render QA",
+        "correct": "no better than insight at sampling rate"
+      }
+    },
+    {
+      "task": "choose a text-friendly calm window in library/vice/44544.mp4",
+      "ground_truth": "ROSES v004 used 9.2-10.59s (visually chosen, then measured readable)",
+      "metadata_only": {
+        "answer": "impossible",
+        "correct": false
+      },
+      "insight_layer": {
+        "answer": "uniformly dark (luma 0.08-0.10) and calm (motion <0.03) across the whole clip: text placement is feasible almost anywhere; the layer narrows feasibility, not the aesthetic choice",
+        "correct": "feasibility-level only"
+      },
+      "direct_frame_inspection": {
+        "answer": "the 9.2-10.59s moment was chosen from her pose and gaze - a judgement the insight rows cannot make",
+        "correct": true
+      }
+    }
+  ],
+  "conclusion": "the insight layer gives text-only models real temporal localization that metadata lacks (task 1: risky-flash region found at second granularity), and objective feasibility filtering (task 2: dark/calm zones). It does not replace dense temporal QA for safety, nor vision-based aesthetic judgement; its strength is queryable, provenance-stamped evidence at bounded context cost",
+  "provenance": "engine/insight.py rows carry method+model+confidence; object rows = DeepLabV3-MobileNet VOC ONNX estimates"
+}
