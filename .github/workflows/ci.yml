@@ -1,0 +1,66 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: audit & syntax
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: repository content audit (secrets, portability, payloads)
+        run: python scripts/audit_repo.py
+      - name: syntax check (python)
+        run: python -m compileall -q engine scripts
+      - name: documentation link check
+        run: |
+          python - <<'PY'
+          import re, sys
+          from pathlib import Path
+          bad = []
+          for md in list(Path('docs').rglob('*.md')) + [Path('AGENTS.md'), Path('CONTINUE.md'),
+                  Path('engine/README.md'), Path('engine/QUALITY.md'), Path('library/README.md')]:
+              text = md.read_text('utf8', errors='ignore')
+              for target in re.findall(r'\]\(([^)#http][^)]*)\)', text):
+                  p = (md.parent / target.split('#')[0]).resolve()
+                  if not p.exists():
+                      bad.append(f"{md}: {target}")
+          print(f"checked links; {len(bad)} missing")
+          for line in bad: print(" -", line)
+          sys.exit(1 if bad else 0)
+          PY
+
+  tests:
+    name: unit & contract tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: engine/requirements.lock
+      - name: system ffmpeg (fallback for the portable bundle)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: install engine dependencies
+        run: python -m pip install --only-binary=:all: -r engine/requirements.lock
+      - name: run test suite (media-dependent contracts self-skip)
+        run: python -m unittest discover -s engine -v
+      - name: resource registry smoke
+        run: python engine/studio.py resources status

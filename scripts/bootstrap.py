@@ -140,6 +140,19 @@ def fetch_repos():
         subprocess.run(["git", "clone", "--quiet", row["repo"], str(target)], check=False)
         if row.get("revision"):
             subprocess.run(["git", "checkout", "--quiet", row["revision"]], cwd=target, check=False)
+    # Integration trees used at runtime by scripts/premiere.mjs.
+    for group in registry_groups():
+        if group["kind"] != "integration-repo":
+            continue
+        target = ROOT / group["path"]
+        if target.is_dir():
+            print("present  ", group["path"])
+            continue
+        origin = (group.get("origin") or "").split(" ")[0]
+        if origin.startswith("https://"):
+            print("clone    ", origin, "->", group["path"])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["git", "clone", "--quiet", origin, str(target)], check=False)
     return 0
 
 
