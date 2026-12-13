@@ -199,5 +199,33 @@ class AlightEffects(unittest.TestCase):
                 alight.parse(bad, {"fps": 30, "frames": 10})
 
 
+class ResourceRegistry(unittest.TestCase):
+    def test_production_verified_requires_render_manifest(self):
+        import registry
+        doc = registry.load()
+        pack = next(g for g in doc["groups"] if g["id"] == "pack-all-in-one")
+        astra = next(g for g in doc["groups"] if g["id"] == "astra-edits-kit")
+        evidence = registry.render_evidence(pack)
+        self.assertTrue(evidence, "adapted pack items were rendered in real jobs")
+        for row in evidence:
+            self.assertTrue(row["output_sha256"] and row["edit_manifest"])
+            self.assertTrue(row["keys"])
+        corpus = registry.project_references()
+        pack_stages = registry.group_status(pack, corpus, evidence)
+        self.assertIn("production-verified", pack_stages)
+        self.assertIn("used-in-plan", pack_stages)
+        # A group with plan mentions but zero render manifests stays weaker.
+        astra_stages = registry.group_status(dict(astra, usage_keys=["__never__"]), corpus, [])
+        self.assertNotIn("production-verified", astra_stages)
+
+    def test_evidence_ids_are_bounded(self):
+        import registry
+        rows = registry.status()
+        self.assertGreaterEqual(len(rows), 10)
+        for row in rows:
+            self.assertLessEqual(row["renders"], 40)
+            self.assertTrue(row["stages"])
+
+
 if __name__ == "__main__":
     unittest.main()
