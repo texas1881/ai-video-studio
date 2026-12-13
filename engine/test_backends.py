@@ -243,6 +243,7 @@ class InsightLayer(unittest.TestCase):
     def test_build_and_query_with_provenance(self):
         import insight, fixtures, tempfile
         src = fixtures.lab_clip()
+        (ROOT / "cache").mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=ROOT / "cache") as work:
             index = insight.build(src.relative_to(ROOT).as_posix(), Path(work))
             self.assertTrue(index["counts"].get("visual", 0) > 4)

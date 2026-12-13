@@ -27,3 +27,10 @@ Bu notlar kullanÄ±cÄ± tercihi deÄŸildir.
 - Alight shake2 dÃ¶nÃ¼ÅŸÃ¼mÃ¼ frekansÄ± 65 anahtarlÄ±k Ä±zgaraya kÄ±rpÄ±yor; AE'deki gÃ¼rÃ¼ltÃ¼/evrim bileÅŸenleri kopyalanmÄ±yor. RIFX okumasÄ± yalnÄ±z `ldat`/`cdat` sayÄ±sal kanallarÄ±nÄ± Ã§Ä±karÄ±r; ifade, renk paketleme ve katman baÄŸlantÄ±larÄ± yorumlanmaz.
 - RIFE yalnÄ±z kesim iÃ§i enterpolasyon; geÃ§iÅŸlerde kullanÄ±lmadÄ±. Adobe After Effects preset zincirlerinin birebir gÃ¶rsel eÅŸdeÄŸeri hiÃ§bir ÅŸekilde doÄŸrulanmadÄ±; `adapted` kayÄ±tlar sayÄ±sal aktarÄ±mdÄ±r.
 - GÃ¶rsel ve sinyal Ã¶lÃ§Ã¼mleri gerÃ§ek cihazda izleme/dinleme testi deÄŸildir. FlaÅŸ sertifikasyonu (Harding) yapÄ±lmadÄ±.
+
+## v005 (final VICE revision)
+
+- Fla? kayna?? v004'te giderilmi?ti (POV farlar? ? t?nel a?z?: 4?2 sal?n?m/sn). v005 ???k s?z?nt?s? kazanc?n? 150?95'e indirdi; k?rp?lm?? highlight **0,225 ? 0,159**.
+- Kalan k?rp?lma tek b?lgede: f383?391 ???k s?z?nt?s? ge?i?i ?zeri g?n bat?m? g??? (en k?t? kare 386). Do?al parlak kaynak + kas?tl? s?cak y?kama; temas sayfas? incelemesinde beyazla?ma yok, s?cak reveal olarak okunuyor. E?ik uyar?s? s?r?yor; Harding sertifikas? yok.
+- Tipografi kontrast medyan? 1,1 ? 3,4 (okl?zyon .7/s?n?m .8 ile yaz? daha g?r?n?r). Semantik maske 5 d???k g?ven karesi (h?zl? kesim b?lgeleri) ? dan??man not olarak kal?yor.
+- S?r?mler: v001?v005 korunuyor. v004 ve v005 plan? `proposal_005.json`'dan t?retildi (motor kazanc? de?i?ikli?i).
