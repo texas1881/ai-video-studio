@@ -26,15 +26,16 @@ import numpy as np
 
 from common import ROOT, asset, audio, digest, probe, save
 
-VERSION = "insight-2"
+VERSION = "insight-3"
 MAX_TILES = 12
 MAX_SEMANTIC_SAMPLES = 24
 
 
 def rational_fps(value, default=30.0):
     try:
-        return float(Fraction(str(value)))
-    except (ValueError, ZeroDivisionError, TypeError):
+        rate = float(Fraction(str(value)))
+        return rate if 0 < rate <= 1000 else default
+    except (ValueError, ZeroDivisionError, TypeError, OverflowError):
         return default
 
 
@@ -167,6 +168,8 @@ def _scene_rows(visual_rows):
         else:
             current["t1"] = row["t1"]
             current["samples"] += 1
+            for field in ("luma", "motion"):
+                current[field] += (value[field] - current[field]) / current["samples"]
     if current:
         scenes.append(current)
     out = []
@@ -190,12 +193,13 @@ def _text_rows(im, t, ocr):
     rows = []
     for line in (result or [])[:8]:
         box, text, confidence = line[0], line[1], float(line[2])
-        if not str(text).strip() or confidence < 0.35:
+        if not str(text).strip() or not 0.35 <= confidence <= 1:
             continue
         xs = [p[0] for p in box]
         ys = [p[1] for p in box]
         rows.append(event(t, t, "text", {
-            "text": str(text), "box_norm": [round(min(xs)/im.shape[1],3), round(min(ys)/im.shape[0],3),
+            "text": str(text), "requires_visual_review": True,
+            "box_norm": [round(min(xs)/im.shape[1],3), round(min(ys)/im.shape[0],3),
                                             round(max(xs)/im.shape[1],3), round(max(ys)/im.shape[0],3)]},
             stamp("rapidocr-onnxruntime", confidence, model="rapidocr-onnxruntime-1.4.4")))
     return rows
@@ -203,10 +207,13 @@ def _text_rows(im, t, ocr):
 
 def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person"), ocr_every=0):
     """Build the two-level representation for one source file (streaming)."""
+    if not (0.1 <= sample_hz <= 30 and 0 < max_seconds <= 3600
+            and type(ocr_every) is int and ocr_every >= 0):
+        raise ValueError("invalid sampling bounds")
     out = Path(out)
     (out / "sheets").mkdir(parents=True, exist_ok=False)
     src = asset(source)
-    info = probe(src, count=True)
+    info = probe(src)
     video = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
     audio_streams = [s for s in info["streams"] if s["codec_type"] == "audio"]
     duration = float(info["format"]["duration"])
@@ -216,11 +223,14 @@ def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person")
         "duration_s": duration,
     }, stamp("ffprobe", 0.99), {"sha256": digest(src)})]
 
-    try:
-        from rapidocr_onnxruntime import RapidOCR
-        ocr = RapidOCR()
-    except Exception:
-        ocr = None
+    ocr = None
+    if video and ocr_every:
+        try:
+            from rapidocr_onnxruntime import RapidOCR
+            ocr = RapidOCR()
+        except Exception as exc:
+            events.append(event(0, 0, "analysis_gap", {"ocr": type(exc).__name__},
+                                stamp("ocr-unavailable", 0)))
     text_rows = []
     visual_rows, object_rows, camera_rows, tiles = [], [], [], []
     if video:
@@ -258,10 +268,10 @@ def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person")
             else:
                 prev_pts, _ = _camera_motion(gray, gray, None)
             prev_gray = gray
-            if seq % max(1, len(indices) // MAX_SEMANTIC_SAMPLES) == 0:
+            if seq % max(1, math.ceil(len(indices) / MAX_SEMANTIC_SAMPLES)) == 0:
                 object_rows.extend(_semantic_rows(im, t, prev_cover, objects))
-                if ocr is not None and (ocr_every == 0 or seq % ocr_every == 0):
-                    text_rows.extend(_text_rows(im, t, ocr))
+            if ocr is not None and seq % ocr_every == 0 and seq // ocr_every < MAX_SEMANTIC_SAMPLES:
+                text_rows.extend(_text_rows(im, t, ocr))
             if len(tiles) < MAX_TILES:
                 cell = cv2_mod.resize(im, (192, 108), interpolation=cv2_mod.INTER_AREA)
                 cv2_mod.putText(cell, f"{t:.1f}s", (4, 100), 0, .4, (240, 230, 200), 1, cv2_mod.LINE_AA)
@@ -292,18 +302,20 @@ def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person")
     events.extend(text_rows)
 
     if audio_streams:
-        wav = audio(src, 22050)
+        wav = audio(src, 22050, length=max_seconds)
         mono = wav.mean(axis=1)
         sr = 22050
         hop = round(sr / sample_hz)
-        rms = np.array([float(np.sqrt(np.mean(mono[i:i + hop] ** 2))) for i in range(0, len(mono) - hop, hop)])
-        peak = float(np.percentile(rms, 95)) or 1.0
+        rms = np.array([float(np.sqrt(np.mean(mono[i:i + hop] ** 2))) for i in range(0, len(mono), hop)])
+        peak = (float(np.percentile(rms, 95)) if rms.size else 0) or 1.0
         for i, value in enumerate(rms):
             if value / peak > 0.02:
-                events.append(event(i / sample_hz, (i + 1) / sample_hz, "audio_energy",
+                events.append(event(i * hop / sr, min(len(mono), (i + 1) * hop) / sr, "audio_energy",
                                     {"rms_rel": round(value / peak, 3)}, stamp("pcm-rms", 0.99)))
         try:
             from perception import rhythm
+            if duration > max_seconds:
+                raise ValueError("rhythm would exceed analysis window")
             music = rhythm(src)
             events.append(event(0, duration, "music_structure", {
                 "bpm": music["bpm"],
@@ -326,7 +338,7 @@ def build(source, out, sample_hz=2.0, max_seconds=240, objects=("car", "person")
         "levels": ["stream_facts", "visual_stats", "camera_motion", "cut_candidates", "scene",
                    "objects", "text", "audio_energy", "music_structure"],
         "counts": {kind: sum(1 for e in events if e["kind"] == kind) for kind in {e["kind"] for e in events}},
-        "sampling": {"base_hz": sample_hz, "adaptive": True,
+        "sampling": {"base_hz": sample_hz, "adaptive": True, "ocr_every": ocr_every,
                      "note": "peak regions sampled denser than calm regions; timing from presentation timestamps"},
         "files": {"events": "events.jsonl", "sheets": "sheets/timeline.jpg"},
         "limits": {"max_seconds": max_seconds,
@@ -340,19 +352,26 @@ def query(out, at=None, window=1.0, search=None, kind=None, limit=60):
     """Bounded retrieval from a built insight directory."""
     out = Path(out)
     index = json.loads((out / "insight.json").read_text("utf-8-sig"))
-    rows = [json.loads(line) for line in (out / "events.jsonl").read_text("utf8").splitlines() if line]
-    if at is not None:
-        rows = [r for r in rows if r["t0"] <= at + window and r["t1"] >= at - window]
-    if kind:
-        rows = [r for r in rows if r["kind"] == kind]
-    if search:
-        token = search.casefold()
-        rows = [r for r in rows if token in json.dumps(r["value"]).casefold()]
-    rows = rows[:limit]
+    if (type(limit) is not int or not 1 <= limit <= 500 or
+            any(not math.isfinite(x) or x < 0 for x in (window, at) if x is not None)):
+        raise ValueError("invalid query bounds")
+    rows = []
+    with (out / "events.jsonl").open(encoding="utf8") as stream:
+        for line in stream:
+            r = json.loads(line)
+            if at is not None and (r["t0"] > at + window or r["t1"] < at - window):
+                continue
+            if kind and r["kind"] != kind:
+                continue
+            if search and search.casefold() not in json.dumps(r["value"], ensure_ascii=False).casefold():
+                continue
+            rows.append(r)
+            if len(rows) > limit:
+                break
     return {"index": {k: index[k] for k in ("source", "duration_s", "counts")},
             "query": {"at": at, "window": window, "search": search, "kind": kind},
-            "rows": rows,
-            "truncated": len(rows) >= limit,
+            "rows": rows[:limit],
+            "truncated": len(rows) > limit,
             "sheet": index["files"]["sheets"]}
 
 

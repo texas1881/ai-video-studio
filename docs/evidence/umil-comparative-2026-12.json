@@ -37,5 +37,68 @@
     }
   ],
   "conclusion": "the insight layer gives text-only models real temporal localization that metadata lacks (task 1: risky-flash region found at second granularity), and objective feasibility filtering (task 2: dark/calm zones). It does not replace dense temporal QA for safety, nor vision-based aesthetic judgement; its strength is queryable, provenance-stamped evidence at bounded context cost",
-  "provenance": "engine/insight.py rows carry method+model+confidence; object rows = DeepLabV3-MobileNet VOC ONNX estimates"
+  "provenance": "insight-2 case notes recorded 2026-12-13; not a model benchmark",
+  "information_profile_review": {
+    "description": "Illustrative reasoning from the same clip (library/vice/66.mp4). Profiles were not independently executed. Ground truth and correctness labels are editorial opinions, not independently annotated scores; context and call counts are estimates.",
+    "profiles": {
+      "A_metadata_only": {
+        "inputs": "ffprobe stream facts",
+        "tool_calls": 1,
+        "context_bytes": 200
+      },
+      "B_text_plus_insight": {
+        "inputs": "events.jsonl via media-query (1 build + 5 queries)",
+        "tool_calls": 6,
+        "context_bytes_per_answer": "~2-6 KB bounded rows"
+      },
+      "C_direct_frames": {
+        "inputs": "contact-sheet/full frames viewed by a vision-capable agent",
+        "tool_calls": "9 frames",
+        "context_bytes": "image scale"
+      }
+    },
+    "tasks": [
+      {
+        "task": "when does the car become prominent",
+        "ground_truth": "emerges ~2.9s, clear from ~4.5-5.5s (visual review)",
+        "A": "cannot determine",
+        "B": "car coverage 0.0146->0.0441->0.0669 at 3/5/5.5s -> estimated prominence grows 4.5-5.5s",
+        "C": "car behind pillar from ~2.9s (correct, coarser)"
+      },
+      {
+        "task": "camera motion character",
+        "ground_truth": "near-static framing, slight drift/push",
+        "A": "cannot determine",
+        "B": "dx -0.01..-0.024 normalized, scale 1.02-1.05, inliers 0.92-1.0 -> slight left/up drift and push (correct)",
+        "C": "camera holds, subtle push (correct)"
+      },
+      {
+        "task": "safe internal cut points",
+        "ground_truth": "single continuous take",
+        "A": "cannot determine",
+        "B": "one weak candidate z=2.1 at 9.5s only -> treat as continuous (correct)",
+        "C": "continuous (correct)"
+      },
+      {
+        "task": "on-screen text",
+        "ground_truth": "none (texture only)",
+        "A": "cannot determine",
+        "B": "10 OCR rows, all false positives on texture (CJK pseudo-glyphs, conf 0.5-0.9) -> must be flagged unreliable, not reported as text",
+        "C": "no text (correct)"
+      },
+      {
+        "task": "editorial suitability",
+        "ground_truth": "slow-build/text-friendly dark shot",
+        "A": "cannot determine",
+        "B": "dark luma 0.08-0.14, low motion, growing car presence -> suitable (correct at feasibility level)",
+        "C": "full aesthetic judgement (correct)"
+      }
+    ],
+    "findings": [
+      "metadata alone answers none of the editing questions",
+      "insight localizes temporal/object/camera facts with numbers; it reaches feasibility answers, not aesthetic ones",
+      "OCR confidence is NOT precision: 0.9-confidence false positives occurred on texture - text rows need region sanity checks or visual confirmation",
+      "vision remains required for aesthetics and for resolving model disagreements"
+    ]
+  }
 }

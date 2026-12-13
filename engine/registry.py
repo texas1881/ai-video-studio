@@ -117,15 +117,17 @@ def manifest(path, limit=20000):
         return None
     if root.is_file():
         return {"files": 1, "bytes": root.stat().st_size,
-                "manifest_sha256": hashlib.sha256(root.read_bytes()).hexdigest()}
+                "manifest_sha256": digest(root)}
     rows = []
+    size = 0
     for f in sorted(p for p in root.rglob("*") if p.is_file() and not p.is_symlink()):
-        rows.append(f.relative_to(root).as_posix() + ":" + hashlib.sha256(f.read_bytes()).hexdigest())
-        if len(rows) > limit:
-            return {"files": len(rows), "bytes": None, "manifest_sha256": "over-limit"}
+        if len(rows) >= limit:
+            raise ValueError("manifest limit exceeded")
+        rows.append(f.relative_to(root).as_posix() + ":" + digest(f))
+        size += f.stat().st_size
     blob = "\n".join(rows).encode()
     return {"files": len(rows),
-            "bytes": sum((root / r.split(":")[0]).stat().st_size for r in rows),
+            "bytes": size,
             "manifest_sha256": hashlib.sha256(blob).hexdigest()}
 
 
@@ -136,6 +138,7 @@ def load():
 
 
 def write(doc):
+    REGISTRY.parent.mkdir(parents=True, exist_ok=True)
     tmp = REGISTRY.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(doc, indent=2, ensure_ascii=False, allow_nan=False), "utf8")
     tmp.replace(REGISTRY)
@@ -144,9 +147,7 @@ def write(doc):
 def project_references():
     """Structured usage scan over project plans and render snapshots.
 
-    Only known fields are inspected (clip sources/looks, title presets, stem and
-    overlay sources, LUT paths); raw text matching remains only as a fallback
-    marker for free-form decision notes.
+    Use the same exact field rules for proposals and snapshots.
     """
     refs = set()
     for f in (ROOT / "projects").rglob("*.json"):
@@ -154,44 +155,15 @@ def project_references():
             doc = json.loads(f.read_text("utf-8-sig"))
         except (OSError, ValueError):
             continue
-        rows = []
         if isinstance(doc, dict):
-            rows += [r for r in doc.get("clips", []) if isinstance(r, dict)]
-            rows += [r for r in doc.get("stems", []) if isinstance(r, dict)]
-            rows += [r for r in (doc.get("titles") or []) if isinstance(r, dict)]
-            rows += [r for r in ((doc.get("fx") or {}).get("overlays") or []) if isinstance(r, dict)]
-            if isinstance(doc.get("music"), dict):
-                rows.append(doc["music"])
-        for row in rows:
-            for key in ("source", "look"):
-                value = row.get(key)
-                if isinstance(value, str):
-                    refs.add(value)
-            color = row.get("color")
-            if isinstance(color, dict) and isinstance(color.get("lut"), str):
-                refs.add(color["lut"])
-            for key in ("preset", "font"):
-                value = row.get(key)
-                if isinstance(value, str):
-                    refs.add(value)
-            for style in (row.get("shade_passes") or []):
-                refs.add("shade_passes")
-        # free-form editorial notes may name adapted preset ids
-        for row in rows:
-            note = row.get("decision")
-            if isinstance(note, str):
-                refs.update(re.findall(r"\b(?:lc|mn)_[a-z_]+\b", note))
+            refs.update(project_references_for(doc))
     return refs
 
 
 def used_keys(group, refs):
     keys = group.get("usage_keys", [])
-    hit = {k for k in keys if k in refs}
-    if not hit:
-        # directory-style keys match by prefix against structured sources
-        hit = {k for k in keys if k.endswith("/") and any(r.startswith(k) for r in refs)}
-        hit |= {k for k in keys if any(k in r for r in refs if len(k) > 4 and not k.endswith("/"))}
-    return sorted(hit)
+    return sorted({k for k in keys if k in refs or
+                   (k.endswith("/") and any(r.startswith(k) and ".." not in r.split("/") for r in refs))})
 
 
 def render_evidence(group):
@@ -219,7 +191,7 @@ def render_evidence(group):
         if not used:
             continue
         output = ROOT / "renders" / f"{job}_{version}.mp4"
-        if output.is_file():
+        if output.is_file() and not output.is_symlink() and output.resolve().is_relative_to(ROOT):
             recomputed = digest(output)
             output_check = ("verified" if recomputed == qa["sha256"] else "hash-mismatch")
         else:
@@ -227,15 +199,23 @@ def render_evidence(group):
         effect_ids = sorted({c.get("look") for c in edit.get("clips", []) if c.get("look")} |
                             {t.get("preset") for t in edit.get("titles", []) if t.get("preset")})
         backends = {}
-        for entry in qa.get("tracking", []) or []:
-            if "rife" in entry:
-                backends["rife_frames"] = backends.get("rife_frames", 0) + entry["rife"].get("frames", 0)
-            if "semantic_updates" in entry:
-                backends["semantic_updates"] = entry.get("semantic_updates")
+        executed = set()
+        for clip, entry in zip(edit.get("clips", []), qa.get("tracking") or []):
+            if not clip.get("source") or entry.get("source") != clip["source"]:
+                continue
+            frames = (entry.get("rife") or {}).get("frames")
+            if clip.get("interpolation") == "rife" and type(frames) is int and frames > 0:
+                backends["rife_frames"] = backends.get("rife_frames", 0) + frames
+                executed.add("interpolation")
+            updates = entry.get("semantic_updates")
+            if clip.get("semantic_subject") and type(updates) is int and updates > 0:
+                backends["semantic_updates"] = backends.get("semantic_updates", 0) + updates
+                executed.add("semantic_subject")
         gl = (qa.get("gl") or {}).get("frames") or {}
         if gl:
             backends["gl_frames"] = sum(gl.values())
         evidence.append(dict(job=job, version=version, keys=used, effect_ids=effect_ids,
+                             verified_keys=sorted(executed.intersection(used)) if output_check == "verified" else [],
                              output_sha256=qa.get("sha256"), output_check=output_check,
                              recomputed_sha256=recomputed, lufs=qa.get("lufs"),
                              review_flags=qa.get("review", []), backends=backends,
@@ -254,7 +234,7 @@ def project_references_for(doc):
     if isinstance(doc.get("music"), dict):
         rows.append(doc["music"])
     for row in rows:
-        for key in ("source", "look"):
+        for key in ("source", "look", "font"):
             if isinstance(row.get(key), str):
                 refs.add(row[key])
         color = row.get("color")
@@ -264,14 +244,15 @@ def project_references_for(doc):
             refs.add(row["preset"])
         if isinstance(row.get("shade_passes"), list) and row["shade_passes"]:
             refs.add("shade_passes")
-        note = row.get("decision")
-        if isinstance(note, str):
-            refs.update(re.findall(r"\b(?:lc|mn)_[a-z_]+\b", note))
+        if row.get("interpolation") == "rife":
+            refs.add("interpolation")
+        if row.get("semantic_subject"):
+            refs.add("semantic_subject")
     return refs
 
 
 def group_status(group, corpus, evidence):
-    stages = list(group.get("status", ["received"]))
+    stages = [s for s in group.get("status", []) if s not in ("production-verified", "used-in-plan")] or ["received"]
     staging = group.get("staging")
     if staging and (ROOT / staging / "inventory.json").is_file() and "analyzed" not in stages:
         stages.append("analyzed")
@@ -279,12 +260,8 @@ def group_status(group, corpus, evidence):
         stages.append("used-in-plan")
     # Strongest stage requires an actual render manifest with QA evidence, not
     # merely a string in a plan.
-    if evidence:
-        for stage in ("adapted", "usable-with-credit"):
-            if stage in stages and "production-verified" not in stages:
-                stages.append("production-verified")
-        if "production-verified" not in stages and group["kind"] in ("media-set", "toolchain", "model+tool", "model"):
-            stages.append("production-verified")
+    if any(row.get("output_check") == "verified" and row.get("verified_keys") for row in evidence):
+        stages.append("verified-items")
     return stages
 
 
@@ -300,7 +277,8 @@ def status():
                          bytes=info["bytes"] if info else 0,
                          drift=(info and g.get("manifest") and
                                 info["manifest_sha256"] != g["manifest"]["manifest_sha256"]),
-                         renders=len(evidence),
+                         renders=sum(bool(row["verified_keys"]) for row in evidence),
+                         snapshots=len(evidence),
                          stages=group_status(g, corpus, evidence)))
     return rows
 
@@ -327,13 +305,14 @@ def scan():
 
 def ingest(source, group_id=None, kind="editor-pack-collection", analyze=True):
     """Register a source, hash it, and run the pack inventory when it is a collection."""
-    src = (ROOT / source).resolve() if not Path(source).is_absolute() else Path(source)
-    if not src.is_relative_to(ROOT) or src == ROOT:
+    src = (ROOT / source).resolve()
+    if not src.is_relative_to(ROOT) or src == ROOT or not src.exists():
         raise ValueError("Register a workspace-relative source folder")
     rel = src.relative_to(ROOT).as_posix()
-    if any(rel == p or rel.startswith(p + "/") for p in ("config", ".venv", ".git")):
+    if any(p.casefold() in ("config", ".venv", ".git") for p in src.relative_to(ROOT).parts):
         raise ValueError("Refusing to register secrets, environments or VCS data")
-    group_id = group_id or src.name.casefold().replace(" ", "-")
+    if group_id is None:
+        group_id = src.name.casefold().replace(" ", "-")
     if not re.fullmatch(r"[a-z0-9][a-z0-9._-]{1,62}", group_id):
         raise ValueError("group id must be lowercase ASCII [a-z0-9._-]")
     doc = load()
@@ -344,7 +323,7 @@ def ingest(source, group_id=None, kind="editor-pack-collection", analyze=True):
         import packs
         staging = f"downloads/staging/{group_id}"
         target = (ROOT / staging).resolve()
-        if not target.is_relative_to((ROOT / "downloads/staging").resolve()) or target == (ROOT / "downloads/staging").resolve():
+        if target != ROOT / staging or target.exists() or target.is_relative_to(src):
             raise ValueError("staging path escaped its directory")
         packs.inspect(src, target)
     group = dict(id=group_id, kind=kind, path=rel, origin="user-provided",
@@ -359,9 +338,10 @@ def verify(group_id, accept=False):
     """Compare current bytes against the recorded manifest.
 
     Drift NEVER silently rewrites the recorded baseline: it is logged and
-    reported so tampering or accidental edits stay visible. Use accept=True
-    (a reviewed decision) to adopt the new state as the baseline.
+    reported so tampering or accidental edits stay visible.
     """
+    if accept:
+        raise PermissionError("Automatic baseline replacement disabled; review the manifest independently")
     doc = load()
     group = next(g for g in doc["groups"] if g["id"] == group_id)
     info = manifest(ROOT / group["path"])
@@ -383,10 +363,7 @@ def verify(group_id, accept=False):
             "observed_sha256": info["manifest_sha256"],
             "recorded_files": expected.get("files"),
             "observed_files": info.get("files"),
-            "accepted": bool(accept)})
-        if accept:
-            group["manifest"] = info
-            result = "drift-accepted"
-    write(doc)
+            "accepted": False})
+        write(doc)
     return {"id": group_id, "result": result, "files": info["files"], "was_files": expected.get("files"),
             "recorded_sha256": expected["manifest_sha256"], "observed_sha256": info["manifest_sha256"]}
