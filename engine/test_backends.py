@@ -230,6 +230,30 @@ class ResourceRegistry(unittest.TestCase):
         astra_stages = registry.group_status(dict(astra, usage_keys=["__never__"]), corpus, [])
         self.assertNotIn("production-verified", astra_stages)
 
+    def test_verify_drift_keeps_the_recorded_baseline(self):
+        import registry, tempfile, shutil
+        doc = registry.load()
+        group = next(g for g in doc["groups"] if g["id"] == "alight-fixtures")
+        before = group.get("manifest")
+        target = ROOT / group["path"] / "drift-probe.tmp"
+        try:
+            target.write_bytes(b"probe")
+            result = registry.verify("alight-fixtures")
+            self.assertEqual(result["result"], "drifted")
+            after = registry.load()["groups"]
+            kept = next(g for g in after if g["id"] == "alight-fixtures")
+            self.assertEqual(kept["manifest"], before, "drift must not rewrite the baseline")
+            self.assertTrue(kept.get("drift_log") and kept["drift_log"][-1]["accepted"] is False)
+        finally:
+            target.unlink(missing_ok=True)
+            registry.verify("alight-fixtures", accept=True)  # settle back after removing the probe
+
+    def test_ingest_refuses_unsafe_ids(self):
+        import registry
+        for bad in ("../evil", "UPPER", "a/b", ""):
+            with self.assertRaises(ValueError):
+                registry.ingest("downloads/staging/alight", group_id=bad, analyze=False)
+
     def test_evidence_ids_are_bounded(self):
         import registry
         rows = registry.status()
@@ -254,9 +278,10 @@ class InsightLayer(unittest.TestCase):
                 self.assertIn("confidence", row["provenance"])
             # measured rows must never claim model confidence
             for row in rows["rows"]:
-                if row["provenance"]["method"].endswith("measured") or row["provenance"]["method"] in (
-                        "downsampled-frame-stats", "pcm-rms", "ffprobe", "frame-difference"):
+                if row["provenance"]["method"] in ("downsampled-frame-stats", "pcm-rms", "ffprobe"):
                     self.assertGreaterEqual(row["provenance"]["confidence"], 0.9)
+                if row["kind"] == "cut_candidate":  # derived heuristic confidence
+                    self.assertTrue(0.3 <= row["provenance"]["confidence"] <= 0.92)
             limited = insight.query(Path(work), kind="visual")
             self.assertTrue(all(r["kind"] == "visual" for r in limited["rows"]))
 

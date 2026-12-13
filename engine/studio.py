@@ -70,6 +70,7 @@ def main():
     res.add_argument("target",nargs="?")
     res.add_argument("--kind",default="editor-pack-collection")
     res.add_argument("--no-analyze",action="store_true")
+    res.add_argument("--accept",action="store_true")
     a=sub.add_parser("analyze")
     a.add_argument("source")
     a.add_argument("label",type=job_id)
@@ -128,7 +129,7 @@ def main():
         import registry
         fn={"status":registry.status,"scan":registry.scan,
             "ingest":lambda:registry.ingest(args.target,kind=args.kind,analyze=not args.no_analyze),
-            "verify":lambda:registry.verify(args.target),
+            "verify":lambda:registry.verify(args.target,accept=getattr(args,"accept",False)),
             "evidence":lambda:registry.evidence(args.target)}[args.command]
         out=fn()
         if isinstance(out,list):
