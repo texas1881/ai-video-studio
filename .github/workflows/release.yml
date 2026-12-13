@@ -1,72 +1,38 @@
-name: release
-
-# CI validates every change; RELEASE packages only reviewed milestones.
-# Triggering never publishes to the world: the run creates a DRAFT release that
-# a human publishes after review.
-
+name: prepare-source
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "release version (e.g. v0.1.0)"
+        description: vMAJOR.MINOR.PATCH
         required: true
-      notes:
-        description: "short summary for the changelog"
-        required: false
-        default: ""
-  push:
-    tags: ["v*"]
-
 permissions:
-  contents: write
-
+  contents: read
 jobs:
-  verify:
-    name: release gate
+  prepare:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
-          cache-dependency-path: engine/requirements.lock
-      - name: system libs
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libglib2.0-0
-      - name: install dependencies
-        run: "python -m pip install --only-binary=:all: -r engine/requirements.lock"
-      - name: audit
-        run: python scripts/audit_repo.py
-      - name: full test suite
-        run: python -m unittest discover -s engine -v
-
-  package:
-    name: package draft release
-    needs: verify
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - name: build source package + checksums
+      - run: python scripts/audit_repo.py
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libglib2.0-0
+      - run: "python -m pip install --only-binary=:all: -r engine/requirements.lock"
+      - run: python -m unittest discover -s scripts -p test_repository.py
+      - run: python -m unittest discover -s engine -v
+      - env:
+          VERSION: ${{ inputs.version }}
         run: |
-          VERSION="${{ github.event.inputs.version || github.ref_name }}"
-          mkdir -p dist
-          git archive --format=zip -o "dist/ai-video-studio-$VERSION-source.zip" HEAD
-          python - <<'PY'
-          import hashlib, pathlib
-          for f in sorted(pathlib.Path("dist").glob("*.zip")):
-              digest = hashlib.sha256(f.read_bytes()).hexdigest()
-              (f.with_suffix(f.suffix + ".sha256")).write_text(digest + "  " + f.name + "\n")
-              print(f.name, digest)
-          PY
-      - name: create draft release (human publishes)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          VERSION="${{ github.event.inputs.version || github.ref_name }}"
-          NOTES="${{ github.event.inputs.notes }}"
-          gh release create "$VERSION" dist/* \
-            --draft --verify-tag=false --title "$VERSION" \
-            --notes "Automated package from ${GITHUB_SHA::12}. $NOTES — published manually after review." || \
-          gh release upload "$VERSION" dist/* --clobber
+          python scripts/package_source.py "$VERSION"
+          cd dist
+          sha256sum -c *.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-${{ github.sha }}
+          path: dist/
+          retention-days: 7
+          if-no-files-found: error

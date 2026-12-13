@@ -20,11 +20,21 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: repository content audit (secrets, portability, payloads)
         run: python scripts/audit_repo.py
+      - name: inspect intermediate PR commits
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          TIP: ${{ github.event.pull_request.head.sha }}
+        run: python scripts/audit_repo.py --range "$BASE" "$TIP"
+      - run: python -m unittest discover -s scripts -p test_repository.py
       - name: syntax check (python)
         run: python -m compileall -q engine scripts
       - name: documentation link check

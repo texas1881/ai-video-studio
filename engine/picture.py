@@ -380,8 +380,11 @@ def frames(path,clip,w,h,source_fps,curve,stats):
         if tracker:
             stats.update(lost=tracker.lost,updates=tracker.updates,final_roi=tracker.box.tolist())
     finally:
-        if proc is not None and proc.poll() is None:
-            proc.kill()
+        if proc is not None:
+            if proc.poll() is None:
+                proc.kill()
+            proc.stdout.close()
+            proc.wait()
         if rife_tmp is not None:
             shutil.rmtree(rife_tmp,ignore_errors=True)
 

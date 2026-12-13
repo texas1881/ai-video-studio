@@ -1,5 +1,7 @@
 import unittest
 import tempfile
+from unittest.mock import patch
+import json
 from pathlib import Path
 import cv2 as cv
 import numpy as np
@@ -10,6 +12,12 @@ from director import LOOKS,sfx
 from edit import time_map,bezier
 from render import flash_review,validate
 from typography import validate_title,eval_curve
+
+SCENE = b"""<scene width="1080" height="1920" fps="30" totalTime="3100">
+<text id="1" startTime="200" endTime="3100" size="157"><content>TEST</content>
+<transform><opacity><kf t="0" v="0" e="cubicBezier 0.2 0.6 0.4 1"/>
+<kf t="0.21" v="1"/><kf t="0.80" v="1"/><kf t="1" v="0"/></opacity>
+<scale><kf t="0" v="1.13"/><kf t="1" v="1"/></scale></transform></text></scene>"""
 
 
 class Production(unittest.TestCase):
@@ -43,6 +51,8 @@ class Production(unittest.TestCase):
     def test_looks(self):
         a=np.random.default_rng(3).integers(0,255,(37,83,3),np.uint8)
         for look in LOOKS.values():
+            if look.get("lut") and not (ROOT/look["lut"]).exists():
+                look={k:v for k,v in look.items() if k!="lut"}
             color.validate_color({"color":look})
             b=color.apply_uint8(a,look)
             self.assertEqual(a.shape,b.shape)
@@ -51,7 +61,7 @@ class Production(unittest.TestCase):
 
     def test_scene(self):
         plan={"frames":120,"fps":30}
-        doc=(ROOT/"projects/ORBIT/title.xml").read_bytes()
+        doc=SCENE
         info=alight.parse(doc,plan)
         t=validate_title(plan["titles"][0],120)
         self.assertEqual((t["start"],t["end"]),(6,93))
@@ -66,7 +76,7 @@ class Production(unittest.TestCase):
                     b'<scene>'+b'<g>'*20+b'</g>'*20+b'</scene>',b'A'*1048577,
                     b'<scene width="NaN" height="1"/>',b'\0<scene/>']:
             with self.assertRaises(ValueError): alight.parse(xml,{"fps":30})
-        source=(ROOT/"projects/ORBIT/title.xml").read_bytes()
+        source=SCENE
         for bad in (source.replace(b't="0.80"',b't="0.01"'),
                     source.replace(b'</text>',b'<effect id="customShader"/></text>'),
                     source.replace(b'</scene>',b'<text id="2"><content>B</content><script/></text></scene>'),
@@ -128,6 +138,21 @@ class Production(unittest.TestCase):
             with self.assertRaises(ValueError):
                 fx.validate_fx({"frames":90,"fps":30,"fx":{"impacts":[dict(kind="flash",frame=f) for f in pulses]}})
 
+    def test_synthetic_sfx_clock(self):
+        with tempfile.TemporaryDirectory() as work, patch("director.ROOT",Path(work)):
+            folder=Path(work)/"assets/sfx"
+            folder.mkdir(parents=True)
+            source=folder/"probe.wav"
+            source.write_bytes(b"sync-marker")
+            (folder/"sounds.json").write_text(json.dumps({"sounds":[
+                {"id":"probe","sha256":digest(source),"sync":{"at":1.978}}]}))
+            stem=sfx("probe",12,30,-9)
+            self.assertAlmostEqual(stem["at"]+1.978-stem["in"],.4)
+            source.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError,"fingerprint"):
+                sfx("probe",12,30,-9)
+
+    @unittest.skipUnless((ROOT/"assets/sfx/riser-2s-strong.wav").is_file(),"local SFX")
     def test_sfx_clock(self):
         stem=sfx("riser-2s-strong",12,30,-9)
         self.assertAlmostEqual(stem["at"]+1.978-stem["in"],.4)
