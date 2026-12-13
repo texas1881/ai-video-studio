@@ -7,6 +7,7 @@ import json
 import cv2 as cv
 import numpy as np
 
+import fixtures
 from common import DESIGN, HERE, read
 from edit import propose, speed_map, transition
 from picture import TemporalMatte, Tracker, foreground_matte, tween, masked
@@ -72,6 +73,7 @@ class StudioContracts(unittest.TestCase):
         self.assertEqual(plan["clips"][0]["style"],"Night Neon")
 
     def test_overlap_and_source_guard(self):
+        fixtures.lab_clip()
         plan=read(HERE/"lab.json")
         segments=validate(plan)
         self.assertEqual(sum(len(curve)-1-left for _,_,curve,left,*_ in segments),180)
@@ -214,6 +216,7 @@ class StudioContracts(unittest.TestCase):
         self.assertGreaterEqual(harm["to_accent"], 0.0)
 
     def test_typography_qa_report_on_lab_plan(self):
+        fixtures.lab_clip()
         plan=read(HERE/"lab.json")
         validate(plan)
         report=typography_qa(plan)

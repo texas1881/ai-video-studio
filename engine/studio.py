@@ -96,6 +96,16 @@ def main():
         r.add_argument("job",type=job_id)
         r.add_argument("file")
         if name=="import-xml": r.add_argument("xml")
+    im=sub.add_parser("inspect-media")
+    im.add_argument("source")
+    im.add_argument("out")
+    mq=sub.add_parser("media-query")
+    mq.add_argument("out")
+    mq.add_argument("--at",type=float)
+    mq.add_argument("--window",type=float,default=1.0)
+    mq.add_argument("--search")
+    mq.add_argument("--kind")
+    mq.add_argument("--cuts",action="store_true")
     f=sub.add_parser("feedback")
     f.add_argument("job",type=job_id)
     f.add_argument("key",choices=["style","shutter","shot_seconds","grade","look","direction","title"])
@@ -119,6 +129,20 @@ def main():
                     print(row.get("id",row.get("path")),row)
                 else: print(row)
         else: print(json.dumps(out,ensure_ascii=False,default=str,indent=2))
+        return
+    if args.action=="inspect-media":
+        import insight
+        index=insight.build(args.source,ROOT/args.out)
+        print(json.dumps(index,ensure_ascii=False,indent=2))
+        return
+    if args.action=="media-query":
+        import insight
+        if args.cuts:
+            out=insight.cut_candidates(ROOT/args.out)
+        else:
+            out=insight.query(ROOT/args.out,at=args.at,window=args.window,
+                              search=args.search,kind=args.kind)
+        print(json.dumps(out,ensure_ascii=False,indent=2))
         return
     if args.action=="inspect-packs":
         from packs import inspect
