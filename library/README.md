@@ -1,6 +1,6 @@
 ﻿# Yerel kÃ¼tÃ¼phane
 
-GeÃ§erli katalog [v002/manifest.json](v002/manifest.json). [Renk ve FX](v002/atlas.jpg) (7 sÃ¼tun), [11 baÅŸlÄ±k](v002/type.jpg) (4 sÃ¼tun), [9 geÃ§iÅŸ](v002/motion.mp4) (3Ã—3, sÄ±ralama `motion.grid`). `tile` ve `title_tile` sÄ±fÄ±r tabanlÄ±dÄ±r. v001 erken deneme; flaÅŸ ÅŸiddeti ve geÃ§iÅŸler sonradan deÄŸiÅŸti.
+GeÃ§erli katalog [v002/manifest.json](v002/manifest.json). Renk ve FX (`v002/atlas.jpg`) (7 sÃ¼tun), 11 baÅŸlÄ±k (`v002/type.jpg`) (4 sÃ¼tun), 9 geÃ§iÅŸ (`v002/motion.mp4`) (3Ã—3, sÄ±ralama `motion.grid`). `tile` ve `title_tile` sÄ±fÄ±r tabanlÄ±dÄ±r. v001 erken deneme; flaÅŸ ÅŸiddeti ve geÃ§iÅŸler sonradan deÄŸiÅŸti.
 
 `& .\.venv\Scripts\python.exe engine/studio.py catalog "brake"` ile ara. `parameters` alanÄ±nÄ± yeni bir Ã¶neriye al: CC â†’ klip `color`, TXT â†’ `titles[].preset` olarak adÄ±, SFX â†’ `director.sfx`, overlay ve shader â†’ `fx.overlays`, geÃ§iÅŸ ve kamera â†’ gelen klip. `trail` klip `echo` Ã¶zelliÄŸidir. Sabit fotoÄŸraf yalnÄ±z gÃ¶rÃ¼nÃ¼mÃ¼ kanÄ±tlar. `ghost_typography` ve `soft_transparent` karanlÄ±k Ã¶rnekte dÃ¼ÅŸÃ¼k kontrastlÄ±dÄ±r; bilgi veren tek metin olarak kullanma.
 

@@ -17,6 +17,14 @@ ROAD = ROOT / "library/vice/52427.mp4"
 UVG = ROOT / "downloads/staging/UVG/truth.mkv"
 
 
+def semantic_available():
+    try:
+        import semantic
+        return semantic.available()
+    except Exception:
+        return False
+
+
 def frame(path, index):
     cap = cv.VideoCapture(str(path))
     cap.set(cv.CAP_PROP_POS_FRAMES, index)
@@ -90,7 +98,7 @@ class LensShader(unittest.TestCase):
         self.assertEqual(out.shape, a.shape)
 
 
-@unittest.skipUnless(__import__("semantic").available(), "tools/deeplab model missing")
+@unittest.skipUnless(semantic_available(), "semantic backend unavailable")
 class SemanticMatteTest(unittest.TestCase):
     def test_car_mask_is_selective(self):
         import semantic
