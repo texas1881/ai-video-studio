@@ -1,0 +1,203 @@
+﻿"""Contracts for the newer local backends: package inspection, GLSL lens, semantic
+matting, RIFE interpolation and Alight effect conversion. Heavy optional assets
+skip instead of failing so the suite stays runnable offline."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import cv2 as cv
+import numpy as np
+
+from common import ROOT, read
+
+PACKS = ROOT / "downloads/staging/editors/inventory.json"
+CAR = ROOT / "library/vice/66.mp4"
+ROAD = ROOT / "library/vice/52427.mp4"
+UVG = ROOT / "downloads/staging/UVG/truth.mkv"
+
+
+def frame(path, index):
+    cap = cv.VideoCapture(str(path))
+    cap.set(cv.CAP_PROP_POS_FRAMES, index)
+    ok, im = cap.read()
+    cap.release()
+    if not ok:
+        raise unittest.SkipTest(f"unreadable fixture {path.name}")
+    return im
+
+
+class PackInspection(unittest.TestCase):
+    def test_inventory_and_adapters(self):
+        if not PACKS.is_file():
+            raise unittest.SkipTest("no downloaded pack inventory")
+        import packs
+        items = read(PACKS)["items"]
+        adapted = [r for r in items if r["status"] == "adapted"]
+        self.assertEqual({r["id"] for r in adapted}, set(packs.REVIEWED.values()))
+        for row in adapted:
+            doc = packs.adapt((PACKS.parent / row["staged"]).read_bytes())
+            self.assertEqual(doc["id"], row["id"])
+            self.assertTrue(doc["loss"])
+            self.assertTrue(doc["parameters"])
+        # The reviewed files are original editor presets, not our own samples.
+        self.assertTrue(all((PACKS.parent / r["staged"]).read_bytes()[:4] == b"RIFX" for r in adapted))
+
+    def test_archive_member_safety(self):
+        import packs
+        for bad in ["../escape.ffx", "a/../b.ffx", "C:/x.ffx", "con.ffx", "x\0.ffx",
+                    "folder/CON.ffx", "a<b.ffx", "name ", "folder./x.ffx"]:
+            with self.assertRaises(ValueError):
+                packs.safe(bad)
+        self.assertEqual(packs.safe("Solo.aep presets/Zoom.Out.ffx"),
+                         "solo.aep presets/zoom.out.ffx")
+        with self.assertRaises(ValueError):
+            packs.rifx(b"NOTR" + b"\0" * 40)
+
+    def test_rifx_keyframes(self):
+        import packs
+        if not PACKS.is_file():
+            raise unittest.SkipTest("no downloaded pack inventory")
+        row = next(r for r in read(PACKS)["items"] if r.get("id") == "lc_velocity")
+        doc = packs.rifx((PACKS.parent / row["staged"]).read_bytes())
+        keys = [p for p in doc["properties"] if p["match"] == "ADBE Timewarp-0003"][0]["keys"]
+        self.assertEqual([round(k["value"][0]) for k in keys], [30, 100, 20])
+        self.assertTrue(all(k["in_speed"] and k["out_influence"] for k in keys))
+
+
+class LensShader(unittest.TestCase):
+    def test_grade_matches_cpu_pipeline(self):
+        import lens, color
+        im = frame(CAR, 288) if CAR.is_file() else np.random.default_rng(1).integers(0, 255, (96, 64, 3), np.uint8)
+        spec = dict(gamma=1.15, saturation=1.1, vibrance=.25, highlight_recovery=.5,
+                    shadow_tint=[.03, .006, .024])
+        cpu = color.apply_uint8(im, spec)
+        gpu = lens.apply(im, grade=spec)
+        self.assertEqual(cpu.shape, gpu.shape)
+        self.assertLess(float(np.abs(cpu.astype(int) - gpu.astype(int)).mean()), 1.2)
+        self.assertFalse(lens.metrics["fallbacks"])
+        self.assertEqual(lens.metrics["frames"].get("grade"), 1)
+
+    def test_transition_and_overlay_shapes(self):
+        import lens
+        a = np.full((64, 48, 3), 40, np.uint8)
+        b = np.full((64, 48, 3), 200, np.uint8)
+        mid = lens.apply(a, b, .5, direction=-1)
+        self.assertEqual(mid.shape, a.shape)
+        self.assertGreater(float(mid.mean()), float(a.mean()))
+        self.assertLess(float(mid.mean()), float(b.mean()))
+        out = lens.apply(a, amount=.6, alpha=.8, clock=.3)
+        self.assertEqual(out.shape, a.shape)
+
+
+@unittest.skipUnless(__import__("semantic").available(), "tools/deeplab model missing")
+class SemanticMatteTest(unittest.TestCase):
+    def test_car_mask_is_selective(self):
+        import semantic
+        ids = semantic.class_ids(["car"])
+        car = frame(CAR, 288)
+        road = frame(ROAD, 120)
+        self.assertGreater(float(semantic.raw_mask(car, ids).mean()), .05)
+        self.assertLess(float(semantic.raw_mask(road, ids).mean()), .01)
+        self.assertEqual(semantic.labels(ids), ["car"])
+        with self.assertRaises(ValueError):
+            semantic.class_ids(["hovercraft"])
+
+    def test_temporal_smoothing_and_stats(self):
+        import semantic
+        state = semantic.SemanticMatte(["car"], .02, .95, .72)
+        car = frame(CAR, 288)
+        masks = [state.update(car) for _ in range(3)]
+        self.assertTrue(all(m.shape == car.shape[:2] for m in masks))
+        stats = state.stats()
+        self.assertEqual(stats["semantic_updates"], 3)
+        self.assertFalse(stats["semantic_is_depth_estimation"])
+        self.assertGreaterEqual(stats["semantic_min_confidence"], .5)
+
+
+@unittest.skipUnless(__import__("rife").available(), "tools/rife missing")
+class RifeBackendTest(unittest.TestCase):
+    def test_pair_interpolation(self):
+        import rife
+        a = frame(CAR, 280)
+        b = frame(CAR, 292)
+        with tempfile.TemporaryDirectory(dir=ROOT / "cache") as work:
+            (Path(work) / "in").mkdir()
+            cv.imwrite(str(Path(work) / "in" / "00000000.png"), a)
+            cv.imwrite(str(Path(work) / "in" / "00000001.png"), b)
+            report = rife.run(Path(work) / "in", Path(work) / "out", 3)
+            self.assertEqual(report["frames"], 3)
+            mid = cv.imread(str(sorted((Path(work) / "out").rglob("*.png"))[1]))
+            # An invented intermediate must differ from both real neighbours.
+            self.assertGreater(float(np.abs(mid.astype(int) - a.astype(int)).mean()), .5)
+            self.assertGreater(float(np.abs(mid.astype(int) - b.astype(int)).mean()), .5)
+
+    def test_rebuild_beats_hold_and_blend(self):
+        if not UVG.is_file():
+            raise unittest.SkipTest("no 120 fps truth fixture")
+        import rife
+        with tempfile.TemporaryDirectory(dir=ROOT / "cache") as work:
+            scores = rife.benchmark(UVG, list(range(0, 28)), 4, work)
+        self.assertEqual(scores["source_fps"], 30)
+        self.assertGreater(scores["rife"]["mean_psnr"], scores["hold"]["mean_psnr"])
+        self.assertGreater(scores["rife"]["mean_psnr"], scores["blend"]["mean_psnr"])
+
+
+class AlightEffects(unittest.TestCase):
+    def test_text_effect_conversion(self):
+        import alight
+        xml = ("""<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="fx" width="720" height="1280" totalTime="2000" fps="30">
+  <text id="1" startTime="0" endTime="2000">
+    <content>TEST</content>
+    <effect id="com.alightcreative.effects.shake2">
+      <property name="mag" type="float">
+        <kf t="0" v="0"/><kf t="1" v="60"/>
+      </property>
+      <property name="freq" type="float" value="6"/>
+      <property name="angle" type="float" value="45"/>
+    </effect>
+    <effect id="com.alightcreative.effects.lightglow">
+      <property name="radius" type="float" value="30"/>
+      <property name="intensity" type="float" value="1.2"/>
+    </effect>
+    <effect id="com.alightcreative.effects.rgbsep">
+      <property name="strength" type="float" value="5"/>
+    </effect>
+  </text>
+</scene>""").encode()
+        plan = {"fps": 30, "frames": 60}
+        report = alight.parse(xml, plan)
+        title = plan["titles"][0]
+        self.assertGreater(len(title["curves"]["x"]), 30)
+        self.assertGreater(max(abs(v) for _, v, *_ in title["curves"]["x"]), 0)
+        self.assertEqual(title["neon"]["radius"], 30)
+        self.assertEqual(title["chromatic"]["offset"], 5)
+        self.assertEqual(len(report["converted"]), 3)
+
+    def test_real_fixture_inventories_effects(self):
+        fixture = ROOT / "downloads/staging/alight/Comett1225-effects-fixture.xml"
+        if not fixture.is_file():
+            raise unittest.SkipTest("no AbsentMotion fixture")
+        import alight
+        plan = {"fps": 30, "frames": 61}
+        report = alight.parse(fixture.read_bytes(), plan)
+        self.assertEqual(len(report["layers"]), 281)
+        self.assertGreaterEqual(len(report["effect_parameters"]), 200)
+        self.assertFalse(plan.get("titles"))
+        shake = [p for p in report["effect_parameters"] if "suggested_clip_camera" in p]
+        self.assertTrue(shake)
+        self.assertLessEqual(shake[0]["suggested_clip_camera"]["shake"]["amount"], .12)
+
+    def test_comments_allowed_declarations_still_refused(self):
+        import alight
+        ok = b'<?xml version="1.0"?><!-- harmless --><scene width="10" height="10"><text id="1" startTime="0" endTime="100"><content>A</content></text></scene>'
+        alight.parse(ok, {"fps": 30, "frames": 10})
+        for bad in [b'<!DOCTYPE scene [<!ENTITY x "y">]><scene/>',
+                    b'<?php echo 1 ?><scene/>']:
+            with self.assertRaises(ValueError):
+                alight.parse(bad, {"fps": 30, "frames": 10})
+
+
+if __name__ == "__main__":
+    unittest.main()

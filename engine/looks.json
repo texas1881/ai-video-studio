@@ -1,0 +1,14 @@
+{
+  "Dark Mist":{"gamma":1.09,"saturation":0.76,"shadow_tint":[0.036,0.019,0.012],"highlight_recovery":0.52},
+  "Winter Lilac":{"temperature":-0.12,"tint":-0.11,"shadow_tint":[0.04,0.012,0.028],"saturation":0.82,"skin_protection":0.65},
+  "Dreamy Glow":{"exposure":0.08,"highlight_recovery":0.68,"gamma":1.09,"lut":"library/looks/Clipabay - Soft Pastel.cube","mix":0.26},
+  "Cold Blue":{"lut":"library/looks/DAEDAL_03_Nordic.cube","mix":0.35,"temperature":-0.07,"skin_protection":0.5},
+  "Dark Aesthetic":{"gamma":0.96,"saturation":0.8,"gradient":["#090f21","#efcfa4",0.16]},
+  "Soft Glow":{"gamma":1.04,"highlight_recovery":0.7,"contrast":0.96,"vibrance":0.06},
+  "Hardstyle":{"lut":"library/looks/DAEDAL_06_Bleach_Bypass.cube","mix":0.26,"vibrance":0.17,"highlight_recovery":0.38},
+  "High Contrast":{"contrast":1.07,"gamma":1.03,"highlight_recovery":0.62},
+  "Neon Night":{"lut":"library/looks/DAEDAL_07_Night_City.cube","mix":0.23,"gamma":1.08,"select":[[200,50,-6,1.08,0]]},
+  "Vice Sunset":{"lut":"library/looks/Clipabay - Golden Hour.cube","mix":0.32,"highlight_recovery":0.5,"skin_protection":0.58},
+  "Retro Film":{"contrast":0.95,"saturation":0.89,"highlight_tint":[-0.026,0.012,0.035],"shadow_tint":[0.021,0.02,0.004]},
+  "Clean Cinematic":{"gamma":1.035,"saturation":1.035,"highlight_recovery":0.38}
+}

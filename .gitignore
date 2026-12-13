@@ -1,0 +1,48 @@
+# AI Video Studio — Git exclusions.
+# Rule: track source, tests, manifests, docs and license-clean small assets.
+# Everything re-acquirable or non-redistributable stays local (scripts/bootstrap.py restores).
+
+# --- environments & dependencies ---
+.venv/
+engine/node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# --- artifacts, caches, logs ---
+renders/
+previews/
+cache/
+backups/
+logs/
+downloads/
+*.tmp
+
+# --- third-party originals (registry + docs/resources.md govern these) ---
+vendor/
+
+# --- media bytes: manifests are tracked, bytes are re-acquired ---
+library/iss/*.mkv
+library/vice/*.mp4
+library/orbit/*.mp4
+library/v001/
+library/v002/*.jpg
+library/v002/*.mp4
+assets/packs/
+assets/images/
+projects/_imports/
+
+# --- secrets & machine-local config ---
+config/*.dpapi
+config/*.bak
+
+# --- binaries & model weights (bootstrap.py verifies/installs) ---
+tools/
+
+# --- editor output noise ---
+Thumbs.db
+.DS_Store
+
+# --- third-party integration trees (cloned by bootstrap.py) ---
+mcp/
+assets/Premiere_QA_120bpm.mp4
