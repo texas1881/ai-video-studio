@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 6 * 1024 * 1024
 SOURCE = re.compile(r"(?:engine|scripts)/[\w.-]+\.(?:py|json|lock|md|jsx|mjs|cl|cjs|html)")
-OTHER = re.compile(r"(?:AGENTS.md|CONTINUE.md|CODEOWNERS|\.gitignore|\.gitattributes|"
+OTHER = re.compile(r"(?:README\.md|AGENTS\.md|CONTINUE\.md|CODEOWNERS|\.gitignore|\.gitattributes|"
                    r"library/README\.md|\.github/workflows/[\w-]+\.yml|"
                    r"(?:docs|\.opencode)/[\w./-]+\.(?:md|json))")
 CHECKS = {
